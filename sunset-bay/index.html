@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#18132f">
 <meta name="description" content="沿落日湾海岸迎着夕阳出发，穿过夜雨中的霓虹街区。接单赚钱、试驾豪车、改装并存进私人车库。支持电脑和手机。">
-<title>落日湾 · SUNSET BAY 5.0</title>
+<title>落日湾 · SUNSET BAY 5.1</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -232,7 +232,7 @@ body.inspect{--dash:clamp(346px,35vw,550px);background:#16152c}
 .edition{position:absolute;bottom:3.5%;right:3.2%;font-weight:850;font-size:clamp(11px,1.8vh,16px);letter-spacing:.13em;text-shadow:1px 2px var(--ink);color:#fff3c6}
 #paused{width:min(94vw,670px);grid-template-columns: .89fr 1.11fr;gap:14px 28px;padding:clamp(20px,4.2vh,35px)}
 #paused h2{grid-column:1/-1;margin:0 0 7px}
-#pauseActions{display:grid;align-content:center;gap:13px}
+#pauseActions{display:grid;align-content:center;gap:9px}
 #climate{display:grid;align-content:center;gap:7px;min-width:0;text-align:left}
 #forecast{position:relative;overflow:hidden;clip-path:var(--corner);height:83px;background:#231f43}
 #skyline{width:100%;height:100%;image-rendering:pixelated}
@@ -264,9 +264,9 @@ body.inspect{--dash:clamp(346px,35vw,550px);background:#16152c}
 @media(max-width:620px) and (orientation:portrait){
  #paused{width:min(90vw,366px);grid-template-columns:1fr;padding:20px 24px;gap:16px;max-height:82vh}
  #paused h2{margin:0;font-size:22px}
- #pauseActions{grid-template-columns:1fr 1fr;gap:7px}
+ #pauseActions{grid-template-columns:1fr 1fr;gap:6px}
  #paused .btn{font-size:14px;height:40px}
- #resume{grid-column:1/-1}
+ #resume,#home{grid-column:1/-1}
  #forecast{height:66px}
  #climate{gap:5px}
 }
@@ -287,7 +287,7 @@ body.inspect{--dash:clamp(346px,35vw,550px);background:#16152c}
     <button class="btn" id="guide"><svg viewBox="0 0 20 16"><path fill-rule="evenodd" d="M3 2h14v2h2v4h1v6h-2v1h-3v-1h-2v-2H7v2H5v1H2v-1H0V8h1V4h2zm1 3v2H2v2h2v2h2V9h2V7H6V5zm8 2v2h2V7zm3-2v2h2V5z"/></svg>操作指南</button>
    </div>
   </div>
-  <div class="edition">V 5.0　/　昼夜行车</div>
+  <div class="edition">V 5.1　/　昼夜行车</div>
 </div>
 <nav id="quick">
  <button id="mute" class="icon" title="音效开关 · V" aria-label="关闭音效"><svg viewBox="0 0 20 20"><path d="M1 7h4V5h2V3h2V1h2v18H9v-2H7v-2H5v-2H1z"/><path id="waves" d="M13 6h2v2h1v4h-1v2h-2V6zm2-4h2v2h2v3h1v6h-1v3h-2v2h-2v-2h2v-3h1V7h-1V4h-2z"/><path id="cross" d="M13 6h2v2h2V6h2v2h-1v1h-1v2h1v1h1v2h-2v-2h-2v2h-2v-2h1v-1h1V9h-1V8h-1z"/></svg></button>
@@ -347,6 +347,7 @@ body.inspect{--dash:clamp(346px,35vw,550px);background:#16152c}
   <button class="btn primary" id="resume">继续游戏</button>
   <button class="btn" id="openMap">城市地图</button>
   <button class="btn" id="pauseGuide">操作指南</button>
+  <button class="btn" id="recover">返回车道</button>
   <button class="btn" id="retry">重试委托</button>
   <button class="btn" id="home">返回标题</button>
   </div>
@@ -991,7 +992,7 @@ function front(b,x,z,a,w,h,idx){
  b.local();
 }
 function building(b,x,z,w,d,h,index){
- b.local();solid(x,z,w+.16,d+.16,h);
+ b.local();solid(x,z,w,d,h);
  const c=pick(['96768a','b88182','745876','685575','69829b']);
  b.box(x,2.05,z,w,4.1,d,'624668',0,20+index%8);
  const skin=8+floor(rand()*12);
@@ -1131,12 +1132,17 @@ function city(){
   base.box(x,.04,z,width,.12,depth,'c39c90',4);
   base.box(x-(width===4?1:0),.35,z+Math.sign(z),width===4?.45:width,.67,depth===4?.45:depth,'705874');
  }
+ for(const k of [-1,1]){
+  base.box(208.2,.35,k*267,31.2,.67,.45,'705874');
+  base.box(223.8,.6,k*261.5,.18,.12,11,'845e72');
+  for(let i=257;i<=266;i+=4)base.box(223.8,.34,k*i,.22,.72,.24,'4a4359');
+ }
  bridge(base);
  base.box(232,-.22,32,45,.65,38,'9e6458');
  for(let i=210;i<254;i++)base.tile(i+.53,.109,32,.938,38,i%2?'d8946d':'df9d73');
  for(const s of [-1,1]){
-  base.box(232,.94,32+s*18.8,45,.16,.21,'763e55');
-  for(let i=210;i<=254;i+=4)base.box(i,.52,32+s*18.8,.3,1.1,.3,'433550');
+  base.box(238.88,.94,32+s*18.8,30.26,.16,.21,'763e55');
+  for(let i=224;i<=254;i+=3)base.box(i,.52,32+s*18.8,.3,1.1,.3,'433550');
  }
  base.box(254,.94,32,.18,.16,38,'763e55');
  for(let j=14;j<51;j+=4)base.box(254,.52,j,.3,1.1,.3,'433550');
@@ -1146,7 +1152,7 @@ function city(){
    base.bar([s*7,.2,f*3.58],[0,16,f*1.91],.12,'ffcb61',1);
  }
  base.box(0,.36,0,17,.66,7,'5c3355');base.local();
- solid(232,32,15,12,1.2);
+ obstacles.push(angledBox(232,32,17,7,1.2,.66));
  for(let i=0;i<6;i++){
   const x=259+(i%2)*36,z=-154+i*67;
   base.local(x,-.43,z,i*.72);
@@ -1186,9 +1192,10 @@ function city(){
       for(let k=-1;k<=1;k++)b.box(208.56,.9,z+t*12+k,.15,.76,.16,'2f304b');
     }
     lamp(b,201,z===96?110:z+1,Math.PI);
-    if(z!==32)b.box(209.75,.6,z,.18,.12,64,'845e72');
-    else for(let s of [-1,1])b.box(209.75,.6,z+25.5*s,.18,.12,13,'845e72');
-    for(let i=-30;i<32;i+=4)if(z!==32||abs(i)>18)b.box(209.75,.34,z+i,.22,.72,.24,'4a4359');
+    // The promenade opens onto the sand. The guardrail now follows the water.
+    if(z!==32)b.box(223.8,.6,z,.18,.12,64,'845e72');
+    else for(const s of [-1,1])b.box(223.8,.6,z+25.4*s,.18,.12,13.2,'845e72');
+    for(let i=-30;i<32;i+=4)if(z!==32||abs(i)>18)b.box(223.8,.34,z+i,.22,.72,.24,'4a4359');
     for(let i=0;i<3;i++){
       const c=pick(paints),j=z-26+i*19;if(z===32&&abs(j-z)<20)continue;
       b.box(220,1.19,j,.11,2.4,.11,'ca8b65');b.box(220,2.45,j,3.4,.22,3.4,c);b.box(220,2.74,j,2.4,.36,2.4,'fff2e4');
@@ -1287,7 +1294,7 @@ function vehicle(type,paint){
 function person(p,t,hero){
  const b=moving;
  const x=p.x,z=p.z,a=p.a,walk=p.walk||0;
- const run=sin(p.phase||0)*walk,feet=(!room&&road(p)>7.94?.098:.018)+(p.jump||0),bob=abs(run)*.072+sin(t*3)*.009;
+ const run=sin(p.phase||0)*walk,feet=(!room&&p.x>=210&&!pier(p)?-.013:!room&&road(p)>7.94?.098:.018)+(p.jump||0),bob=abs(run)*.072+sin(t*3)*.009;
  const suit=looks[save.look];
  const jacket=hero?suit.color:p.flash>0?'ff8154':p.color,arm=hero?suit.arm:jacket,hair=hero?'251925':p.hair,skin=hero?'ed9861':p.skin;
  const legs=hero?suit.pants:p.officer?'192a4a':'363451';
@@ -1424,7 +1431,7 @@ function drawActors(t){
  drawSignals(b);
  for(const c of cars){
    if(!visible(c.x,c.z,3,130))continue;
-   const y=road(c)>8?.107:.016;
+   const y=c.x>=210&&!pier(c)?-.011:road(c)>8?.107:.016;
    b.local(c.x,y,c.z,c.a);b.tile(0,.012,0,2.75,5.46,'2b223c',5);
    b.tile(0,.016,0,1.98,4.25,'1e2037');
    c.lift=y;streetFleet.push(c);carDetails(b,c);
@@ -1731,12 +1738,37 @@ function getIn(){
  }
  sound('door');
 }
+function freeRoadSpot(q,car){
+ if(car?carWalls({...q}):blocked(q,HERO_R))return false;
+ for(const v of cars){
+  if(v===car||abs(q.x-v.x)>5||abs(q.z-v.z)>5)continue;
+  if(!car){if(carContact(v,q,HERO_R+.16))return false}
+  else if(dist(q,v)<4.84)return false;
+ }
+ for(const p of [...walkers,...officers]){
+  if(p.officer&&!p.onFoot)continue;
+  if(car?carContact(q,p,WALK_R+.15):dist(q,p)<.96)return false;
+ }
+ return true;
+}
 function resetRoad(){
- const p=focus();
- if(abs(p.x-lineX(p.x))<abs(p.z-lineZ(p.z))){p.x=lineX(p.x)+(cos(p.a)>0?3:-3);p.a=cos(p.a)>0?0:Math.PI}
- else{p.z=lineZ(p.z)+(sin(p.a)>0?3:-3);p.a=sin(p.a)>0?Math.PI/2:-Math.PI/2}
- p.x=clamp(p.x,WEST-3,EAST+3);p.z=clamp(p.z,NORTH-3,SOUTH+3);
- p.v=p.side=p.steer=0;p.rearTrail=null;p.sliding=false;camYaw=p.a;camFree=0;camDist=0;toast('已回到车道');
+ const p=focus(),north=onNorthRoad(p);
+ let spot=null;
+ for(const vertical of [north,!north]){
+  const side=vertical?(cos(p.a)>=0?1:-1):(sin(p.a)>=0?1:-1);
+  // Search the current lane first. Other traffic and people stay put.
+  for(const delta of [0,5,-5,10,-10,15,-15,21,-21,28,-28]){
+   const q=vertical?
+    {x:lineX(p.x)+side*3.16,z:clamp(p.z+delta,NORTH+5,SOUTH-5),a:side>0?0:Math.PI}:
+    {x:clamp(p.x+delta,WEST+5,EAST-5),z:lineZ(p.z)+side*3.16,a:side*Math.PI/2};
+   if(freeRoadSpot(q,player.car)){spot=q;break}
+  }
+  if(spot)break;
+ }
+ if(!spot){toast('附近车道被占用','稍后再试');return}
+ Object.assign(p,spot,{v:0,side:0,steer:0,contact:0,stuck:0,rearTrail:null,sliding:false,braking:false,boosting:false});
+ player.jump=player.vy=0;camYaw=p.a;camFree=0;camDist=0;camPitch=player.car?.2:.155;
+ keys.clear();follow(0,true);toast('已回到空闲车道');
 }
 
 function sparks(x,y,z,col,n=9){
@@ -1839,6 +1871,8 @@ function drive(c,dt){
  const throttle=+has('KeyW','ArrowUp'),back=+has('KeyS','ArrowDown'),hand=has('Space');
  const steer=+has('KeyD','ArrowRight')-has('KeyA','ArrowLeft');
  const speed=abs(c.v),s=sin(c.a),co=cos(c.a);
+ const startX=c.x,startZ=c.z,startAngle=c.a;
+ c.contact=max(0,(c.contact||0)-dt);
  c.boosting=has('ShiftLeft','ShiftRight')&&throttle&&!back&&!hand&&c.v>=0;
  const spec=prestigeSpecs[c.type-5];
  const tune=engineLevel(c),top=(spec?spec.top:[32,27,26,33,36][c.type])+tune*2.6;
@@ -1851,15 +1885,16 @@ function drive(c,dt){
  c.v+=dt*(1-wet*(c.braking?.27:.11))*(power-(back&&!hand?(c.v>0?28:9):0)+(c.boosting?(save.perks.nitro?19:14):0));
  if(!throttle&&!back||hand)c.v=Math.sign(c.v)*max(0,abs(c.v)-dt*(hand?18*(1-.27*wet):3.5+speed*.11));
  c.v=clamp(c.v,-10,max(limit,speed-20*dt));
- const change=c.steer*clamp(speed/4.5)*(hand?3.01:2.15-speed*.020)*(1-.073*wet)*(spec?.turn||1)*Math.sign(c.v)*dt;
+ const pullingOut=c.contact>0&&steer&&(throttle||back)&&speed<3;
+ const rate=pullingOut?max(.46,clamp(speed/4.5)):clamp(speed/4.5);
+ const change=c.steer*rate*(hand?3.01:2.15-speed*.020)*(1-.073*wet)*(spec?.turn||1)*(pullingOut?throttle-back:Math.sign(c.v))*dt;
  c.a=wrap(c.a+change);
  c.side=(c.side-c.v*change)*Math.exp(-dt*(hand?2.37:9.4)*(1-.34*wet));
  c.sliding=speed>7&&(hand||abs(c.side)>4.4-wet*1.2);
  c.x+=(s*c.v+co*c.side)*dt;c.z+=(-co*c.v+s*c.side)*dt;
- const wall=carWalls(c);
- if(wall){
-  c.v*=-.22;c.side*=.19;
-  if(hitCD<=0&&speed>6.8)damage(min(26,speed*.66));if(!player.car)return;
+ const inward=slideContact(c,dt);
+ if(hitCD<=0&&inward>6.8){
+  damage(min(26,inward*.66));if(!player.car)return;
  }
  trackWheels(c,dt);
  if((c.sliding||wet>.22&&speed>7)&&Math.random()<dt*(24+wet*17)){
@@ -1888,10 +1923,24 @@ function drive(c,dt){
     damage(min(20,impact*.54));if(!player.car)return;
    }
    if(v.auto){v.wait=.58;v.v=0}
-   if(!v.cop)c.v*=.84;
-   carWalls(c);carWalls(v);
+   if(!v.cop&&impact>2)c.v*=.84;
+   c.contact=.32;slideContact(c,dt);carWalls(v);
   }
  }
+ // Opposed contacts can trap a rotating car between a post and a wall.
+ // Reject an impossible pose and keep the last valid heading for reversing.
+ if(c.contact>0){
+  if(carWalls({...c})){
+   const old={x:startX,z:startZ,a:startAngle};
+   if(!carWalls(old)){Object.assign(c,old);c.v=c.side=0}
+  }
+  const barelyMoving=hypot(c.x-startX,c.z-startZ)<.32*dt;
+  c.stuck=barelyMoving&&(throttle||back)&&!hand?(c.stuck||0)+dt:0;
+  if(c.stuck>1.18&&!trial){
+   toast('试试倒车并转向',touch?'点右下角「复位」回到车道':'按 R 回到附近的空闲车道',2.4);
+   c.stuck=-4;
+  }
+ }else c.stuck=0;
 }
 function foot(dt){
  let dx=+has('KeyD','ArrowRight')-has('KeyA','ArrowLeft'),dz=+has('KeyW','ArrowUp')-has('KeyS','ArrowDown');
@@ -1989,12 +2038,12 @@ function follow(dt,snap){
  let d=len,eye=(driving?3.14:2.3+player.jump*.48)+(camFar?driving?2.5:1.37:0);
  for(let i=.42;i<len;i+=.31){
   const x=p.x-sin(a)*i,z=p.z+cos(a)*i;
-  if(solidsAt(x,z).some(b=>b.h>2&&insideSolid(b,x,z,.20))){d=max(.52,i-.39);break}
+  if(solidsAt(x,z).some(b=>b.h>2&&!b.radius&&b.r-b.l>.5&&b.b-b.t>.5&&insideSolid(b,x,z,.20))){d=max(.52,i-.39);break}
  }
  camDist=camDist===0||snap?d:min(d,camDist+dt*10);
  const ratio=camDist/len;
  Object.assign(camera,{x:p.x-sin(a)*camDist,y:mix(driving?3.1:2.69+player.jump*.6,eye,ratio)+shake*(Math.random()-.5),z:p.z+cos(a)*camDist,a,
-  p:camPitch+(1-ratio)**2*.58+(camFar&&!driving?.124:0),f:(innerWidth<innerHeight?1.16:1.62)-(driving&&p.boosting?.135:0)});
+  p:camPitch+(1-ratio)**2*(driving?.84:.68)+(camFar&&!driving?.124:0),f:(innerWidth<innerHeight?1.16:1.62)-(driving&&p.boosting?.135:0)});
  camera.update();
 }
 
@@ -2004,36 +2053,74 @@ function follow(dt,snap){
 'use strict';
 // Character discs, round trunks, and a vertical capsule projected onto each car's wheelbase.
 const WALK_R=.355,HERO_R=.37;
+// The outer limits are the inner faces of the visible rails. The two
+// water rectangles leave one continuous passage between beach and pier.
+const limits={l:WEST-10.775,r:253.91,t:NORTH-10.775,b:SOUTH+10.775};
+const water=[{l:223.71,r:420,t:-520,b:13.305},{l:223.71,r:420,t:50.695,b:520}];
+const SKIN=.000025;
+function angledBox(x,z,width,depth,h,a){
+ const ca=cos(a),sa=sin(a),u=width/2,v=depth/2;
+ const dx=abs(u*ca)+abs(v*sa),dz=abs(u*sa)+abs(v*ca);
+ return {x,z,ca,sa,u,v,h,l:x-dx,r:x+dx,t:z-dz,b:z+dz};
+}
 function insideSolid(b,x,z,r){
  if(b.radius)return (x-b.x)**2+(z-b.z)**2<(b.radius+r)**2;
- const dx=x-clamp(x,b.l,b.r),dz=z-clamp(z,b.t,b.b);
+ if(x<b.l-r||x>b.r+r||z<b.t-r||z>b.b+r)return false;
+ let dx,dz;
+ if(b.ca!==undefined){
+  const u=(x-b.x)*b.ca+(z-b.z)*b.sa,v=(z-b.z)*b.ca-(x-b.x)*b.sa;
+  dx=max(abs(u)-b.u,0);dz=max(abs(v)-b.v,0);
+  return dx*dx+dz*dz<r*r||abs(u)<b.u&&abs(v)<b.v;
+ }
+ dx=x-clamp(x,b.l,b.r);dz=z-clamp(z,b.t,b.b);
  return dx*dx+dz*dz<r*r||(x>b.l&&x<b.r&&z>b.t&&z<b.b);
 }
 function blocked(p,r){
- return p.x<WEST-9+r||p.x>(abs(p.z-32)<19-r?254:209)-r||p.z<NORTH-9+r||p.z>SOUTH+9-r
+ return p.x<limits.l+r||p.x>limits.r-r||p.z<limits.t+r||p.z>limits.b-r
+  ||(p.x>223.71-r&&water.some(b=>insideSolid(b,p.x,p.z,r)))
   ||solidsAt(p.x,p.z).some(b=>insideSolid(b,p.x,p.z,r));
 }
-function bump(p,x,z,r,skipTrees=false){
- let px=p.x+x,pz=p.z+z;
- for(const b of solidsAt(px,pz)){
-  if(skipTrees&&b.radius)continue;
-  if(!insideSolid(b,px,pz,r))continue;
-  let dx=px-(b.radius?b.x:clamp(px,b.l,b.r)),dz=pz-(b.radius?b.z:clamp(pz,b.t,b.b));
-  const len=hypot(dx,dz),radius=r+(b.radius||0);
-  if(len>.00001){px+=dx*(radius/len-1);pz+=dz*(radius/len-1)}
-  else if(b.radius)px+=radius;
-  else{
-   const options=[[b.l-r-px,0],[b.r+r-px,0],[0,b.t-r-pz],[0,b.b+r-pz]];
-   const shift=options.sort((a,b)=>abs(a[0]+a[1])-abs(b[0]+b[1]))[0];
-   px+=shift[0];pz+=shift[1];
-  }
+// Resolve in the object's local coordinates. When a moving object has
+// pushed the centre inside a box, use the nearest face, never a zero normal.
+function separateSolid(p,b,r){
+ if(!insideSolid(b,p.x,p.z,r))return false;
+ const angled=b.ca!==undefined;
+ let x=p.x,z=p.z,l=b.l,t=b.t,right=b.r,bottom=b.b;
+ if(angled){
+  x=(p.x-b.x)*b.ca+(p.z-b.z)*b.sa;z=(p.z-b.z)*b.ca-(p.x-b.x)*b.sa;
+  l=-b.u;right=b.u;t=-b.v;bottom=b.v;
  }
- let side=209-r;
- if(px>side&&abs(pz-32)>19-r&&px-side>abs(pz-32)-19+r)pz=32+Math.sign(pz-32)*(19-r);
- if(abs(pz-32)<=19.0001-r)side=254-r;
- px=clamp(px,WEST-9+r,side);pz=clamp(pz,NORTH-9+r,SOUTH+9-r);
- const hit=abs(px-x-p.x)+abs(pz-z-p.z)>.00001;
- p.x=px-x;p.z=pz-z;return hit;
+ let dx=x-(b.radius?b.x:clamp(x,l,right)),dz=z-(b.radius?b.z:clamp(z,t,bottom));
+ const len=hypot(dx,dz),reach=r+(b.radius||0)+SKIN;
+ if(len>.000001){
+  const scale=reach/len-1;dx*=scale;dz*=scale;
+ }else if(b.radius){dx=reach;dz=0}
+ else{
+  const side=x-l<right-x?l-reach-x:right+reach-x;
+  const end=z-t<bottom-z?t-reach-z:bottom+reach-z;
+  dx=abs(side)<abs(end)?side:0;dz=dx?0:end;
+ }
+ p.x+=angled?dx*b.ca-dz*b.sa:dx;p.z+=angled?dx*b.sa+dz*b.ca:dz;
+ return true;
+}
+function bump(p,x,z,r,skipTrees=false){
+ const q={x:p.x+x,z:p.z+z};
+ let hit=false;
+ for(let pass=0;pass<(skipTrees?1:4);pass++){
+  let moved=false;
+  for(const b of solidsAt(q.x,q.z)){
+   if(skipTrees&&b.radius)continue;
+   if(separateSolid(q,b,r))moved=true;
+  }
+  if(q.x>223.71-r)for(const edge of water)if(separateSolid(q,edge,r))moved=true;
+  const px=clamp(q.x,limits.l+r,limits.r-r),pz=clamp(q.z,limits.t+r,limits.b-r);
+  if(abs(px-q.x)+abs(pz-q.z)>1e-8)moved=true;
+  q.x=px;q.z=pz;
+  if(!moved)break;
+  hit=true;
+ }
+ if(hit){p.x=q.x-x;p.z=q.z-z}
+ return hit;
 }
 // Normal points from the closest point along the car axis toward the contact.
 function carContact(c,p,r){
@@ -2046,16 +2133,40 @@ function carContact(c,p,r){
  if(d<.0001){x=-az;z=ax}else{x/=d;z/=d}
  return {x,z,depth};
 }
+const probes=[-1,1,0,-.5,.5];
 function carWalls(c){
  const x=sin(c.a)*1.22,z=-cos(c.a)*1.22;
  let hit=false;
- // The index includes a 3 m margin, enough for either bumper.
- for(const b of solidsAt(c.x,c.z))if(b.radius){
-  const n=carContact(c,b,b.radius);
-  if(n){c.x-=n.x*n.depth;c.z-=n.z*n.depth;hit=true}
+ for(let pass=0;pass<4;pass++){
+  let moved=false;
+  for(const b of solidsAt(c.x,c.z))if(b.radius){
+   const n=carContact(c,b,b.radius);
+   if(n){c.x-=n.x*(n.depth+SKIN);c.z-=n.z*(n.depth+SKIN);moved=true}
+  }
+  for(const k of probes)if(bump(c,x*k,z*k,.99,true))moved=true;
+  if(!moved)break;
+  hit=true;
  }
- for(const s of [-1,0,1])hit=bump(c,x*s,z*s,.99,true)||hit;
  return hit;
+}
+// Resolve only the component into the wall. Preserve momentum parallel
+// to the wall, including when backing out along a kerb.
+function slideContact(c,dt){
+ const x=c.x,z=c.z;
+ if(!carWalls(c))return 0;
+ const dx=c.x-x,dz=c.z-z,n=hypot(dx,dz);
+ if(n<.000001)return 0;
+ const sa=sin(c.a),ca=cos(c.a);
+ const front=(dx*sa-dz*ca)/n,right=(dx*ca+dz*sa)/n;
+ const impact=max(0,-c.v*front-c.side*right);
+ const impulse=impact*(impact>6.8&&abs(front)>.77?1.13:1);
+ c.v+=impulse*front;c.side+=impulse*right;
+ if(abs(front)<.73&&abs(c.v)>.42&&impact>.005){
+  const tangent=atan2(-front*Math.sign(right),abs(right));
+  c.a=wrap(c.a+tangent*min(1,dt*7.4));
+ }
+ c.contact=.32;
+ return impact;
 }
 function separatePeople(a,b,share){
  const dx=a.x-b.x,dz=a.z-b.z;
@@ -2337,7 +2448,10 @@ function dial(g,cx,cy,r,big=false){
   for(let i=WEST;i<=EAST;i+=64)rect(g,i-sz/2,NORTH-8,sz,depth,color);
   for(let i=NORTH;i<=SOUTH;i+=64)rect(g,WEST-8,i-sz/2,width,sz,color);
  }
- for(const b of obstacles)rect(g,b.l,b.t,b.r-b.l,b.b-b.t,'#55496c');
+ for(const b of obstacles){
+  if(b.ca===undefined)rect(g,b.l,b.t,b.r-b.l,b.b-b.t,'#55496c');
+  else{g.save();g.translate(b.x,b.z);g.rotate(atan2(b.sa,b.ca));rect(g,-b.u,-b.v,2*b.u,2*b.v,'#55496c');g.restore()}
+ }
  for(const s of parks)rect(g,s.x-21,s.z-21,42,42,'#41837a');
  if(big){
   for(const [t,x,y] of [['北岬新区',-75,-225],['落霞西城',-251,87],['南湾货港',-161,226],['西山街区',-161,-90],['北湾大道',-32,-160],['星荟中心',35,-35],['南港码头',-32,160],['海星栈桥',226,29],['椰风海岸',162,157],['彩虹街区',-96,37]])text2(g,t,x,y,14,'#e8d0dd','center',700,1.5);
@@ -2605,7 +2719,7 @@ $('map').onclick=e=>{
  if(place)return setPlace(place);
  const carMark=prestigeCars.find(v=>v!==focus()&&dist(p,v)<11);
  if(carMark){waypoint=carMark;state('play');toast('前往 '+carMark.name);return}
- p.z=clamp(p.z,NORTH-7,SOUTH+7);p.x=clamp(p.x,WEST-7,abs(p.z-32)<18?253:208);
+ p.z=clamp(p.z,NORTH-7,SOUTH+7);p.x=clamp(p.x,WEST-7,abs(p.z-32)<18?253:222.5);
  if(blocked(p,.6)){
   if(pier(p))p.z=21;
   else if(onNorthRoad(p))p.x=lineX(p.x);else p.z=lineZ(p.z);
@@ -2897,7 +3011,7 @@ function roomModel(kind){
     block(s*10.16,-4+i*2.5,1.24,1.24,1.4);
    }
   }
-  block(-5.76,0,2.17,4.96,2);block(5.76,0,2.17,4.96,2);
+  block(-5.76,0,2.01,4.57,2);block(5.76,0,2.01,4.57,2);
  }else{
   for(const s of [-1,1]){
    if(kind==='arms'){
@@ -2979,11 +3093,12 @@ function moveInside(dt){
   separatePeople(player,o,1);
  }
  for(const k of room.staff){k.a=dist(k,player)<7?dir(k,player):Math.PI;separatePeople(player,k,1)}
- for(const b of room.solids)if(insideSolid(b,player.x,player.z,HERO_R)){
-  const x=player.x-clamp(player.x,b.l,b.r),z=player.z-clamp(player.z,b.t,b.b),l=hypot(x,z);
-  if(l>.0001){player.x+=x*(HERO_R/l-1);player.z+=z*(HERO_R/l-1)}
+ for(let pass=0;pass<4;pass++){
+  let hit=false;
+  for(const b of room.solids)if(separateSolid(player,b,HERO_R))hit=true;
+  player.x=clamp(player.x,.62-room.w,room.w-.62);player.z=clamp(player.z,.62-room.d,room.d-.62);
+  if(!hit)break;
  }
- player.x=clamp(player.x,.62-room.w,room.w-.62);player.z=clamp(player.z,.62-room.d,room.d-.62);
  followRoom(dt,false);
 }
 function followRoom(dt,snap){
@@ -3604,8 +3719,7 @@ function arrangeCars(){
  const types=room.g.kind==='dealer'?motorTypes:[save.favorite,...[0,...motorTypes].filter(t=>t!==save.favorite&&ownedSpec(t))];
  room.bays=types.map((type,i)=>{
   const v={...bayPosition(i),type};
-  const rx=i===8?1.12:2.46,rz=i===8?2.4:1.85;
-  room.solids.push({l:v.x-rx,r:v.x+rx,t:v.z-rz,b:v.z+rz,h:1.84});
+  room.solids.push(angledBox(v.x,v.z,2.02,4.57,1.84,v.a));
   return v;
  });
 }
@@ -4182,6 +4296,7 @@ function state(next){
  $('pad').hidden=!touch||mode!=='play';$('pause').hidden=mode!=='play'||!touch;
  $('startLabel').textContent=initialized||save.started?'继续游戏':'开始游戏';
  $('retry').hidden=mission===5||!!room||!!trial;
+ $('recover').hidden=!!room||!!trial;
  $('openMap').hidden=!!trial;
  $('openMap').textContent=room?'室内导览':'城市地图';
  keys.clear();finger=null;mouseFire=lookHold=camBack=false;
@@ -4218,6 +4333,7 @@ $('openMap').onclick=()=>{if(room){room.plan=true;state('play')}else state('map'
 $('mapBack').onclick=()=>state('play');
 $('selectJob').onclick=()=>{job(selectedJob);state('play')};
 $('home').onclick=()=>{persist();state('menu')};
+$('recover').onclick=()=>{if(!room&&!trial)resetRoad();state('play')};
 $('retry').onclick=()=>{
  if(mission===2&&player.car===redCar){player.car.v=0;getIn()}
  heat=arrest=evade=0;clearPolice();job(mission);state('play');
