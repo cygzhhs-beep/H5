@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#18132f">
-<title>落日湾 · SUNSET BAY DEV 8.1 · 开发测试版</title>
+<title>落日湾 · SUNSET BAY DEV 8.2 · 开发测试版</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -756,7 +756,8 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
 #fallCard :is(small,strong,span,b){display:block;font-weight:800}
 #fallCard small{font-size:clamp(10px,1.8vh,16px);color:#ffc99e;letter-spacing:.28em}
 #fallCard strong{font-size:clamp(34px,8vh,86px);font-weight:1000;letter-spacing:.16em;margin:.07em auto;color:#ff705a;text-shadow:0 4px #a92c46}
-#fallCard span{font-size:clamp(15px,3vh,28px);color:#fff3df}
+#fallCard span{font-size:clamp(15px,3vh,28px);color:#fff3df;padding:0 12px}
+#fallCard span::before{content:'死亡原因　';color:#ffc99e;font-size:.81em}
 #fallCard i{display:block;width:24%;height:3px;background:#9dfbe8;transform-origin:left;margin:1.75vh auto;animation:rescue 2.85s .65s linear both}
 #fallCard b{font-size:clamp(11px,2vh,17px);color:#b4cadf}
 @keyframes rescue{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -806,7 +807,7 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
 <body>
 <div id="bounds"><div id="playfield">
 <section id="devPanel" hidden>
-<header><div><small>SUNSET BAY　/　DEV 8.1</small><h2>开发测试面板</h2></div><button id="devClose">返回游戏</button></header>
+<header><div><small>SUNSET BAY　/　DEV 8.2</small><h2>开发测试面板</h2></div><button id="devClose">返回游戏</button></header>
 <p id="devStats"></p><div id="devGrid"></div>
 <p>F2 打开或收起。手机可从暂停菜单进入。此版本独立保存，联机时仅显示运行状态。</p></section>
 <canvas id="screen" aria-label="落日湾三维游戏场景"></canvas>
@@ -823,7 +824,7 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
     <button class="btn" id="guide"><svg viewBox="0 0 20 16"><path fill-rule="evenodd" d="M3 2h14v2h2v4h1v6h-2v1h-3v-1h-2v-2H7v2H5v1H2v-1H0V8h1V4h2zm1 3v2H2v2h2v2h2V9h2V7H6V5zm8 2v2h2V7zm3-2v2h2V5z"/></svg>操作指南</button>
    </div>
   </div>
-  <div class="edition">DEV 8.1　/　独立测试存档</div>
+  <div class="edition">DEV 8.2　/　独立测试存档</div>
 </div>
 <button id="devStart">开发面板 · F2</button><button id="titleWide" hidden>横屏优先</button>
 <nav id="quick">
@@ -837,7 +838,7 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
 <section id="chairs" hidden aria-label="车内选座"><header>车内选座 <button id="chairClose" aria-label="关闭选座">×</button></header>
 <div id="chairGrid"><button></button><button></button><button></button><button></button></div><p id="chairNote"></p></section>
 <button id="viewKey" hidden aria-label="切换第一与第三人称">视角</button>
-<aside id="fallCard" hidden role="status"><div><small>落日湾　/　急救记录</small><strong>行动终止</strong><span id="fallWhy"></span><i></i><b>正在送往医院</b></div></aside>
+<aside id="fallCard" hidden role="status"><div><small>落日湾　/　死亡记录</small><strong>你已死亡</strong><span id="fallWhy"></span><i></i><b id="fallNext">正在送往医院</b></div></aside>
 <button id="squadKey" hidden aria-label="打开联机队伍">队伍</button>
 <div id="pad" hidden>
  <div id="arrows">
@@ -967,7 +968,7 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
    </div>
   </div>
   <p class="phoneGuide">手机横屏时，左手按住方向键左右滑动，右手可在油门、刹车和氮气键之间滑动。车内按住射击键滑动瞄准。点「换弹」补满弹匣，点换枪切换武器，长按打开武器栏。右下角黄色是自己，蓝色是队友。点空框换座，司机下车后点「接手」直接驾驶。点「视角」切换人称，点小地图选地点。点左上角暂停，可切换横屏模式或创建四人房间。</p>
-  <div class="common"><b>M</b> 地图与赚钱任务　<b>C</b> 第一 / 第三人称　<b>Q E</b> 转动镜头　<b>Esc</b> 暂停<br>移动鼠标转动视角，左键或 J 开火，按 R 换弹，打空后自动换弹。驾驶位可用手枪和冲锋枪，其他座位可用全部已购武器。G 切回上把，Tab 和滚轮循环切换。<br>快捷键 1–9、0、-、=、[、] 对应枪械店图标。<br>走进店门或按 B 进店，靠近店员按 F 交谈，B 离店。4S 店和车库按 F 看车。<br>试驾时按 F 还车。买车、改装和车漆保存在当前浏览器。<br>支线「云端航线」可搭电梯上楼，按 F 登机。W S 前进后退，A D 转向，空格上升，Shift 下降。<br>多人联机选择「联机赛车」，全员确认后发车。<br>在室外按 N 切换时段，T 切换天气。暂停菜单可调整湿路倒影。<br><b>K</b> 隐藏或恢复委托，自由探索期间单人任务暂停。<br><b>O</b> 多人联机，队友停车后按 F 乘车，停车后再按 F 下车<br>　<b>U</b> 使用急救包　<b>F</b> 处理橙色随机事件<br>地图「双城」接新主线，「支线」接单，「住处」查看藏身点。<br>完成指定任务可获武器。枪械店提供 14 种武器和防弹衣，点「新到 6」查看新款。<br>击杀路人一星警告，连续击杀逐星上升。袭警至少二星。<br>二星开火，三星多车追捕，四星增派装甲车，五星空中拦截。<br>甩开直升机降至四星，甩开装甲车降至三星。三星及以下可直接脱逃。<br>路人有概率掉落绿色钞票，步行或开车靠近可拾取。</div>
+  <div class="common"><b>M</b> 地图与赚钱任务　<b>C</b> 第一 / 第三人称　<b>Q E</b> 转动镜头　<b>Esc</b> 暂停<br>移动鼠标转动视角，左键或 J 开火，按 R 换弹，打空后自动换弹。驾驶位可用手枪和冲锋枪，其他座位可用全部已购武器。所有武器均可损伤车辆。命中后车顶会短暂显示车况条，近距离爆炸也会波及自己的车。G 切回上把，Tab 和滚轮循环切换。<br>快捷键 1–9、0、-、=、[、] 对应枪械店图标。<br>走进店门或按 B 进店，靠近店员按 F 交谈，B 离店。4S 店和车库按 F 看车。<br>试驾时按 F 还车。买车、改装和车漆保存在当前浏览器。<br>支线「云端航线」可搭电梯上楼，按 F 登机。W S 前进后退，A D 转向，空格上升，Shift 下降。<br>多人联机选择「联机赛车」，全员确认后发车。<br>在室外按 N 切换时段，T 切换天气。暂停菜单可调整湿路倒影。<br><b>K</b> 隐藏或恢复委托，自由探索期间单人任务暂停。<br><b>O</b> 多人联机，队友停车后按 F 乘车，停车后再按 F 下车<br>　<b>U</b> 使用急救包　<b>F</b> 处理橙色随机事件<br>地图「双城」接新主线，「支线」接单，「住处」查看藏身点。<br>完成指定任务可获武器。枪械店提供 14 种武器和防弹衣，点「新到 6」查看新款。<br>击杀路人一星警告，连续击杀逐星上升。袭警至少二星。<br>二星开火，三星多车追捕，四星增派装甲车，五星空中拦截。<br>甩开直升机降至四星，甩开装甲车降至三星。三星及以下可直接脱逃。<br>路人有概率掉落绿色钞票，步行或开车靠近可拾取。</div>
   <button id="helpBack" class="btn primary">返 回</button>
  </section>
  <section id="paused" class="card" hidden>
@@ -2415,7 +2416,7 @@ function nearestCar(){
 }
 function nearShop(){return shops.find(g=>dist(focus(),g)<5.8)}
 function getIn(){
- if(racing()||skyTrip)return;
+ if(racing()||skyTrip||fatal)return;
  $('gunTray').hidden=true;
  let v=player.car;
  if(duo.online&&crewDoor(v||nearestCar()))return;
@@ -2431,6 +2432,7 @@ function getIn(){
   camYaw=v.a;camPitch=viewNeutral();camFree=0;camDist=0;
  }else{
   v=nearestCar();if(!v){toast('靠近一辆车再按 F');return}
+  if(v.hp<=0){toast('车辆损毁','请等待抢修或换一辆车');return}
   if(v.cop&&!takePatrol(v,duo.slot))return;
   if(v.auto)toast('临时车辆','离开后不会存入车库',1.25)
   v.soloSeat=0;v.auto=false;v.intent=v.steer=0;v.v=0;player.car=v;player.aim=false;camYaw=v.a;camFree=0;camPitch=viewNeutral();camDist=0;
@@ -2472,33 +2474,30 @@ function damage(n,cause='意外受伤'){
  shake=.15;flash=.25;hitCD=.71;sound('hit');
  sparks(c.x+sin(c.a)*1.84,.84,c.z-cos(c.a)*1.84,'ffb947');
  if(c.hp<=0){
-  if(player.car||trial)busted(player.car?'车辆损坏':cause);
+  if(player.car)wreckCar(c,cause);
   else startFatal(cause);
  }
 }
-function busted(reason){
- if(fatal||skyTrip||racing())return;
+function respawnAfterFatal(reason){
+ if(trial){endTrial(reason);return}
  clearBills();
- if(trial){trial.left=0;trial.end=reason;return}
- const hospital=!player.car&&player.hp<=0?closestHospital(player):null;
- if(duo.run)endDuoTask('行动中断');
- if(duo.online){if(duo.host)releaseRider(duo.slot);else netSend({t:'release'})}
+ const hospital=closestHospital(player);
+ // Leave a borrowed car with the surviving crew, even when its owner respawns.
+ const recall=!duo.online||!seatCar(starter);
  save.cash=max(0,save.cash-100);
- if(player.car){player.car.v=player.car.side=0;player.car.hp=100;player.car.boosting=false}
- if(player.car!==starter&&dist(starter,at(196,108))>10)starter.v=0;
- mouseFire=false;keys.clear();
- Object.assign(player,{x:193.9,z:110,a:0,hp:100,car:null,walk:0,aim:false,jump:0,vy:0});
- Object.assign(starter,{x:196,z:108,a:0,hp:100,v:0,side:0,auto:false});
- heat=arrest=evade=0;clearPolice();camYaw=.085;camPitch=viewNeutral();camDist=0;camFree=0;
- ordnance=[];
- const relocated=!hospital&&homeSpawn();
- if(hospital){
-  Object.assign(player,{x:hospital.x,z:hospital.z,a:Math.PI/2});
-  const carSpot=freeApron(hospital,starter);
-  if(carSpot)Object.assign(starter,carSpot,{a:Math.PI/2});
-  camYaw=player.a;
+ mouseFire=false;keys.clear();hitCD=1.5;
+ Object.assign(player,{x:hospital.x,z:hospital.z,a:Math.PI/2,hp:100,car:null,walk:0,aim:false,jump:0,vy:0});
+ if(recall){
+  stopEngine(starter);
+  Object.assign(starter,{a:Math.PI/2,hp:100,disabled:0,auto:false,sync:null,soloSeat:0});
+  const spot=freeApron(hospital,starter);
+  if(spot)Object.assign(starter,spot);
+  if(netGuest())netSend({t:'recovered'});
+  else if(duo.online)publishBody(starter,false);
  }
- job(mission,false);banner(reason,hospital?'医院救治完成，已恢复生命':relocated?'已返回'+residences[activeHome()].name:freeExplore()?'已返回海岸':'已返回海岸，当前委托重新开始',3);
+ heat=arrest=evade=0;clearPolice();camYaw=player.a;camPitch=viewNeutral();camDist=camFree=0;
+ ordnance=[];effects=[];notification=null;
+ job(mission,false);banner('已接受急救','医院救治完成，已恢复生命',3);
 }
 function crime(level,force=false){
  if(racing())return;
@@ -2573,7 +2572,7 @@ function updatePolice(dt){
  let near=1000;
  for(const c of police){
   const d=dist(c,p);near=min(near,d);
-  if(c.disabled){c.v=0;c.disabled-=dt;if(c.disabled<=0){c.disabled=0;c.hp=c.armored?280:110}continue}
+  if(c.disabled){c.v=0;c.disabled-=dt;if(c.disabled<=0)restartEngine(c,carMaxHP(c));continue}
   if(c.officer&&c.officer.onFoot&&d<34&&!c.armored){c.v=0;continue}
   if(d>166&&last===p){c.warp+=dt;if(c.warp>2&&heat>1&&evade<.55){
    Object.assign(c,roadPoint(p.x+(p.x>0?-64:64),p.z));c.warp=0;c.a=dir(c,p)}}
@@ -2610,6 +2609,7 @@ function updatePolice(dt){
  if(evade>=1)escapeStage();
 }
 function drive(c,dt){
+ if(c.hp<=0){stopEngine(c);return}
  const throttle=+(has('KeyW','ArrowUp')||touch&&W>H&&has('ShiftLeft')),back=+has('KeyS','ArrowDown'),hand=has('Space');
  const steer=+has('KeyD','ArrowRight')-has('KeyA','ArrowLeft');
  const speed=abs(c.v),s=sin(c.a),co=cos(c.a);
@@ -2636,7 +2636,7 @@ function drive(c,dt){
  c.x+=(s*c.v+co*c.side)*dt;c.z+=(-co*c.v+s*c.side)*dt;
  const inward=slideContact(c,dt);
  if(hitCD<=0&&inward>6.8){
-  damage(min(26,inward*.66));if(!player.car)return;
+  damage(min(26,inward*.66),'撞上障碍物');if(!player.car)return;
  }
  trackWheels(c,dt);
  if((c.sliding||wet>.22&&speed>7)&&Math.random()<dt*(24+wet*17)){
@@ -2661,7 +2661,7 @@ function drive(c,dt){
     policeCrime();v.ramAfter=time+2.8;
    }
    if(hitCD<=0&&impact>7&&speed>4){
-    damage(min(20,impact*.54));if(!player.car)return;
+    damage(min(20,impact*.54),v.cop?'与警车相撞':'与车辆相撞');if(!player.car)return;
    }
    if(v.auto){v.wait=.58;v.v=0}
    if(!v.cop&&impact>2)c.v*=.84;
@@ -2705,7 +2705,12 @@ function traffic(dt){
  const trafficTargets=[...cars,...walkers.filter(p=>p.crossing&&!p.down)];
  if(!player.car&&!room&&!skyTrip)trafficTargets.push(player);
  if(duo.online)for(const p of duo.peers.values())if(outside(p)&&p.type<0)trafficTargets.push(p);
+ for(const c of cars)if(c.disabled&&(!c.cop||c.station)){
+  if(c.hp>0)c.disabled=0;
+  else if((c.disabled-=dt)<=0)restartEngine(c,10);
+ }
  for(const c of cars)if(c.auto){
+  if(c.hp<=0){stopEngine(c);continue}
   let t=c.loop[c.next],d=dist(c,t);
   if(d<2.7){c.next=(c.next+1)%4;t=c.loop[c.next];d=dist(c,t)}
   c.wait-=dt;
@@ -2737,6 +2742,10 @@ function traffic(dt){
  crowd(dt);
 }
 function simulate(dt){
+ if(!racing()&&!skyTrip&&!room){
+  if(player.hp<=0){startFatal('意外受伤');return}
+  if(player.car?.hp<=0){wreckCar(player.car);return}
+ }
  time+=dt;camFree-=dt;hitCD-=dt;crimeCD-=dt;fireCD-=dt;flash=max(0,flash-dt);shake=max(0,shake-dt);
  tickReload(dt);
  const orbit=+has('KeyE')-has('KeyQ');
@@ -2758,6 +2767,7 @@ function simulate(dt){
    enterRoom(door);return;
   }
  }
+ if(fatal)return;
  if(!racing()){updateTrigger();stepOrdnance(dt)}
  if(fatal)return;
  if(!netGuest()){traffic(dt);if(!racing())updatePolice(dt)}
@@ -3031,6 +3041,35 @@ function shotLength(a,reach,yEnd){
  }
  return reach;
 }
+// Match the two rounded ends and the sides of the collision capsule. Distances
+// are measured to the bodywork, not the parked car's origin.
+function firstCarOnRay(src,a,limit,ignore){
+ const sx=sin(a),sz=-cos(a);
+ let nearest=null;
+ for(const c of cars){
+  if(c===ignore)continue;
+  const x=c.x-src.x,z=c.z-src.z,t=x*sx+z*sz;
+  if(t< -2.3||t>limit+2.3||abs(x*sz-z*sx)>2.3)continue;
+  const ax=sin(c.a),az=-cos(c.a);
+  const across=x*az-z*ax,along=x*ax+z*az;
+  const side=sx*az-sz*ax,forward=sx*ax+sz*az;
+  let d=Infinity;
+  if(abs(across)<=1&&abs(along)<=1.25)d=0;
+  else if(abs(side)>.00001){
+   const edge=(across-Math.sign(side))/side;
+   if(edge>=0&&abs(edge*forward-along)<=1.25)d=edge;
+  }
+  for(const end of [-1.25,1.25]){
+   const u=x+ax*end,v=z+az*end,off=u*sz-v*sx;
+   if(abs(off)>1)continue;
+   const near=u*sx+v*sz-sqrt(max(0,1-off*off));
+   if(near>=0)d=min(d,near);
+   else if(u*u+v*v<=1)d=0;
+  }
+  if(d<limit){limit=d;nearest={car:c,d}}
+ }
+ return nearest;
+}
 // Cash belongs to the local player. Only the collected amount goes into the save.
 const bills=[];
 let cashFlash=null;
@@ -3082,17 +3121,31 @@ function fire(followUp=false){
  if(w.ammo){launchRound(slot,w);return}
  const angleTo=o=>abs(wrap(dir(src,o)-a));
  const bystanders=walkers.filter(p=>!p.dead&&!p.down);
- const target=officers.filter(o=>o.onFoot&&!o.stunned).concat(bystanders)
+ const range=shotLength(a,w.reach,1.4);
+ const front=firstCarOnRay(src,a,range,player.car);
+ let target=officers.filter(o=>o.onFoot&&!o.stunned).concat(bystanders)
   .filter(p=>{const d=dist(src,p);return d<w.reach&&angleTo(p)<(spread?.26:min(.18,.05+.39/max(d,.3)))&&cleanSight(src,p,player.car)})
   .sort((p,q)=>dist(src,p)-dist(src,q))[0];
  const targets=duo.run||freeExplore()?[]:drones.filter(o=>o.hp>0&&dist(o,src)<w.reach&&angleTo(o)<(slot===3||gunKinds[slot]==='狙击枪' ? .48 : 1.17))
    .sort((p,q)=>angleTo(p)-angleTo(q)).filter(o=>shotLength(dir(src,o),dist(o,src),o.y)>=dist(o,src));
+ if(front){
+  if(target&&dist(src,target)>=front.d)target=null;
+  if(targets.length&&dist(src,targets[0])>=front.d)targets.length=0;
+ }
  if(target&&(!targets.length||target.officer&&angleTo(target)<=angleTo(targets[0]))){targets.length=0;player.a=dir(src,target)}
  if(targets.length)player.a=dir(src,targets[0]);
  const yaw=player.a;
  const origin=[src.x+.38*cos(yaw)+sin(yaw),1.48+src.jump,src.z+.38*sin(yaw)-cos(yaw)];
  origin[1]+=roadY(src.x);
  const beam=end=>{const tip=[...end];tip[1]+=roadY(end[0]);shotTrace(origin,tip,w.color);effects.push(Object.assign([...origin],{end:tip,col:w.color,life:min(.118,w.delay*.83),width:slot===3||slot===13 ? .089 : .044}));sparks(...end,w.color,3)};
+ const struck=new Set();
+ const vehicleBeam=(hit,dir,len,edge)=>{
+  const d=hit?hit.d:len;
+  beam([src.x+sin(dir)*d,1.16,src.z-cos(dir)*d]);
+  if(hit&&!struck.has(hit.car)){
+   struck.add(hit.car);sharedCarHit(hit.car,slot,edge);
+  }
+ };
  if(targets.length){
   for(const o of targets){
    if(abs(wrap(dir(src,o)-yaw))>(spread?.35:.001))continue;
@@ -3103,18 +3156,10 @@ function fire(followUp=false){
  }else if(target){
   beam([target.x,1.24,target.z]);
   if(target.officer)hitOfficer(target,w.power);else strikeCivilian(target,w.power);
- }else{
-  let range=shotLength(a,w.reach,1.4);
-  const v=cars.filter(v=>v!==player.car&&dist(v,src)<range&&angleTo(v)*dist(src,v)<1.26).sort((p,q)=>dist(p,player)-dist(q,player))[0];
-  if(v){
-   beam([v.x,1,v.z]);sharedCarHit(v,w.power);
-  }
-  else beam([src.x+sin(a)*range,1.4,src.z-cos(a)*range]);
-
- }
+ }else vehicleBeam(front,a,range,false);
  if(spread)for(const da of [-.29,-.14,.14,.29]){
-  const len=shotLength(yaw+da,w.reach,1.54);
-  beam([src.x+sin(yaw+da)*len,1.54,src.z-cos(yaw+da)*len]);
+  const dir=yaw+da,len=shotLength(dir,w.reach,1.54);
+  vehicleBeam(firstCarOnRay(src,dir,len,player.car),dir,len,true);
  }
  sound(w.fx);
 }
@@ -3161,7 +3206,13 @@ function transact(){
  switch(activeShop.kind){
   case 'hospital':if(choice)save.kits++;else player.hp=100;break;
   case 'style':if(!save.wardrobe.includes(choice))save.wardrobe.push(choice);wearLook(choice);break;
-  case 'repair':if(choice)save.tune++;else room.serviced.hp=100;break;
+  case 'repair':
+    if(choice)save.tune++;else{
+     const v=room.serviced;v.hp=100;v.disabled=0;
+     if(netGuest())netSend({t:'fixed',cid:cityId(v),shop:shops.indexOf(room.g)});
+     else publishBody(v,false);
+    }
+    break;
   case 'paint':room.serviced.paint=choice;break;
   case 'mall':save.perks[item.key]=true;break;
  }
@@ -3401,6 +3452,20 @@ function drawHUD(){
     const q=camera.project(d.x,d.y,d.z);if(q.d<1||q.x<0||q.x>W)continue;
     bar(g,q.x-20,q.y-27,40,4,d.hp/3,red);
    }
+ }
+ // A short-lived meter follows the vehicle hit, keeping the driving HUD clear.
+ const nowHit=performance.now();
+ for(const v of cars){
+  if(v===c||!(v.hitUntil>nowHit))continue;
+  const q=camera.project(v.x,roadY(v.x)+2.45,v.z);
+  if(q.d<1||q.x<0||q.x>W||q.y<0||q.y>H)continue;
+  const ratio=clamp(v.hp/carMaxHP(v)),width=touch?52:68;
+  g.save();g.translate(q.x,q.y);g.scale(sc,sc);
+  g.globalAlpha=clamp((v.hitUntil-nowHit)/250);
+  pill(g,-width/2-4,-6,width+8,12,'#121831e8');
+  rect(g,-width/2,-2.5,width,5,'#672d3e');
+  rect(g,-width/2,-2.5,width*ratio,5,ratio<.2?red:ratio<.5?gold:aqua);
+  g.restore();
  }
  for(const shop of shops){
   const d=dist(shop,p);
@@ -5689,7 +5754,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 'use strict';
 // MQTT messages are non-retained. Each browser only subscribes to its random
 // inbox and, as owner, one particular room's discovery topic.
-const BAY_TOPIC='sunset-bay/81dev/',BAY_BROKER='wss://broker.emqx.io:8084/mqtt';
+const BAY_TOPIC='sunset-bay/82dev/',BAY_BROKER='wss://broker.emqx.io:8084/mqtt';
 const bayDelay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let relayBus=null,relayHint='';
 function relayAddress(raw){
@@ -5769,7 +5834,7 @@ class BayBroker{
      };
      ws.onerror=failed;ws.onclose=failed;
     }else{
-     const c=connection=this.mqtt=new Paho.Client(BAY_BROKER,'sb81'+this.id);
+     const c=connection=this.mqtt=new Paho.Client(BAY_BROKER,'sb82'+this.id);
      c.onConnectionLost=failed;
      c.onMessageArrived=m=>{
       if(!current()||m.retained||m.payloadBytes.length>180000)return;
@@ -5905,7 +5970,7 @@ function prepareLanKit(){
    const hash=await crypto.subtle.digest('SHA-256',page);
    if(bayBase64(new Uint8Array(hash))!==digest)throw Error();
    const url=URL.createObjectURL(new Blob([bayBytes(start),page,bayBytes(end)],{type:'application/zip'}));
-   const a=document.createElement('a');a.href=url;a.download='SunsetBay-8.1-LAN.zip';a.click();
+   const a=document.createElement('a');a.href=url;a.download='SunsetBay-8.2-LAN.zip';a.click();
    setTimeout(()=>URL.revokeObjectURL(url),20000);
    netNote('解压后运行 npm run relay，用同一 Wi-Fi 打开终端显示的地址。');
   }catch{netNote('下载未成功，请刷新页面后重试。')}
@@ -5946,17 +6011,17 @@ async function bayZip(data,undo){
 }
 // Independent, absolute transforms, so a dropped update never blocks the next one.
 function motionRow(p,seq){
- const flags=+p.aim|p.fall<<1|p.flying<<2|p.vest<<3|p.active<<4|p.boost<<5|p.brake<<6|p.loan<<7;
+ const flags=+p.aim|p.fall<<1|p.flying<<2|p.vest<<3|p.active<<4|p.boost<<5|p.brake<<6|p.loan<<7|p.reinforced<<8;
  return [seq,p.slot,round(p.x*100),round(p.z*100),round(p.a*1000),round(p.v*100),round(p.walk*100),round(p.jump*100),flags,
   p.gun,p.look,round(p.sky*100),p.type,p.paint,p.hp,p.heat,p.room,p.run,p.phase,p.cid,round(p.body*100),
-  p.special?.map((v,i)=>round(v*(i===2?1000:100)))||null,p.parked.map((v,i)=>i===2?round(v*1000):i<2||i===5?round(v*100):v)];
+  p.special?.map((v,i)=>round(v*(i===2?1000:100)))||null,p.parked.map((v,i)=>i===2?round(v*1000):i<2||i===5?round(v*100):v),p.bodyRev||0,p.homeRev||0];
 }
 function parseMotion(r){
- if(!Array.isArray(r)||r.length!==23||!r.slice(0,21).every(Number.isFinite)||!slotOK(r[1])||
+ if(!Array.isArray(r)||r.length!==25||!Number.isSafeInteger(r[23])||!Number.isSafeInteger(r[24])||!r.slice(0,21).every(Number.isFinite)||!slotOK(r[1])||
    !Array.isArray(r[22])||r[22].length!==6||!r[22].every(Number.isFinite)||
    r[21]!==null&&(!Array.isArray(r[21])||r[21].length!==3||!r[21].every(Number.isFinite)))return;
  const [motion,slot,x,z,a,v,walk,jump,f,gun,look,sky,type,paint,hp,heat,room,run,phase,cid,body,s,b]=r;
- return {t:'move',motion,slot,x:x/100,z:z/100,a:a/1000,v:v/100,walk:walk/100,jump:jump/100,gun,look,sky:sky/100,type,paint,hp,heat,room,run,phase,cid,body:body/100,
+ return {t:'move',motion,slot,bodyRev:r[23],homeRev:r[24],reinforced:!!(f&256),x:x/100,z:z/100,a:a/1000,v:v/100,walk:walk/100,jump:jump/100,gun,look,sky:sky/100,type,paint,hp,heat,room,run,phase,cid,body:body/100,
   aim:!!(f&1),fall:!!(f&2),flying:!!(f&4),vest:!!(f&8),active:!!(f&16),boost:!!(f&32),brake:!!(f&64),loan:!!(f&128),
   special:s&&[s[0]/100,s[1]/100,s[2]/1000],parked:[b[0]/100,b[1]/100,b[2]/1000,b[3],b[4],b[5]/100]};
 }
@@ -6097,7 +6162,7 @@ class BayLink{
    if(!this.batch)this.batch=setTimeout(()=>this.flush(),this.bus.address?5:15);
   }else{
    this.queue.push(text);
-   if(['bye','handoff','moved','deny','welcome','prize','start','stop','seats','finish','invite','accept','ready','raceGate','chair','door','harm','cue'].includes(item.t))this.flush();
+   if(['bye','handoff','moved','deny','welcome','prize','start','stop','seats','finish','invite','accept','ready','raceGate','chair','door','harm','cue','carHit','carHP','blast','fixed','wreck','recovered','caught'].includes(item.t))this.flush();
    else if(!this.soon)this.soon=setTimeout(()=>this.flush(),9);
   }
  }
@@ -6143,7 +6208,7 @@ class BayLink{
  async negotiate(){
   try{
    const pc=this.createRTC();if(!pc)return;
-   this.useRTC(pc.createDataChannel('sunset81',{ordered:true}));
+   this.useRTC(pc.createDataChannel('sunset82',{ordered:true}));
    this.useMotion(pc.createDataChannel('position',{ordered:false,maxRetransmits:0}));
    await pc.setLocalDescription(await pc.createOffer());
    if(this.current)this.wire({k:'rtc',desc:pc.localDescription.toJSON()});
@@ -6215,7 +6280,7 @@ class BayLink{
 'use strict';
 // Four-digit room discovery uses the selected relay. Manual pairing remains independent.
 const lobbyAlphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const lobbyURL='https://cygzhhs-beep.github.io/H5/sunset-bay/dev/?v=8.1#room=';
+const lobbyURL='https://cygzhhs-beep.github.io/H5/sunset-bay/dev/?v=8.2#room=';
 let lobby=null,manualMode=false;
 function makeCode(n=6){
  const bytes=crypto.getRandomValues(new Uint8Array(n));
@@ -6805,6 +6870,7 @@ function receiveDuo(ch,data){
   if(id===duo.slot||!duo.ids.includes(id))return;
   if(ch.receivedMotion&&(!Number.isSafeInteger(m.motion)||m.motion<=(ch.receivedMotion.get(id)||0)))return;
   const p=readPose(m,id);if(!p)return;
+  if(duo.host&&p.fall){l.reviveBy=performance.now()+14000;l.arrestUntil=0}
   ch.receivedMotion?.set(id,m.motion);
   if(!duo.host)applyMovingSeat(p,id);
   if(duo.host){syncRemoteCar(id,p);netSend(p.packet,id)}
@@ -6838,8 +6904,12 @@ function crewPulse(){
     for(const m of waitingMembers()){releaseRider(m.id);removeCrewCar(m.id)}
    }
   }
-  if(trial&&!seatOf(duo.slot))relaySeats([...duo.seats,[cityId(trial.c),duo.slot]]);
-  if((mode!=='play'||room)&&[...duo.peers.values()].some(p=>outside(p)&&p.active))backgroundCity(dt);
+  if(trial&&!fatal&&!seatOf(duo.slot))relaySeats([...duo.seats,[cityId(trial.c),duo.slot]]);
+  if((mode!=='play'||room||fatal)&&[...duo.peers.values()].some(p=>outside(p)&&p.active))backgroundCity(dt);
+  // A falling pose acknowledges an arrest. Retry only until it arrives.
+  if(duo.tick%8===0)for(const link of duo.links.values()){
+   if(link.arrestUntil>now)crewSend(link,{t:'caught',seq:link.arrestSeq});
+  }
   if(duo.tick%(awake?2:20)===0)sendCity();
   if(lobby&&duo.tick%36===0&&duo.links.size)netSend(rosterPacket());
   // Race time follows the monotonic clock, even when rendering delays a pulse.
@@ -6853,6 +6923,7 @@ function localPose(){
  return {t:'move',slot:duo.slot,x:p.x,z:p.z,a:p.a,v:c?c.v:0,walk:player.walk,jump:player.jump,aim:!!player.aim,
   gun:handGun(),look:activeLook(),fall:!!fatal,sky:skyTrip?player.skyY:0,flying:flying(),vest:save.vest>0,type:c?c.type:-1,paint:c?c.paint:0,hp:Math.ceil(player.hp),heat,
   room:room?shops.indexOf(room.g):-1,active:mode==='play'&&!trial&&!skyTrip&&!fatal,run:duo.run?.id||0,phase:duo.run?.phase||0,
+  bodyRev:c?.bodyRev||0,homeRev:starter.bodyRev||0,reinforced:!!save.perks.armor,
   cid:c?cityId(c):0,body:c?c.hp:0,boost:!!c?.boosting,brake:!!c?.braking,
   loan:!!trial,special:redCar?[redCar.x,redCar.z,redCar.a]:null,
   parked:[starter.x,starter.z,starter.a,starter.type,starter.paint,starter.hp]};
@@ -6870,6 +6941,7 @@ function readPose(m,id){
   fall:m.fall===true,sky:Number.isFinite(m.sky)?clamp(m.sky,0,135):0,flying:m.flying===true,aim:m.aim===true,vest:m.vest===true,gun:crewIndex(m.gun,weapons.length,0),look:crewIndex(m.look,looks.length,0),
   walk:clamp(m.walk),jump:clamp(m.jump,0,3),v:clamp(m.v,-65,105),hp:crewIndex(m.hp,101,0),heat:crewIndex(m.heat,6,0),
   room:crewIndex(m.room,shops.length),active:m.active===true,run:Number.isSafeInteger(m.run)?m.run:0,phase:crewIndex(m.phase,12,0),
+  bodyRev:Number.isSafeInteger(m.bodyRev)?m.bodyRev:0,homeRev:Number.isSafeInteger(m.homeRev)?m.homeRev:0,reinforced:m.reinforced===true,
   body:clamp(m.body,0,100),boost:m.boost===true,brake:m.brake===true,cid:Number.isSafeInteger(m.cid)?m.cid:0,
   loan:m.loan===true,special:Array.isArray(m.special)&&m.special.length===3&&m.special.every(Number.isFinite)&&validXZ(...m.special)?m.special:null,
   parked:[park[0],park[1],wrap(park[2]),crewIndex(park[3],models.length,0),crewIndex(park[4],paints.length,0),clamp(park[5],0,100)]};
@@ -6915,7 +6987,7 @@ function drawPartner(b,t){
 <script>
 'use strict';
 // Discover the current owner before taking over a room after a disconnect.
-const SLOT_GRACE=90000,RECENT_KEY='sunsetBay.recent81dev';
+const SLOT_GRACE=90000,RECENT_KEY='sunsetBay.recent82dev';
 Object.assign(duo,{leader:0,members:new Map(),recovering:false});
 const activeIds=()=>[duo.slot,...[...duo.links.keys()].sort()];
 const waitingMembers=()=>[...duo.members.values()].filter(m=>m.until>0);
@@ -7201,7 +7273,7 @@ function applySeats(rows,stop=null){
   keys.clear();$('gunTray').hidden=$('chairs').hidden=true;volley=null;mouseFire=false;camDist=0;sound('door');
  }
  duo.seats=rows;duo.rideWait=0;
- if(now&&(!player.car||cityId(player.car)!==now[0])&&!room){
+ if(now&&(!player.car||cityId(player.car)!==now[0])&&!room&&!fatal){
   const c=findCityCar(now[0]);
   if(c){
    player.car=c;player.aim=false;player.jump=0;camYaw=c.a;camDist=camFree=0;camPitch=viewNeutral();keys.clear();
@@ -7248,6 +7320,7 @@ function seatRequest(id,cid){
   if(abs(c.v)>9)return deny('先减速再下车');
   releaseRider(id,true);return;
  }
+ if(c.hp<=0)return deny('车辆损毁，请等待抢修');
  if(dist(p,c)>5.4)return deny('请靠近车门');
  if(row&&abs(c.v)>3||abs(c.v)>15)return deny('请等车辆停稳');
  if(!row&&cid<0&&cid!==-1-id&&cid!==-11-id)return deny('等车主上车后即可搭乘');
@@ -7271,10 +7344,15 @@ function syncRemoteCar(id,p){
  const key=-1-id;
  let carObj=findCityCar(key);
  if(!carObj){
-  carObj=car(x,z,a,type,paint);Object.assign(carObj,{netId:key,owner:id,netPrivate:true});
+  carObj=car(x,z,a,type,paint);Object.assign(carObj,{netId:key,owner:id,netPrivate:true,hp,bodyRev:p.homeRev});
  }
  const ownRow=seatCar(carObj);
- if(ownRow?ownRow[1]===id:!(performance.now()<carObj.parkedUntil))Object.assign(carObj,{x,z,a,type,paint,hp});
+ // A late movement sample must never restore a car that was just shot.
+ if(ownRow?ownRow[1]===id:!(performance.now()<carObj.parkedUntil)){
+  if(type!==carObj.type){carObj.bodyRev=p.homeRev;carObj.disabled=0}
+  if((carObj.bodyRev||0)===p.homeRev&&hp>0&&!carObj.disabled)carObj.hp=hp;
+  Object.assign(carObj,{x,z,a,type,paint});
+ }
  if(p.special){
   const [xx,zz,aa]=p.special,cid=-11-id;
   let v=findCityCar(cid)||car(xx,zz,aa,4,1);
@@ -7294,13 +7372,15 @@ function syncRemoteCar(id,p){
  const row=seatOf(id);
  if(!row||row[1]!==id||p.cid!==row[0])return;
  const c=findCityCar(row[0]);if(!c)return;
- Object.assign(c,{x:p.x,z:p.z,a:p.a,v:p.v,auto:false,boosting:p.boost,braking:p.brake,hp:p.body,paint:p.paint});
+ if((c.bodyRev||0)===p.bodyRev&&p.body>0&&!c.disabled)c.hp=p.body;
+ if(c.hp<=0)return;
+ Object.assign(c,{x:p.x,z:p.z,a:p.a,v:p.v,auto:false,boosting:p.boost,braking:p.brake,paint:p.paint});
 }
 function applyMovingSeat(p,id){
  const seat=seatOf(id);
  if(!seat||seat[1]!==id||seat[0]!==p.cid||!p.active||p.type<0)return;
  const c=findCityCar(p.cid);
- if(!c||c===player.car&&!passenger())return;
+ if(!c||c===player.car&&!passenger()||(c.bodyRev||0)!==p.bodyRev||c.hp<=0||p.body<=0)return;
  c.driveTick=performance.now();
  c.sync={x:p.x,z:p.z,a:p.a};
  c.v=p.v;c.braking=p.brake;c.boosting=p.boost;c.hp=p.body;
@@ -7312,7 +7392,7 @@ function sendCity(full=false){
  const refresh=full||duo.tick%12===0;
  const targets=[...duo.links].filter(([,l])=>refresh||l.ch.direct||l.ch.bus?.address||duo.tick%4===0);
  if(!targets.length)return;
- const v=cars.map(c=>[...wirePose(c),c.type,c.paint,round(c.v*10),round(c.hp),+!!c.auto+2*!!c.cop+4*!!c.station+8*!!c.armored+16*!!c.braking+32*!!c.boosting+64*!!c.disabled,c.intent||0,c.next||0,round((c.wait||0)*10)]);
+ const v=cars.map(c=>[...wirePose(c),c.type,c.paint,round(c.v*10),round(c.hp*100)/100,+!!c.auto+2*!!c.cop+4*!!c.station+8*!!c.armored+16*!!c.braking+32*!!c.boosting+64*!!c.disabled,c.intent||0,c.next||0,round((c.wait||0)*10),c.bodyRev||0,c.disabled||0]);
  const guards=officers.map(o=>[...wirePose(o),cityId(o.car),+!!o.onFoot,+!!o.aim,round(o.stunned*10),o.hp,round(o.walk*10),o.skin,round(o.home.x*100),round(o.home.z*100),round(o.delay*100)]);
  const h=airUnit;
  const air=h?[...wirePose(h),round(h.y*100),+h.tracking,h.mark?[h.mark.x,h.mark.z,h.mark.left]:null]:null;
@@ -7325,7 +7405,7 @@ function sendCity(full=false){
   // only need IDs between full snapshots. Always include occupied and police cars.
   const nearby=v.map((row,i)=>{
    const c=cars[i],cid=row[0];
-   return cid<0||c.cop||occupied.has(cid)||dist(c,spot)<(c.auto?112:38)?row:cid;
+   return cid<0||c.cop||c.hitUntil>performance.now()||occupied.has(cid)||dist(c,spot)<(c.auto?112:38)?row:cid;
   });
   crewSend(link,{...snapshot,v:nearby});
  }
@@ -7381,24 +7461,27 @@ function readCity(m){
  if(redCar){redCar.netId=-11-duo.slot;next.push(redCar)}
  for(const a of m.v){
   if(Number.isSafeInteger(a)&&a>0){const c=old.get(a);if(c)next.push(c);continue}
-  if(!atPose(a)||a.length!==12||!a.every(Number.isFinite))continue;
-  const [id,,,,type,paint,v,hp,flags,intent]=a;
+  if(!atPose(a)||a.length!==14||!a.every(Number.isFinite))continue;
+  const [id,,,,type,paint,v,hp,flags,intent,,,rev,stall]=a;
+  const prior=old.get(id);
+  if(prior)acceptBody(prior,hp,rev,stall);
   if(id===-duo.slot-1||id===-duo.slot-11){
    const own=id===-duo.slot-1?starter:redCar;
    if(own&&m.seats.some(s=>s[0]===id&&s[1]!==duo.slot)&&!(performance.now()-own.driveTick<200)){
-    aimReplica(own,a,!!room);own.v=v/10;own.hp=hp;
+    if(rev>=(own.bodyRev||0)){aimReplica(own,a,!!room);own.v=v/10;own.hp=hp}
    }
    continue;
   }
   if(id===-duo.slot-21||crewIndex(type,models.length)<0||crewIndex(paint,paints.length)<0)continue;
-  const c=old.get(id)||{netId:id,side:0,steer:0};
+  const c=prior||{netId:id,side:0,steer:0,bodyRev:rev};
   next.push(c);
   if(c===player.car&&!passenger())continue;
   const team=m.seats.some(s=>s[0]===id);
+  if(rev<(c.bodyRev||0))continue;
   const fresh=team&&performance.now()-c.driveTick<200;
   if(!fresh)aimReplica(c,a,!visitorCity.seen||mode!=='play'||!!(flags&2)&&!heat||!team&&!(flags&3));
   Object.assign(c,{type,paint,v:fresh?c.v:v/10,hp:fresh?c.hp:hp,auto:!!(flags&1),cop:!!(flags&2),station:!!(flags&4),armored:!!(flags&8),
-   braking:!!(flags&16),boosting:!!(flags&32),disabled:flags&64?1:0,intent,next:crewIndex(a[10],4,0),wait:a[11]/10});
+   braking:!!(flags&16),boosting:!!(flags&32),disabled:flags&64?stall:0,intent,next:crewIndex(a[10],4,0),wait:a[11]/10});
   if(id<0){c.owner=(-1-id)%10;c.netPrivate=true}
   if(type>=5)c.name=models[type];
  }
@@ -7481,8 +7564,17 @@ function policeDamage(n,cause='遭警员射击'){
 }
 function arrestTarget(){
  const id=duo.online?lawVictim():0;
- if(id===duo.slot){busted('被警员截停');return}
- toSlot(id,{t:'caught'});releaseRider(id);heat=arrest=evade=0;clearPolice();
+ if(id===duo.slot)startFatal('被警员截停');
+ else{
+  const link=duo.links.get(id);
+  if(link){
+   link.arrestSeq=(link.arrestSeq||0)+1;
+   link.arrestUntil=performance.now()+7000;
+   toSlot(id,{t:'caught',seq:link.arrestSeq});
+  }
+ }
+ if(duo.online)releaseRider(id,true);
+ heat=arrest=evade=0;clearPolice();
  if(duo.run)endDuoTask('队员被截停，行动中止');
 }
 function remoteAct(id,fn){
@@ -7494,13 +7586,66 @@ function reportImpact(kind,v,power){
  netSend({t:'impact',kind,id:cityId(v),power});
  return true;
 }
-function sharedCarHit(v,power){
- if(reportImpact('car',v,power))return;
- v.wait=3;
- if(v.cop){
-  policeCrime();
-  if(!v.station&&!v.disabled&&(v.hp-=power*23)<=0){v.disabled=8;v.v=0;toast('拦截车辆暂时停驶')}
+// Per-weapon body damage. Weapon IDs match the shop and existing saves.
+const carPower=[5,3,18,14,7,32,46,82,9,3,21,5,8,40];
+const carMaxHP=c=>c.armored?280:c.cop&&!c.station?110:100;
+function stopEngine(c){
+ Object.assign(c,{v:0,side:0,steer:0,boosting:false,braking:false,sliding:false,rearTrail:null,driveTick:0});
+}
+function showCarHit(c){
+ c.hitUntil=performance.now()+1650;
+ if(c===player.car){shake=max(shake,.1);flash=max(flash,.14)}
+ if(mode==='play'&&!room&&dist(focus(),c)<95){
+  sparks(c.x,roadY(c.x)+1.08,c.z,'ffbe61',5);
+  if(c===player.car)sound('hit');
  }
+}
+function publishBody(c,hit,reason){
+ c.bodyRev=(c.bodyRev||0)+1;
+ if(hit)showCarHit(c);
+ if(duo.online&&duo.host)netSend({t:'carHP',cid:cityId(c),hp:c.hp,rev:c.bodyRev,stall:c.disabled||0,hit,reason});
+}
+function acceptBody(c,hp,rev,stall,hit=false,reason){
+ if(!c||!Number.isSafeInteger(rev)||rev<=(c.bodyRev||0)||!Number.isFinite(hp)||!Number.isFinite(stall))return;
+ c.bodyRev=rev;c.hp=clamp(hp,0,280);c.disabled=clamp(stall,0,10);
+ if(hit)showCarHit(c);
+ if(c.hp<=0){
+  stopEngine(c);
+  if(c===player.car)startFatal(typeof reason==='string'?reason.slice(0,40):'车辆损毁');
+ }
+}
+// Only the host records the final body revision and clears the whole seat row.
+// Report destruction before releasing seats so every occupant sees its cause.
+const wreckCauses=['撞上障碍物','与车辆相撞','与警车相撞','遭警员射击','装甲警车撞击','遭空中拦截'];
+function wreckCar(c,cause){
+ const reason=cause&&cause!=='意外受伤'?'车辆损毁 · '+cause:'车辆损毁';
+ c.hp=0;c.disabled=8;stopEngine(c);
+ if(netGuest())netSend({t:'wreck',cid:cityId(c),cause});
+ else publishBody(c,true,reason);
+ if(c===player.car)startFatal(reason);
+ else if(c.cop)toast('警车暂时停驶');
+ if(duo.online&&duo.host&&seatCar(c))relaySeats(duo.seats.filter(row=>row[0]!==cityId(c)));
+}
+function weaponDamage(c,slot,factor=1){
+ if(netGuest()||racing()||!carPower[slot]||factor<=0||c.hp<=0)return;
+ const driver=duo.online?seatCar(c)?.[1]:undefined;
+ const protectedCar=slotOK(driver)&&driver!==duo.slot?duo.peers.get(driver)?.reinforced:c===player.car&&save.perks.armor;
+ // Keep the established pursuit balance for active interceptors.
+ const base=c.cop&&!c.station?(slot===6?125:slot===7?230:weapons[slot].power*23):carPower[slot];
+ const loss=max(1,round(base*factor*(protectedCar?.7:1)));
+ c.hp=max(0,round((c.hp-loss)*100)/100);
+ if(c.auto)c.wait=max(c.wait||0,weapons[slot].ammo?4:3);
+ if(c.hp<=0)wreckCar(c,slot===6?'手雷爆炸':slot===7?'RPG 爆炸':weapons[slot].name+'射击');
+ else publishBody(c,true);
+}
+function restartEngine(c,hp){
+ c.disabled=0;c.hp=hp;publishBody(c,false);
+}
+function sharedCarHit(c,slot,edge=false){
+ if(!Number.isInteger(slot)||!weapons[slot]||weapons[slot].ammo)return;
+ if(netGuest()){netSend({t:'carHit',cid:cityId(c),slot,edge});return}
+ if(c.cop)policeCrime();
+ weaponDamage(c,slot,edge?.5:1);
 }
 function shotTrace(a,end,color){
  if(!duo.online)return;
@@ -7513,7 +7658,14 @@ function handleCityPacket(m,from){
   if(!duo.ids.includes(id)||!validXZ(m.x,m.z)||![m.a,m.range].every(Number.isFinite)||m.range<0||m.range>100)return true;
   const seat=seatOf(id);
   if(seat&&seat[1]===id)return true;
-  if(duo.host)netSend({t:'round',slot:id,x:m.x,z:m.z,a:m.a,grenade:!!m.grenade,range:m.range},id);
+  if(duo.host){
+   // Authorize at launch. A passenger may take the wheel before the fuse expires.
+   const link=duo.links.get(from),shooter=duo.peers.get(from);
+   if(!link||!outside(shooter)||dist(shooter,m)>18)return true;
+   link.rounds=(link.rounds||[]).filter(r=>r.until>performance.now()).slice(-6);
+   link.rounds.push({x:m.x,z:m.z,grenade:!!m.grenade,range:m.range,until:performance.now()+12000});
+   netSend({t:'round',slot:id,x:m.x,z:m.z,a:m.a,grenade:!!m.grenade,range:m.range},id);
+  }
   if(mode==='play'&&!room&&ordnance.length<50)ordnance.push({visual:true,x:m.x,z:m.z,a:m.a,range:m.range,grenade:!!m.grenade,
    source:seat?findCityCar(seat[0]):null,startY:1.52,y:1.52,age:0,d:0,burst:0,stopped:false});
   return true;
@@ -7531,29 +7683,66 @@ function handleCityPacket(m,from){
   if(m.t==='incident'&&outside(p)){
    remoteAct(from,()=>m.cop?policeCrime():crime(crewIndex(m.level,6,1)||1,true));return true;
   }
+  if(m.t==='carHit'){
+   const v=findCityCar(m.cid),row=seatOf(from),slot=m.slot,w=weapons[slot];
+   if(v&&outside(p)&&Number.isInteger(slot)&&w&&!w.ammo&&row?.[0]!==m.cid&&
+      (row?.[1]!==from||canDriveFire(slot))&&dist(v,p)<w.reach+7){
+    remoteAct(from,()=>sharedCarHit(v,slot,m.edge===true&&(slot===2||!!w.spread)));
+   }
+   return true;
+  }
+  if(m.t==='wreck'){
+   const v=findCityCar(m.cid),row=seatOf(from);
+   if(v&&!racing()&&!v.disabled&&row?.[0]===m.cid&&row[1]===from)
+    wreckCar(v,wreckCauses.includes(m.cause)?m.cause:'');
+   return true;
+  }
+  if(m.t==='recovered'){
+   const v=findCityCar(-1-from);
+   const link=duo.links.get(from);
+   if(link&&link.reviveBy>performance.now()&&v&&!seatCar(v)){link.reviveBy=0;restartEngine(v,100)}
+   return true;
+  }
+  if(m.t==='fixed'){
+   const v=findCityCar(m.cid),g=shops[m.shop];
+   if(g?.kind==='repair'&&v&&!v.cop&&!v.auto&&!seatCar(v)&&dist(v,g)<9&&p&&(p.room===m.shop||dist(p,g)<9))restartEngine(v,100);
+   return true;
+  }
   if(m.t==='impact'&&outside(p)&&Number.isFinite(m.power)){
-   const v=(m.kind==='car'?cars:m.kind==='guard'?officers:walkers).find(o=>cityId(o)===m.id);
+   const v=(m.kind==='guard'?officers:walkers).find(o=>cityId(o)===m.id);
    if(v&&dist(v,p)<140)remoteAct(from,()=>{
     const power=clamp(m.power,0,12);
     if(m.kind==='guard')hitOfficer(v,power);
-    else if(m.kind==='car')sharedCarHit(v,power);
     else if(m.kind==='walker')strikeCivilian(v,power);
    });
    return true;
   }
-  if(m.t==='blast'&&seatOf(from)?.[1]!==from&&outside(p)&&validXZ(m.x,m.z)&&dist(p,m)<130){
-   remoteAct(from,()=>burstRound({x:m.x,z:m.z,grenade:m.grenade===true,y:1,shared:true}));
+  if(m.t==='blast'&&validXZ(m.x,m.z)){
+   const pending=duo.links.get(from)?.rounds;
+   const i=pending?.findIndex(r=>r.until>performance.now()&&r.grenade===!!m.grenade&&dist(r,m)<=r.range+1);
+   if(i>=0){
+    pending.splice(i,1);
+    remoteAct(from,()=>burstRound({x:m.x,z:m.z,grenade:m.grenade===true,y:1,shared:true}));
+   }
    return true;
   }
  }else{
   switch(m.t){
+   case 'carHP':acceptBody(findCityCar(m.cid),m.hp,m.rev,m.stall,m.hit===true,m.reason);return true;
    case 'world':readCity(m);return true;
    case 'paths':readPaths(m.paths);return true;
    case 'ped':readPeople(m);return true;
    case 'seats':if(validSeats(m.rows))applySeats(m.rows,m.stop);return true;
    case 'doorFail':duo.rideWait=0;if(typeof m.note==='string')toast(m.note.slice(0,24));return true;
    case 'harm':if(!room&&hitCD<=0&&Number.isFinite(m.n))damage(clamp(m.n,0,15),['遭警员射击','装甲警车撞击','遭空中拦截'].includes(m.cause)?m.cause:'遭警员射击');return true;
-   case 'caught':busted('被警员截停');return true;
+   case 'caught':{
+    const link=duo.links.get(from);
+    if(link&&Number.isSafeInteger(m.seq)&&m.seq>(link.lastArrest||0)){
+     link.lastArrest=m.seq;
+     startFatal('被警员截停');
+    }
+    return true;
+   }
    case 'bill':if(validXZ(m.x,m.z)&&Number.isInteger(m.amount)&&m.amount>=8&&m.amount<=36)bills.push({x:m.x,z:m.z,amount:m.amount,born:time});return true;
   }
  }
@@ -8039,10 +8228,33 @@ function launchRound(slot,w){
  const ray=p=>abs(wrap(dir(src,p)-a))<.096;
  const target=[...cars,...officers.filter(o=>o.onFoot&&!o.stunned),...walkers.filter(p=>!p.dead)]
   .filter(p=>p!==player.car&&dist(src,p)<w.reach&&ray(p)&&cleanSight(src,p,player.car,p)).sort((a,b)=>dist(src,a)-dist(src,b))[0];
- const range=grenade?clamp(target?dist(src,target):w.reach,3,w.reach):w.reach;
+ // From a side window the sight line can hit the hood while missing the centre.
+ const body=grenade&&firstCarOnRay(src,a,shotLength(a,w.reach,1.4),player.car);
+ const range=grenade?clamp(min(body?body.d+1.1:w.reach,target?dist(src,target):w.reach),3,w.reach):w.reach;
  ordnance.push({x:src.x,z:src.z,source:player.car,a,startY:player.jump+1.52,y:1.52,age:0,d:0,grenade,range,burst:0,stopped:false});
  if(duo.online)netSend({t:'round',x:src.x,z:src.z,a,grenade,range});
  sound(w.fx);
+}
+function blastVehicles(r,rad){
+ let cops=false;
+ for(const c of cars){
+  const dx=r.x-c.x,dz=r.z-c.z;
+  if(abs(dx)>rad+2.3||abs(dz)>rad+2.3)continue;
+  const sx=sin(c.a),sz=-cos(c.a),t=clamp(dx*sx+dz*sz,-1.25,1.25);
+  const near=at(c.x+t*sx,c.z+t*sz),d=max(0,dist(r,near)-1);
+  if(d>=rad||!blastVisible(r,near))continue;
+  if(c.cop)cops=true;
+  weaponDamage(c,r.grenade?6:7,1-d/rad);
+ }
+ return cops;
+}
+function blastVisible(from,to){
+ const d=dist(from,to);
+ for(let i=.12;i<d;i+=.3){
+  const x=mix(from.x,to.x,i/d),z=mix(from.z,to.z,i/d);
+  if(solidsAt(x,z).some(b=>b.h>1.1&&insideSolid(b,x,z,.04)))return false;
+ }
+ return true;
 }
 function burstRound(r){
  const rad=r.grenade?6.6:8.3,clear=p=>dist(r,p)<rad&&cleanSight(r,p,null,p);
@@ -8054,16 +8266,7 @@ function burstRound(r){
  if(netGuest()){
   netSend({t:'blast',x:r.x,z:r.z,grenade:!!r.grenade});
  }else{
- let cops=false;
- for(const v of cars){
-  if(!clear(v))continue;
-  if(v.cop){
-   cops=true;
-   if(!v.station){v.hp-=r.grenade?125:230;if(v.hp<=0){v.disabled=9;v.v=0}}
-  }else if(v!==player.car){
-   v.wait=4;v.v*=.2;v.hp=max(4,v.hp-(r.grenade?26:47)*(1-dist(r,v)/rad));
-  }
- }
+ let cops=blastVehicles(r,rad);
  for(const o of officers)if(o.onFoot&&!o.stunned&&clear(o)){
   cops=true;o.hp=0;o.aim=false;o.stunned=6.2;o.flash=.16;
  }
@@ -8072,7 +8275,7 @@ function burstRound(r){
  }
  if(r.shared)return;
  if(mission===3&&!freeExplore()&&!duo.run)for(const d of drones)if(d.hp&&clear(d)){d.hp=0;stage++}
- if(!passenger()&&clear(focus())&&hitCD<=0)damage(Math.ceil((r.grenade?35:53)*(1-dist(r,focus())/rad)),r.grenade?'手雷爆炸波及':'火箭弹爆炸波及');
+ if(!player.car&&clear(focus())&&hitCD<=0)damage(Math.ceil((r.grenade?35:53)*(1-dist(r,focus())/rad)),r.grenade?'手雷爆炸波及':'火箭弹爆炸波及');
 }
 function stepOrdnance(dt){
  for(const r of ordnance){
@@ -8591,13 +8794,22 @@ function takePatrol(c,id){
  return true;
 }
 function startFatal(reason){
- if(fatal)return;
- fatal={age:0,reason,view:firstPerson,a:camera.a};
- player.hp=0;player.down=2.65;player.aim=firstPerson=mouseFire=lookHold=false;
- volley=null;keys.clear();padPresses.clear();finger=null;
+ if(fatal||skyTrip||racing())return;
+ // Freeze the first cause before a second collision, blast or arrest can replace it.
+ fatal={age:0,reason:reason||'意外受伤',view:firstPerson,a:camera.a};
+ if(player.car){
+  const c=player.car;
+  if(!passenger()||c.hp<=0)stopEngine(c);
+  unseatLocal();
+  fatal.a=dir(player,c);
+ }
+ player.hp=0;player.down=2.65;player.jump=player.vy=0;
+ player.aim=firstPerson=mouseFire=lookHold=camBack=false;
+ volley=reloadState=null;keys.clear();padPresses.clear();finger=null;
  if(duo.run)endDuoTask('行动中断');
  for(const id of ['chairs','seatKey','seatMini','pad','squadKey','viewKey','pause','gunTray'])$(id).hidden=true;
- $('screen').classList.add('fallen');$('fallWhy').textContent=reason;
+ $('screen').classList.add('fallen');$('fallWhy').textContent=fatal.reason;
+ $('fallNext').textContent=trial?'试驾结束，正在返回展厅':'正在送往医院';
  $('fallCard').hidden=false;ctx.clearRect(0,0,W,H);sound('hit');sendPose(true);
 }
 function tickFatal(dt){
@@ -8614,7 +8826,9 @@ function tickFatal(dt){
  if(k<1)return;
  $('fallCard').hidden=true;$('screen').classList.remove('fallen');
  firstPerson=f.view;player.down=0;fatal=null;
- busted('已接受急救');state('play');camPitch=viewNeutral();follow(0,true);
+ respawnAfterFatal(f.reason);
+ if(mode!=='motor'){state('play');camPitch=viewNeutral();follow(0,true)}
+ sendPose(true);
 }
 
 </script>
@@ -9318,6 +9532,9 @@ function devOpen(){
  add('驾驶警车',()=>{const v=cars.find(c=>c.cop&&c.station);if(v){go(v);takePatrol(v,0);useCar(v)}});
  for(const n of [100,48,19,4])add('车况 '+n,()=>{useCar(player.car||starter);player.car.hp=n});
  add('死亡过场',()=>{go(focus());save.vest=0;damage(150,'极限测试')});
+ add('警察截停',()=>{arrestTarget()});
+ add('撞毁车辆',()=>{useCar(player.car||starter);damage(400,'撞上障碍物')});
+ add('手雷炸毁',()=>{useCar(player.car||starter);player.car.hp=30;burstRound({...player.car,y:1,grenade:true})});
  add('切换人称',switchView);add('恢复生命',()=>{player.hp=100;save.vest=100;save.kits=3});
  section('资源与装备　/　仅测试版');
  for(const n of [10000,100000])add('+'+cash(n),()=>save.cash+=n);
