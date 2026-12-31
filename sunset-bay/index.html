@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#18132f">
-<meta name="description" content="在落日湾和新港之间自由探索，开豪车飞驰过跨海高架，接取双城主线、支线和随机事件。组建四人小队，同车漫游，共享街景与追缉，挑战四个合作行动。支持电脑和手机横屏。">
-<title>落日湾 · SUNSET BAY 7.0 · 四人行动</title>
+<meta name="description" content="在落日湾和新港之间自由探索，开豪车飞驰过跨海高架，接取双城主线、支线和随机事件。组建四人小队，同车漫游，共享街景与追缉，挑战七个合作行动，支持断线重连和队长接替。支持电脑和手机横屏。">
+<title>落日湾 · SUNSET BAY 7.1 · 接力行动</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -575,6 +575,51 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
  #gunList button{font-size:13px;min-height:38px;padding:5px}
 }
 
+/* Keep room recovery controls accessible in narrow landscape windows. */
+#reconnectBar{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);z-index:9;display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;background:#1a1936f7;border:2px solid #6be6da;box-shadow:0 6px #100f27;width:min(88cqw,430px);padding:15px;color:#ffe682;font-weight:800;font-size:15px}
+#cancelReconnect,#returnRoom{color:#93fff2;background:#334261;min-height:40px;padding:4px 12px;font-weight:850;font-size:14px;touch-action:manipulation}
+#returnRoom{float:right;letter-spacing:.06em;margin:-5px 0 3px 6px}
+#roomStart{clear:both}
+#raidPage{display:none;vertical-align:middle;font:800 13px Consolas,monospace;color:#86fcef;background:#35324e;padding:4px 7px;letter-spacing:1px}
+.joined #raidPage{display:inline-block}
+#raidSwipe{flex:1;touch-action:none;min-width:0}
+#raidName{white-space:nowrap}
+#network.editing{position:absolute;top:var(--keyY);max-height:var(--keyH);padding:8px 14px;overflow:auto}
+#network.editing :is(.netHead,h2,#netStatus,#returnRoom,#roomStart>.roomChoice:first-child,#netMethod,.netFine){display:none}
+#network.editing #roomStart{display:block}
+#network.editing #roomForm{grid-template-columns:1fr 115px;grid-template-rows:auto;gap:7px;padding:6px}
+#network.editing #roomForm label{grid-column:1/-1}
+@container (orientation:landscape) and (max-height:460px){
+ #network.joined #crewHub{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+ #network.joined .crewSide{gap:5px}
+ #network.joined #raidChoice{gap:4px}
+ #raidChoice button{height:40px;flex-basis:40px}
+ #raidName{font-size:clamp(13px,2.7cqw,16px)}
+ #crewCount{font-size:14px}
+ #returnRoom{font-size:12px;min-height:30px;margin:-6px 0 0 5px;padding:3px 7px}
+ #network #netStatus{min-height:17px}
+ #network.joined #netJob,#network.joined #netPlay{min-height:37px}
+ #network.joined #netReset{min-height:34px;padding:4px 0}
+ .mobile #squadKey{width:50px;height:36px}
+}
+@container (orientation:landscape) and (max-height:345px){
+ #network.joined #netStatus{margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #network.joined .crewSide{padding:6px;gap:4px}
+ #network.joined #netJob,#network.joined #netPlay{min-height:34px}
+ #network.joined #netReset{min-height:31px;margin:0}
+ #network.joined #crewMembers>div{min-height:22px}
+ #crewShare{gap:4px}
+ #raidChoice button{height:36px;flex-basis:36px}
+ .mobile #squadKey{height:33px}
+}
+@container (orientation:landscape) and (max-width:530px){
+ #network.joined #crewHub{grid-template-columns:41% 1fr}
+ #crewCode{font-size:13px;letter-spacing:0}
+ #crewCount,#crewMembers strong,#crewMembers span,#crewShare button{font-size:11px}
+ #raidChoice button{flex-basis:32px}
+ #network.joined #raidName{font-size:13px}
+}
+
 </style>
 </head>
 <body>
@@ -593,7 +638,7 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
     <button class="btn" id="guide"><svg viewBox="0 0 20 16"><path fill-rule="evenodd" d="M3 2h14v2h2v4h1v6h-2v1h-3v-1h-2v-2H7v2H5v1H2v-1H0V8h1V4h2zm1 3v2H2v2h2v2h2V9h2V7H6V5zm8 2v2h2V7zm3-2v2h2V5z"/></svg>操作指南</button>
    </div>
   </div>
-  <div class="edition">V 7.0　/　四人行动</div>
+  <div class="edition">V 7.1　/　接力行动</div>
 </div>
 <button id="titleWide" hidden>横屏优先</button>
 <nav id="quick">
@@ -601,6 +646,7 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
  <button class="icon" id="full" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 20 20"><path d="M1 1h7v3H4v4H1zm11 0h7v7h-3V4h-4zM1 12h3v4h4v3H1zm15 0h3v7h-7v-3h4z"/></svg></button>
 </nav>
 <button id="pause" aria-label="暂停" class="icon" hidden><svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button>
+<aside id="reconnectBar" hidden><span id="reconnectText" role="status"></span><button id="cancelReconnect">取消重连</button></aside>
 <button id="squadKey" hidden aria-label="打开联机队伍">队伍</button>
 <div id="pad" hidden>
  <div id="arrows">
@@ -610,7 +656,7 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
  <button data-key="Tab" id="switchGun" aria-label="切换武器">换枪</button>
  <button data-key="KeyB" id="enterShop" hidden>进店</button>
  <div id="actions">
- <button data-key="KeyF" id="interact">上车</button><button data-key="Space" id="brake">跳跃</button><button data-key="ShiftLeft" id="sprint">冲刺</button><button data-key="KeyJ" id="attack">脉冲</button>
+ <button data-key="KeyF" id="interact">上车</button><button data-key="Space" id="brake">跳跃</button><button data-key="ShiftLeft" id="sprint">冲刺</button><button data-key="KeyJ" id="attack" aria-label="射击，按住滑动瞄准">脉冲</button>
  </div>
 </div>
 <aside id="gunTray" hidden aria-label="选择已拥有的武器">
@@ -639,7 +685,8 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
 <div id="veil" hidden>
  <section id="network" class="card" hidden>
   <div class="netHead"><span>SB　/　CO-OP</span><button id="netBack" aria-label="关闭联机面板">×</button></div>
-  <h2>多人联机</h2>
+  <h2>多人联机 <small id="raidPage" aria-label="行动序号"></small></h2>
+  <button id="returnRoom" hidden></button>
   <p id="netStatus" role="status">创建房间，或输入朋友发来的房间码。</p>
   <div id="netSetup">
    <div id="roomLobby">
@@ -694,13 +741,13 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
      <input id="moreField" readonly aria-label="分享内容" hidden>
     </section>
     <section class="crewSide">
-     <div id="raidChoice"><button id="prevRaid" aria-label="上一个行动">‹</button><div><strong id="raidName"></strong><small id="raidReward"></small></div><button id="nextRaid" aria-label="下一个行动">›</button></div>
+     <div id="raidChoice"><button id="prevRaid" aria-label="上一个行动">‹</button><div id="raidSwipe"><strong id="raidName"></strong><small id="raidReward"></small></div><button id="nextRaid" aria-label="下一个行动">›</button></div>
      <p id="netInfo"></p>
      <button id="netJob" class="btn primary">发起行动</button>
      <button id="netPlay" class="btn">进入双城</button>
     </section>
    </div>
-   <p class="netFine">靠近停稳的队友座驾，按 F 或点「乘车」。队长离开会解散房间。存档和奖励各自保存。</p>
+   <p class="netFine">靠近停稳的队友座驾，按 F 或点「乘车」。房间码联机支持队长接替，掉线预留 90 秒。</p>
   </div>
   <button id="netReset" hidden>断开并重置</button>
  </section>
@@ -2010,7 +2057,7 @@ function job(id,show=true){
  mission=save.job=id;stage=0;timer=0;waypoint=null;drones=[];
  if(redCar&&redCar!==player.car)cars=cars.filter(c=>c!==redCar);
  redCar=null;
- if(id===2){redCar=car(-123,151,0,4,1);if(netGuest())redCar.netId=-11-duo.slot}
+ if(id===2){redCar=car(-123,151,0,4,1);if(duo.online)redCar.netId=-11-duo.slot}
  if(id===3)for(const [x,z] of [[121,68],[135,58],[126,47]])drones.push({x,z,ox:x,oz:z,y:4.2,hp:3});
  if(show&&!freeExplore())banner(jobs[id].title,jobs[id].brief);
  persist();
@@ -2247,7 +2294,7 @@ function busted(reason){
  if(trial){trial.left=0;trial.end=reason;return}
  const hospital=!player.car&&player.hp<=0?closestHospital(player):null;
  if(duo.run)endDuoTask('行动中断');
- if(duo.online){if(duo.host)releaseRider(0);else netSend({t:'release'})}
+ if(duo.online){if(duo.host)releaseRider(duo.slot);else netSend({t:'release'})}
  save.cash=max(0,save.cash-100);
  if(player.car){player.car.v=player.car.side=0;player.car.hp=100;player.car.boosting=false}
  if(player.car!==starter&&dist(starter,at(196,108))>10)starter.v=0;
@@ -2814,7 +2861,7 @@ function clearBills(){bills.length=0;cashFlash=null}
 function dropBills(p){
  if(trial||Math.random()>=.35)return;
  const note={x:p.x,z:p.z,amount:8+floor(Math.random()*29),born:time};
- if(duo.online&&actingSlot)toSlot(actingSlot,{t:'bill',...note});else bills.push(note);
+ if(duo.online&&actingSlot!==duo.slot)toSlot(actingSlot,{t:'bill',...note});else bills.push(note);
 }
 function collectBills(){
  if(!bills.length)return;
@@ -3815,7 +3862,7 @@ function enterRoom(g){
  if(room||!g||mode!=='play')return;
  const reason=canEnter(g);if(reason){toast(reason);return}
  const outside=focus(),drove=player.car;
- if(duo.online&&drove){if(duo.host)releaseRider(0);else netSend({t:'release'})}
+ if(duo.online&&drove){if(duo.host)releaseRider(duo.slot);else netSend({t:'release'})}
  const serviced=g.car?(drove||cars.filter(c=>!c.cop&&!c.auto&&dist(c,g)<8).sort((a,b)=>dist(a,g)-dist(b,g))[0]):null;
  if(drove){drove.v=drove.side=0;drove.boosting=drove.braking=false}
  room={...roomModel(g.kind,g),g,serviced,drove,back:at(outside.x,outside.z),clock:0,plan:false,hint:'',hintUntil:0};
@@ -4521,7 +4568,7 @@ function startTrial(){
 function endTrial(reason){
  if(!trial)return;
  const ride=trial;trial=null;
- if(duo.online&&seatOf(duo.slot)){if(duo.host)releaseRider(0);else netSend({t:'release'})}
+ if(duo.online&&seatOf(duo.slot)){if(duo.host)releaseRider(duo.slot);else netSend({t:'release'})}
  cars=cars.filter(c=>c!==ride.c);
  if(!duo.online){clearPolice();heat=evade=threat=crimeCD=arrest=0}
  hitCD=flash=shake=0;
@@ -5383,7 +5430,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 'use strict';
 // A code names a temporary PeerJS endpoint. Pose and mission packets travel over WebRTC.
 const lobbyAlphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const lobbyURL='https://cygzhhs-beep.github.io/H5/sunset-bay/?v=7.0#room=';
+const lobbyURL='https://cygzhhs-beep.github.io/H5/sunset-bay/?v=7.1#room=';
 let lobby=null,manualMode=false;
 function makeCode(n=6){
  const bytes=crypto.getRandomValues(new Uint8Array(n));
@@ -5400,109 +5447,149 @@ function lobbyUI(){
  $('netMethod').hidden=active;
  $('netMethod').textContent=manualMode?'返回房间码联机':'无法配对？改用手动直连';
  $('roomStart').hidden=!!lobby;
+ const last=!lobby&&!manualMode&&recentTeam('',true);
+ $('returnRoom').hidden=!last;
+ if(last)$('returnRoom').textContent='重回 '+last.code;
  $('roomShare').hidden=!lobby;
  $('roomCopies').hidden=!(lobby?.ready&&duo.host);
  $('roomLabel').textContent=duo.host?'房间码  ·  1 / 4':'正在加入房间';
  $('roomCode').textContent=lobby?.ready||lobby&&!duo.host?lobby.code:'······';
 }
 function disposeLobby(){
- const old=lobby;
+ const old=lobby;clearRecovery();
  lobby=null;
  if(!old)return;
- clearTimeout(old.retry);old.peer?.destroy();
+ clearTimeout(old.retry);const peer=old.peer;
+ if(old.signalled)setTimeout(()=>peer?.destroy(),120);else peer?.destroy();
  $('roomLink').value='';$('roomLink').hidden=true;
  $('copyInvite').textContent='复制邀请链接';$('copyRoom').textContent='复制房间码';
 }
-function lobbyTimeout(session,ms,note){
- clearTimeout(duo.timeout);
- duo.timeout=setTimeout(()=>{if(lobby===session&&!duo.online)closeDuo(note)},ms);
+function schedulePair(s,claim,delay){
+ if(lobby!==s)return;
+ clearTimeout(duo.timeout);clearTimeout(s.retry);
+ const old=s.peer;s.peer=null;s.ready=false;
+ if(duo.recovering){duo.links.clear();duo.pc=duo.ch=null}
+ old?.destroy();
+ s.retry=setTimeout(()=>{
+  s.retry=null;if(lobby!==s)return;
+  if(duo.recovering&&Date.now()>=s.deadline){
+   closeDuo('重连超时。网络恢复后可输入原房间码重新加入。');return;
+  }
+  if(duo.recovering&&!navigator.onLine){
+   recoveryNote('网络离线，正在等待网络恢复…');schedulePair(s,claim,1200);return;
+  }
+  pairLobby(s,claim);
+ },delay);
 }
-function connectLobbyPeer(session,conn){
- if(lobby!==session||conn.label!=='sunset7'||conn.serialization!=='raw'||conn.metadata?.v!==70){
+function connectLobbyPeer(s,peer,conn,incoming){
+ if(lobby!==s||s.peer!==peer||conn.label!=='sunset71'||conn.serialization!=='raw'||conn.metadata?.v!==71){
   conn.close();return;
  }
- if(!duo.host){
-  session.conn=conn;
-  netNote('正在加入队伍，请保持页面打开…');
-  lobbyTimeout(session,24000,'直连超时，请尝试同一 Wi-Fi 或手动直连。');
- }
+ if(!incoming)netNote(duo.recovering?'找到房间，正在恢复…':'正在加入队伍，请保持页面打开…');
  let channel=null;
- conn.on('open',()=>{
-  if(lobby!==session){conn.close();return}
+ const tag=incoming?seatDigest(conn.metadata.ticket).catch(()=>''):null;
+ conn.on('open',async()=>{
+  const key=incoming?await tag:'';
+  if(lobby!==s||s.peer!==peer||!conn.open||incoming&&!key){conn.close();return}
   channel=conn.dataChannel;
-  if(!connectCrew(conn.peerConnection,channel)){setTimeout(()=>conn.close(),500);return}
+  if(!connectCrew(conn.peerConnection,channel,key)){setTimeout(()=>conn.close(),500);return}
   $('roomInput').value='';
  });
- conn.on('data',data=>{if(lobby===session&&channel)receiveDuo(channel,data)});
- const leave=()=>{if(lobby===session&&channel)lostLink(channel)};
+ conn.on('data',data=>{if(lobby===s&&s.peer===peer&&channel)receiveDuo(channel,data)});
+ const leave=()=>{if(lobby===s&&s.peer===peer&&channel)lostLink(channel)};
  conn.on('close',leave);conn.on('error',leave);
 }
-function startLobby(host,attempt=0,priorCode=''){
- if(lobby||duo.pc||manualMode)return;
- const code=priorCode||(host?makeCode():readRoom($('roomInput').value));
- if(!code){netNote('请输入 6 位房间码，或粘贴朋友发来的完整邀请链接。');return}
- if(!window.Peer||!window.RTCPeerConnection){netNote('此浏览器不支持联机，请尝试新版 Chrome 或 Edge。');return}
- if(!navigator.onLine){netNote('当前离线。同一 Wi-Fi 下可改用手动直连。');return}
- const session={code,ready:false,peer:null,conn:null};
- lobby=session;duo.host=host;teamUI();
- netNote(host?'正在创建四人房间…':'正在查找房间…');
- const retry=()=>{
-  if(session!==lobby||session.retry||duo.online||duo.pc)return;
+function pairLobby(s,claim){
+ if(duo.recovering&&!claim)duo.host=false;
+ const code=s.code,roomId='sunsetbay71-'+code;
+ let peer;
+ const current=()=>lobby===s&&s.peer===peer;
+ const retry=reason=>{
+  if(!current())return;
   clearTimeout(duo.timeout);
-  if(attempt>=2||!navigator.onLine){closeDuo('配对服务暂时不可用，请稍后重试或改用手动直连。');return}
-  netNote('配对网络暂时中断，正在重试 '+(attempt+1)+' / 2…');
-  session.retry=setTimeout(()=>{
-   if(lobby!==session||duo.online||duo.pc)return;
-   disposeLobby();startLobby(host,attempt+1,code);
-  },850+attempt*1250+Math.random()*350);
+  if(duo.recovering){
+   // A server-side ID conflict means another candidate won. Dial that owner.
+   const elect=!claim&&reason==='peer-unavailable';
+   const delay=elect?180+s.rank*820:Math.min(4200,680+450*s.attempt++);
+   recoveryNote(elect?'正在接管原房间…':'正在重连房间 '+code+'…');
+   schedulePair(s,elect,delay);return;
+  }
+  if(duo.online)return;
+  if(reason==='peer-unavailable'&&!s.returning){closeDuo('房间不存在或已关闭，请核对房间码。');return}
+  if(s.attempt>=2||!navigator.onLine){
+   closeDuo(reason==='peer-unavailable'?'该房间已关闭。':'配对服务暂时不可用，请稍后重试或改用手动直连。');return;
+  }
+  if(claim&&reason==='unavailable-id')s.code=makeCode();
+  s.attempt++;
+  netNote('配对连接中断，正在重试 '+s.attempt+' / 2…');
+  schedulePair(s,claim,850+(s.attempt-1)*1250+Math.random()*350);
  };
- duo.timeout=setTimeout(retry,8500);
- const id='sunsetbay70-'+code;
+ duo.timeout=setTimeout(()=>retry('timeout'),duo.recovering?7200:8500);
  try{
-  const peer=session.peer=new Peer(host?id:'sunsetguest70-'+makeCode(12),{
+  peer=s.peer=new Peer(claim?roomId:'sunsetguest71-'+makeCode(12),{
    host:'0.peerjs.com',port:443,secure:true,path:'/',debug:0,
    config:{iceServers:[{urls:'stun:stun.cloudflare.com:3478'}]}
   });
   peer.on('open',()=>{
-   if(session!==lobby||session.ready)return;
-   clearTimeout(session.retry);session.retry=null;
-   session.ready=true;
-   if(host){
-    clearTimeout(duo.timeout);
+   if(!current())return;
+   clearTimeout(s.retry);s.retry=null;
+   if(s.ready)return;
+   s.ready=true;clearTimeout(duo.timeout);
+   if(claim){
+    if(duo.recovering){resumeCityHost(s);return}
+    duo.members.set(duo.slot,{id:duo.slot,tag:s.tag,until:0});
     $('roomLink').value=lobbyURL+code;
     netNote('房间已创建。分享链接或房间码，保持本页打开。');teamUI();
    }else{
-    const conn=peer.connect(id,{label:'sunset7',serialization:'raw',reliable:true,metadata:{v:70}});
-    if(!conn){closeDuo('无法加入，请确认队长仍在等待。');return}
-    connectLobbyPeer(session,conn);
+    duo.timeout=setTimeout(()=>retry('timeout'),duo.recovering?10000:23500);
+    const conn=peer.connect(roomId,{label:'sunset71',serialization:'raw',reliable:true,metadata:{v:71,ticket:s.ticket}});
+    if(!conn){retry('network');return}
+    connectLobbyPeer(s,peer,conn,false);
    }
   });
   peer.on('connection',conn=>{
-   if(!host||!/^sunsetguest70-[A-HJ-NP-Z2-9]{12}$/.test(conn.peer)){
+   if(!current()||!claim||!duo.host||!/^sunsetguest71-[A-HJ-NP-Z2-9]{12}$/.test(conn.peer)){
     conn.close();return;
    }
-   connectLobbyPeer(session,conn);
+   connectLobbyPeer(s,peer,conn,true);
   });
   peer.on('call',call=>call.close());
-  peer.on('disconnected',()=>{
-   if(lobby!==session)return;
-   if(duo.online&&host&&!session.peer.destroyed){
-    clearTimeout(session.retry);
-    session.retry=setTimeout(()=>{
-     session.retry=null;
-     if(session===lobby&&session.peer.disconnected&&!session.peer.destroyed)try{session.peer.reconnect()}catch{}
-    },1500);
-   }else if(!session.conn)retry();
-  });
+  function signalAgain(){
+   if(!current())return;
+   if(!s.ready||duo.recovering){retry('network');return}
+   if(!claim)return; // A guest's open data channel remains usable without the signalling socket.
+   clearTimeout(s.retry);
+   s.retry=setTimeout(()=>{
+    s.retry=null;
+    if(!current())return;
+    if(peer.destroyed){if(duo.online)beginRecovery();else retry('network');return}
+    if(peer.disconnected)try{peer.reconnect()}catch{signalAgain()}
+   },1600);
+  }
+  peer.on('disconnected',signalAgain);
   peer.on('error',err=>{
-   if(lobby!==session||duo.online)return;
-   if(err.type==='unavailable-id'&&attempt<2){
-    closeDuo();startLobby(host,attempt+1);return;
+   if(!current())return;
+   if(duo.online&&!duo.recovering){
+    if(claim&&err.type==='unavailable-id')beginRecovery();
+    else if(claim&&peer.disconnected)signalAgain();
+    return;
    }
-   if(err.type==='peer-unavailable'){closeDuo('房间不存在或已关闭，请核对房间码。');return}
-   if(!duo.pc)retry();
+   retry(err.type);
   });
- }catch{if(lobby===session)closeDuo('无法创建连接，请换用支持 WebRTC 的浏览器。')}
+ }catch{if(lobby===s)closeDuo('无法创建连接，请换用支持 WebRTC 的浏览器。')}
+}
+async function startLobby(host,returning=null){
+ if(lobby||duo.pc||manualMode)return;
+ const code=returning?.code||(host?makeCode():readRoom($('roomInput').value));
+ if(!code){netNote('请输入 6 位房间码，或粘贴朋友发来的完整邀请链接。');return}
+ if(!window.Peer||!window.RTCPeerConnection||!crypto.subtle){netNote('请用新版浏览器打开 HTTPS 游戏链接联机。');return}
+ if(!navigator.onLine){netNote('当前离线。同一 Wi-Fi 下可改用手动直连。');return}
+ const last=!host&&(returning||recentTeam(code));
+ const s=lobby={code,ready:false,peer:null,attempt:0,returning:!!last,ticket:last?.ticket||makeCode(28)};
+ duo.host=host;duo.leader=duo.slot=0;teamUI();
+ netNote(host?'正在创建四人房间…':last?'正在重回房间…':'正在查找房间…');
+ s.tag=await seatDigest(s.ticket);
+ if(lobby===s)pairLobby(s,host);
 }
 async function copyLobby(link){
  const session=lobby;
@@ -5528,6 +5615,7 @@ function receiveRoomInvite(){
  netNote(value?'收到组队邀请。确认来自朋友后，点击「加入房间」。':'邀请链接不完整，请输入 6 位房间码。');
 }
 function initLobby(){
+ $('returnRoom').onclick=()=>{const last=recentTeam('',true);if(last)startLobby(false,last);else teamUI()};
  $('netHost').onclick=()=>startLobby(true);
  $('roomForm').onsubmit=e=>{e.preventDefault();$('roomInput').blur();startLobby(false)};
  $('copyInvite').onclick=()=>copyLobby(true);
@@ -5553,7 +5641,7 @@ function teamUI(){
  lobbyUI();
  $('netSetup').hidden=duo.online;$('netTeam').hidden=!duo.online;
  $('netInitial').hidden=active;$('netReset').hidden=!(active||lobby);
- $('netReset').textContent=duo.online?'离开队伍':lobby?.ready&&duo.host?'关闭房间':'取消连接';
+ $('netReset').textContent=duo.recovering?'放弃重连':duo.online?'离开队伍':lobby?.ready&&duo.host?'关闭房间':'取消连接';
  $('netInput').hidden=active&&!duo.host||duo.online;
  $('netOutput').hidden=!active||!$('netOut').value||duo.online;
  $('netInLabel').textContent=active?'朋友发来的回执':'加入朋友';
@@ -5567,7 +5655,7 @@ function teamUI(){
 }
 function openNetwork(){
  if(mode!=='network')duo.prior=mode;
- if(duo.online)netNote((duo.host?'队长':'队员')+'  ·  '+duo.ids.length+' 人在线'+(room?'，离开室内后再接行动':''));
+ if(duo.online&&!duo.recovering)netNote((duo.host?'队长':'队员')+'  ·  '+duo.ids.length+' 人在线'+(room?'，离开室内后再接行动':''));
  teamUI();state('network');
 }
 function exitNetwork(){state(duo.prior)}
@@ -5655,7 +5743,8 @@ async function netJoin(){
 }
 function initNetwork(){
  $('netTitle').onclick=$('netPause').onclick=openNetwork;
- $('netBack').onclick=exitNetwork;$('netReset').onclick=()=>closeDuo();
+ $('netBack').onclick=exitNetwork;$('netReset').onclick=()=>{departure(true);closeDuo()};
+ $('cancelReconnect').onclick=()=>{departure(true);closeDuo('已取消重连')};
  $('manualHost').onclick=()=>setupDuo(true);$('netJoin').onclick=netJoin;
  $('netCopy').onclick=async()=>{
   const area=$('netOut');area.focus();area.select();
@@ -5673,7 +5762,8 @@ function initNetwork(){
   try{history.replaceState(null,'',location.pathname+location.search)}catch{}
   $('netIn').value=value;openNetwork();netNote('已收到邀请。确认来自朋友后，点击「加入并生成回执」。');
  }
- addEventListener('pagehide',()=>{if(duo.pc||lobby)closeDuo()});
+ addEventListener('pagehide',()=>{if(duo.pc||lobby){departure(false);closeDuo()}});
+ addEventListener('pageshow',e=>{if(e.persisted&&mode==='network')teamUI()});
 }
 
 </script>
@@ -5681,7 +5771,7 @@ function initNetwork(){
 'use strict';
 // A star topology. Only the host assigns a slot, relays movement, advances jobs and owns the city.
 const crewColors=['#ffdb5b','#68fff1','#ffa5e1','#a6ff7f'];
-const crewName=id=>id===0?'队长':'队员 '+(id+1);
+const crewName=id=>id===duo.leader?'队长':'队员 '+(id+1);
 const crewIndex=(v,n,d=-1)=>Number.isInteger(v)&&v>=0&&v<n?v:d;
 const slotOK=v=>crewIndex(v,4)!==-1;
 const netGuest=()=>duo.online&&!duo.host;
@@ -5700,15 +5790,18 @@ function toSlot(id,m){crewSend(duo.links.get(id),m)}
 function updateSquadKey(){
  const k=$('squadKey');
  k.hidden=!touch||!duo.online||mode!=='play';
- const name=duo.pending?'邀请':('队伍 '+duo.ids.length);
+ const name=duo.recovering?'重连':missingRaiders()?'等队友':duo.pending?'邀请':('队伍 '+duo.ids.length);
  if(k.textContent!==name)k.textContent=name;
- k.classList.toggle('notice',!!duo.pending);
+ k.classList.toggle('notice',!!duo.pending||missingRaiders());
 }
 function refreshPeers(ids){
  duo.ids=ids;
  for(const id of duo.peers.keys())if(!ids.includes(id)){duo.peers.delete(id);duo.sprites.delete(id)}
  duo.peer=duo.peers.values().next().value||null;
  teamUI();
+}
+function startPulse(){
+ clearInterval(duo.pulse);duo.lastTick=performance.now();duo.pulse=setInterval(crewPulse,85);
 }
 function crewStart(){
  clearTimeout(duo.timeout);duo.online=true;
@@ -5717,58 +5810,101 @@ function crewStart(){
  if(!initialized){city();spawn();initialized=true}
  enterSharedCity();
  $('netIn').value=$('netOut').value='';
- clearInterval(duo.pulse);
- duo.lastTick=performance.now();duo.pulse=setInterval(crewPulse,85);
+ startPulse();
 }
-function connectCrew(pc,ch){
+function connectCrew(pc,ch,tag=''){
  if(duo.host){
-  const id=[1,2,3].find(i=>!duo.links.has(i));
-  if(!id||duo.run||duo.pending){
-   crewSend({ch},{t:'deny',why:id?'busy':'full'});return false;
+  checkReservations();
+  const prior=tag&&[...duo.members.values()].find(m=>m.tag===tag&&m.id!==duo.slot);
+  const id=prior?prior.id:[0,1,2,3].find(i=>i!==duo.slot&&!duo.members.has(i)&&!duo.links.has(i));
+  if(!slotOK(id)||!prior&&(duo.run||duo.pending)){
+   crewSend({ch},{t:'deny',why:!slotOK(id)?'full':'busy'});return false;
   }
-  duo.links.set(id,{pc,ch,seen:performance.now()});duo.slot=0;
+  const old=duo.links.get(id);
+  duo.links.set(id,{pc,ch,seen:performance.now()});
+  if(old){
+   if(duo.ch===old.ch){duo.pc=pc;duo.ch=ch}
+   crewSend(old,{t:'moved'});
+   setTimeout(()=>old.pc?.close(),250);
+  }
+  if(lobby)duo.members.set(id,{id,tag,until:0});
   if(!duo.online)crewStart();
-  const ids=[0,...duo.links.keys()].sort();
-  refreshPeers(ids);
-  toSlot(id,{t:'welcome',id,ids,choice:duo.chosen});
-  netSend({t:'roster',ids,choice:duo.chosen});
-  sendPose();sendCity(true);
+  else if(!duo.pc){duo.pc=pc;duo.ch=ch}
+  refreshPeers(activeIds());
+  toSlot(id,{...rosterPacket(),t:'welcome',id,spot:prior?.spot||null});
+  netSend(rosterPacket(),id);
+  if(prior?.ride&&!seatOf(id)){
+   const row=duo.seats.find(s=>s[0]===prior.ride);
+   if(row&&row.length<5)relaySeats(duo.seats.map(s=>s===row?[...row,id]:s));
+  }
+  rememberTeam();sendPose();sendCity(true);
   for(const [i,p] of duo.peers)if(i!==id&&p.packet)toSlot(id,p.packet);
-  netNote(crewName(id)+' 已加入  ·  '+(ids.length===4?'全员到齐':'还可邀请 '+(4-ids.length)+' 人'));
-  toast(crewName(id)+' 已加入',touch?'点左上角队伍':'按 O 查看队伍');
+  const hint=crewName(id)+(prior?' 已归队':' 已加入');
+  netNote(hint+'  ·  '+(duo.ids.length===4?'全员到齐':'当前 '+duo.ids.length+' 人在线'));
+  toast(hint,touch?'点左上角队伍':'按 O 查看队伍');
  }else{
-  duo.links.set(0,{pc,ch,seen:performance.now()});duo.pc=pc;duo.ch=ch;
-  clearTimeout(duo.timeout);
-  duo.timeout=setTimeout(()=>{if(!duo.online&&duo.ch===ch)closeDuo('房主未响应，请重新加入')},12000);
+  duo.links.set(-1,{pc,ch,seen:performance.now()});duo.pc=pc;duo.ch=ch;
+  if(!lobby){
+   clearTimeout(duo.timeout);
+   duo.timeout=setTimeout(()=>{if(!duo.online&&duo.ch===ch)closeDuo('房主未响应，请重新加入')},12000);
+  }
  }
  return true;
 }
 function clearCrew(){
  if(duo.online)leaveSharedCity();
- duo.links.clear();duo.peers.clear();duo.sprites.clear();
- Object.assign(duo,{ids:[0],slot:0,ready:[],seats:[],run:null,pending:0,chosen:0,peer:null,rideWait:0});
+ duo.links.clear();duo.peers.clear();duo.sprites.clear();duo.members.clear();
+ Object.assign(duo,{ids:[0],leader:0,slot:0,ready:[],seats:[],run:null,pending:0,chosen:0,peer:null,rideWait:0});
  $('moreField').hidden=true;$('moreField').value='';
 }
-function lostLink(ch){
+function lostLink(ch,voluntary=false){
  const pair=[...duo.links].find(([id,l])=>l.ch===ch);
  if(!pair)return;
  const [id,l]=pair;
  duo.links.delete(id);
- if(!duo.host||!lobby){closeDuo(duo.host?'队友已离开':'队长已离开，房间已关闭');return}
- if(duo.pending||duo.run)endDuoTask('队员离开，行动中止');
- releaseRider(id);removeCrewCar(id);
- const ids=[0,...duo.links.keys()].sort();
- if(duo.links.size){
-  const first=duo.links.values().next().value;
-  duo.pc=first.pc;duo.ch=first.ch;
-  netSend({t:'roster',ids,choice:duo.chosen});
- }else{
-  clearInterval(duo.pulse);clearCrew();duo.online=false;duo.pc=duo.ch=null;
-  if(lobby?.peer?.disconnected){closeDuo('配对服务已断开，请重新建房。');return}
+ if(!lobby){closeDuo(duo.host?'队友已离开':'队长已断开手动直连');return}
+ if(!duo.host){
+  if(duo.online&&!duo.recovering)beginRecovery();
+  else if(duo.recovering)schedulePair(lobby,false,850);
+  else closeDuo('连接已断开，可重新加入');
+  return;
  }
- refreshPeers(ids);
- netNote('队员已离开，原房间码仍可使用。');toast('队员已离开','其余队员可继续漫游');
+ if(duo.pending)endDuoTask('队员变化，请重新发起邀请');
+ if(voluntary)removeMember(id);else holdMember(id);
+ releaseRider(id);removeCrewCar(id);
+ const first=duo.links.values().next().value;
+ duo.pc=first?.pc||null;duo.ch=first?.ch||null;
+ if(!first&&!waitingMembers().length&&duo.slot===0&&!visitorCity){
+  forgetTeam();clearInterval(duo.pulse);clearCrew();duo.online=false;
+  duo.members.set(0,{id:0,tag:lobby.tag,until:0});
+ }
+ syncRoster();
+ const msg=crewName(id)+(voluntary?' 已离开':' 掉线，保留位置 90 秒');
+ netNote(msg);toast(msg,duo.run&&missingRaiders()?'行动计时已暂停':'原房间码仍可使用');
  l.pc?.close();
+}
+function applyRoster(ch,l,m){
+ if(!Array.isArray(m.ids)||!m.ids.length||m.ids.length>4||!m.ids.every(slotOK)||new Set(m.ids).size!==m.ids.length)return;
+ const welcome=m.t==='welcome';
+ if(welcome){
+  if(!m.ids.includes(m.id)||m.id===m.ids[0]||duo.online&&!duo.recovering)return;
+  const wasOnline=duo.online;
+  duo.leader=m.ids[0];duo.slot=m.id;
+  duo.links.delete(-1);duo.links.set(duo.leader,l);
+  clearRecovery();clearTimeout(duo.timeout);
+  if(!wasOnline)crewStart();
+  else {if(!visitorCity)enterSharedCity();startPulse()}
+  if(wasOnline)toast('联机已恢复',m.run?'继续当前行动':'已回到原房间');
+  netNote(wasOnline||lobby?.returning?'已回到原房间。':'已加入房间，等待队长发起行动。');
+  if(visitorCity)visitorCity.resume=m.spot;
+ }
+ if(!duo.online||!m.ids.includes(duo.slot)||m.ids[0]!==duo.leader)return;
+ acceptMembers(m.book);
+ duo.chosen=crewIndex(m.choice,raids.length,0);
+ const old=duo.run;
+ duo.run=restoreRun(m.run);
+ if(duo.run){duo.chosen=duo.run.choice;if(!old)waypoint=null}
+ refreshPeers(m.ids);rememberTeam();sendPose();
 }
 function receiveDuo(ch,data){
  if(typeof data!=='string'||data.length>(duo.host?1500:48000))return;
@@ -5778,17 +5914,12 @@ function receiveDuo(ch,data){
  if(!m||typeof m!=='object'||typeof m.t!=='string')return;
  const [from,l]=pair;l.seen=performance.now();
  if(!duo.host){
-  if(m.t==='deny'){closeDuo(m.why==='full'?'房间已满，最多四人。':'队伍正在行动，请稍后加入。');return}
-  if(['welcome','roster'].includes(m.t)){
-   if(!Array.isArray(m.ids)||m.ids.length>4||!m.ids.every(slotOK)||m.ids[0]!==0||new Set(m.ids).size!==m.ids.length)return;
-   if(m.t==='welcome'&&!duo.online&&m.id>0&&m.ids.includes(m.id)){
-    duo.slot=m.id;crewStart();netNote('已加入房间，等待队长发起行动。');
-   }
-   if(!duo.online||!m.ids.includes(duo.slot))return;
-   duo.chosen=crewIndex(m.choice,raids.length,0);refreshPeers(m.ids);sendPose();return;
-  }
- }
- if(!duo.online)return;
+  if(m.t==='moved'){closeDuo('已在另一页恢复房间。');return}
+  if(m.t==='deny'){closeDuo(m.why==='full'?'房间已满或有预留位置。':'队伍正在行动，请稍后加入。');return}
+  if(['welcome','roster'].includes(m.t)){applyRoster(ch,l,m);return}
+  if(m.t==='handoff'&&lobby){beginRecovery(m.leave?'leave':'sleep');return}
+ }else if(m.t==='bye'&&lobby){lostLink(ch,!!m.leave);return}
+ if(!duo.online||duo.recovering)return;
  if(m.t==='move'){
   const id=duo.host?from:m.slot;
   if(id===duo.slot||!duo.ids.includes(id))return;
@@ -5800,14 +5931,22 @@ function receiveDuo(ch,data){
  handleTeam(m,from);
 }
 function crewPulse(){
- if(!duo.online)return;
+ if(!duo.online||duo.recovering)return;
  const now=performance.now(),dt=clamp((now-duo.lastTick)*.001,0,.22);
  duo.lastTick=now;duo.tick++;
- for(const l of [...duo.links.values()])if(now-l.seen>40000||l.pc.connectionState==='failed')lostLink(l.ch);
- if(!duo.online)return;
+ for(const l of [...duo.links.values()])if(now-l.seen>16500||['closed','failed'].includes(l.pc.connectionState)||l.ch.readyState==='closed')lostLink(l.ch);
+ if(!duo.online||duo.recovering)return;
+ if(lobby&&duo.tick%55===0)rememberTeam();
  sendPose();
  if(duo.host){
-  if(trial&&!seatOf(0))relaySeats([...duo.seats,[cityId(trial.c),0]]);
+  if(lobby&&duo.tick%6===0){
+   checkReservations();
+   if(lobby.seatDeadline&&Date.now()>lobby.seatDeadline){
+    lobby.seatDeadline=0;
+    for(const m of waitingMembers()){releaseRider(m.id);removeCrewCar(m.id)}
+   }
+  }
+  if(trial&&!seatOf(duo.slot))relaySeats([...duo.seats,[cityId(trial.c),duo.slot]]);
   if((mode!=='play'||room)&&[...duo.peers.values()].some(p=>outside(p)&&p.active))backgroundCity(dt);
   if(duo.tick%2===0)sendCity();
   if(duo.run)advanceRaid(dt);
@@ -5824,7 +5963,7 @@ function localPose(){
   parked:[starter.x,starter.z,starter.a,starter.type,starter.paint,starter.hp]};
 }
 function sendPose(){
- if(!initialized||!duo.online)return;
+ if(!initialized||!duo.online||duo.recovering)return;
  netSend(localPose());
 }
 function validXZ(x,z){return Number.isFinite(x)&&Number.isFinite(z)&&x>=NOVA-22&&x<275&&abs(z)<282}
@@ -5873,6 +6012,207 @@ function drawPartner(b,t){
 </script>
 <script>
 'use strict';
+// A single room endpoint is the election lock. A lost client first tries the current
+// owner. Only a genuine "peer-unavailable" or a deliberate handoff permits takeover.
+const SLOT_GRACE=90000,RECENT_KEY='sunsetBay.recent71';
+Object.assign(duo,{leader:0,members:new Map(),recovering:false});
+const activeIds=()=>[duo.slot,...[...duo.links.keys()].sort()];
+const waitingMembers=()=>[...duo.members.values()].filter(m=>m.until>0);
+const missingRaiders=()=>!!duo.run&&duo.run.order.some(id=>!duo.ids.includes(id));
+const seatTag=/^[0-9a-f]{64}$/;
+async function seatDigest(ticket){
+ if(!/^[A-HJ-NP-Z2-9]{28}$/.test(ticket))return '';
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(ticket));
+ return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function recentTeam(code='',manual=false){
+ try{
+  const fresh=r=>r&&(!code||r.code===code)&&readRoom(r.code)===r.code&&/^[A-HJ-NP-Z2-9]{28}$/.test(r.ticket)&&r.until>Date.now();
+  const tab=JSON.parse(sessionStorage.getItem(RECENT_KEY)||'null');
+  if(fresh(tab))return tab;
+  const last=JSON.parse(localStorage.getItem(RECENT_KEY)||'null');
+  if(fresh(last)&&(manual||last.left))return last;
+ }catch{}
+ return null;
+}
+function rememberTeam(leaving=false){
+ if(!lobby||!duo.online||duo.recovering)return;
+ const data=JSON.stringify({code:lobby.code,ticket:lobby.ticket,left:leaving,until:Date.now()+SLOT_GRACE});
+ try{sessionStorage.setItem(RECENT_KEY,data);localStorage.setItem(RECENT_KEY,data)}catch{}
+}
+function forgetTeam(){
+ if(!lobby)return;
+ for(const store of ['sessionStorage','localStorage'])try{
+  const s=window[store];
+  if(JSON.parse(s.getItem(RECENT_KEY)||'null')?.ticket===lobby.ticket)s.removeItem(RECENT_KEY);
+ }catch{}
+}
+function packMember(id){
+ const m=duo.members.get(id),pose=id===duo.slot?localPose():duo.peers.get(id);
+ const spot=m.spot||pose&&pose.room===-1&&[pose.x,pose.z,pose.a]||null;
+ return [id,m.tag,m.until?max(1,m.until-Date.now()):0,spot,m.ride??null];
+}
+function acceptMembers(list){
+ if(!Array.isArray(list)||list.length>4)return;
+ const next=new Map();
+ for(const a of list){
+  if(!Array.isArray(a)||!slotOK(a[0])||typeof a[1]!=='string'||!seatTag.test(a[1])||!Number.isFinite(a[2]))return;
+  const [id,tag,ms,spot]=a;
+  next.set(id,{id,tag,ride:Number.isSafeInteger(a[4])?a[4]:null,until:ms>0?Date.now()+clamp(ms,1,SLOT_GRACE):0,
+   spot:Array.isArray(spot)&&spot.length===3&&validXZ(...spot)&&Number.isFinite(spot[2])?spot:null});
+ }
+ if(next.has(duo.slot))duo.members=next;
+}
+function rosterPacket(){
+ return {t:'roster',ids:duo.ids,choice:duo.chosen,book:[...duo.members.keys()].map(packMember),run:duo.run};
+}
+function syncRoster(){
+ refreshPeers(activeIds());
+ netSend(rosterPacket());rememberTeam();
+}
+function restoreRun(r){
+ if(!r||!Number.isSafeInteger(r.id)||!raids[crewIndex(r.choice,raids.length)]?.steps[crewIndex(r.phase,20)]||
+  !Array.isArray(r.order)||r.order.length>4||!r.order.every(slotOK)||!r.order.includes(duo.slot)||
+  !Array.isArray(r.places)||r.places.length>4||!r.places.every(slotOK)||!r.order.every(id=>r.places.includes(id))||
+  !Array.isArray(r.taken)||![r.hold,r.left].every(Number.isFinite))return null;
+ return {id:r.id,choice:r.choice,phase:r.phase,order:r.order,places:r.places,hold:clamp(r.hold,0,9),left:clamp(r.left,0,600),taken:r.taken.filter(slotOK)};
+}
+function removeMember(id){
+ duo.members.delete(id);
+ if(!duo.run)return;
+ const r=duo.run;
+ r.taken=r.taken.filter(i=>i!==id);
+ r.order=r.order.filter(i=>i!==id);
+ if(r.order.length<2)endDuoTask('行动至少需要两人，房间已保留');
+}
+function holdMember(id,ms=SLOT_GRACE){
+ const m=duo.members.get(id);if(!m)return;
+ m.until=Date.now()+ms;
+ const p=duo.peers.get(id);
+ if(p&&p.room===-1)m.spot=[p.x,p.z,p.a];
+ m.ride=seatOf(id)?.[0];
+}
+function checkReservations(){
+ let changed=false;
+ for(const m of waitingMembers())if(m.until<=Date.now()){
+  releaseRider(m.id);removeCrewCar(m.id);removeMember(m.id);changed=true;
+ }
+ if(changed){syncRoster();netNote('预留位置已释放，可以重新邀请好友。')}
+}
+function clearRecovery(){
+ if(!lobby)return;
+ clearTimeout(lobby.retry);lobby.retry=null;clearTimeout(duo.timeout);
+ duo.recovering=false;
+ $('reconnectBar').hidden=true;
+}
+function recoveryNote(note){
+ netNote(note);
+ $('reconnectBar').hidden=false;
+ $('reconnectText').textContent=note;
+}
+function beginRecovery(handoff=null){
+ if(!lobby||!duo.online||duo.recovering)return;
+ const s=lobby;
+ clearInterval(duo.pulse);clearTimeout(duo.timeout);clearTimeout(s.retry);
+ duo.recovering=true;s.handoff=handoff;s.ready=false;
+ s.deadline=Date.now()+SLOT_GRACE;s.attempt=0;
+ const old=s.peer;s.peer=null;duo.links.clear();duo.pc=duo.ch=null;
+ old?.destroy();
+ duo.pending=0;duo.ready=[];
+ s.rank=max(0,duo.ids.filter(i=>i!==duo.leader).sort().indexOf(duo.slot));
+ if(handoff)duo.ids=duo.ids.filter(i=>i!==duo.leader);
+ recoveryNote(handoff?'队长已离开，正在交接房间…':'连接中断，正在重连…');
+ teamUI();
+ schedulePair(s,handoff&&s.rank===0,handoff?240+s.rank*700:420+s.rank*250);
+}
+function resumeCityHost(s){
+ const oldLeader=duo.leader;
+ duo.host=true;duo.leader=duo.slot;
+ clearRecovery();
+ const now=Date.now(),left=s.handoff==='leave'&&oldLeader!==duo.slot;
+ // Keep every survivor's original slot, vehicle IDs and assignments across elections.
+ if(!duo.members.has(duo.slot))duo.members.set(duo.slot,{id:duo.slot,tag:s.tag,until:0});
+ for(const m of [...duo.members.values()]){
+  if(m.id===duo.slot){m.until=0;m.spot=null;continue}
+  if(m.id===oldLeader&&left){removeMember(m.id);continue}
+  if(!m.until)holdMember(m.id);
+ }
+ if(oldLeader!==duo.slot){releaseRider(oldLeader);removeCrewCar(oldLeader)}
+ for(const row of duo.seats)if(row[1]!==duo.slot)parkCityCar(row[0]);
+ s.seatDeadline=now+14500;
+ awakenCity();
+ refreshPeers([duo.slot]);
+ startPulse();rememberTeam();
+ $('roomLink').value=lobbyURL+s.code;
+ netNote('你已接任队长。房间码 '+s.code+' 保持不变。');
+ toast('你已接任队长','原房间码和任务进度已保留',4);
+}
+function departure(voluntary){
+ if(!lobby||!duo.online)return;
+ if(voluntary)forgetTeam();else rememberTeam(true);
+ lobby.signalled=true;
+ if(duo.recovering)return;
+ netSend({t:duo.host?'handoff':'bye',leave:voluntary});
+}
+function resumeSpot(spot){
+ if(room||trial||player.car||!Array.isArray(spot)||!validXZ(...spot)||!Number.isFinite(spot[2]))return;
+ const [x,z,a]=spot;
+ const offsets=[[0,0],[2.6,0],[-2.6,0],[0,3.8],[0,-3.8],[4,2],[-4,-2]];
+ for(const [dx,dz] of offsets){
+  const pos=at(x+dx,z+dz);
+  if(!blocked(pos,HERO_R)&&!cars.some(c=>carContact(c,pos,HERO_R))){
+   Object.assign(player,pos,{a,walk:0,jump:0,vy:0});camYaw=a;camDist=camFree=0;return;
+  }
+ }
+}
+
+// Replicas receive static routes infrequently, independently of motion and clothing.
+// Batching keeps each packet small enough for a mobile data channel.
+function sendPaths(){
+ if(!lobby)return;
+ const records=[];
+ for(const a of [...cars,...walkers]){
+  const path=a.auto?a.loop:a.cycle;
+  if(!path)continue;
+  records.push([cityId(a),a.auto?0:a.crossing?2:1,round((a.auto?a.vmax:a.speed)*100),
+   ...path.flatMap(p=>[round(p.x*100),round(p.z*100)])]);
+ }
+ for(let i=0;i<records.length;i+=75)netSend({t:'paths',paths:records.slice(i,i+75)});
+}
+function readPaths(rows){
+ if(!visitorCity||!Array.isArray(rows)||rows.length>75)return;
+ const objects=new Map([...cars,...walkers].map(a=>[cityId(a),a]));
+ for(const r of rows){
+  if(!Array.isArray(r)||r.length!==11||!r.every(Number.isFinite)||r[2]<=0||r[2]>2500)continue;
+  const a=objects.get(r[0]);if(!a)continue;
+  const path=[3,5,7,9].map(i=>at(r[i]/100,r[i+1]/100));
+  if(!path.every(p=>validXZ(p.x,p.z)))continue;
+  if(r[1]===0&&a.auto){a.loop=path;a.vmax=r[2]/100}
+  else if(r[1]===1||r[1]===2)Object.assign(a,{cycle:path,speed:r[2]/100,crossing:r[1]===2});
+ }
+}
+function awakenCity(){
+ if(!visitorCity)return;
+ climate.elapsed=remoteClock;actingSlot=duo.slot;
+ search.lost=search.check=0;search.fix=null;
+ citySerial=max(citySerial,...[...cars,...walkers,...officers].map(c=>cityId(c)));
+ for(const c of cars){
+  if(c.auto&&!c.loop)parkCityCar(cityId(c));
+  c.warp=0;c.interceptor=c.armored;c.side=c.side||0;
+ }
+ for(const p of walkers){
+  p.grace=p.kx=p.kz=0;
+  if(!p.cycle){
+   const source=visitorCity.walkers.find(w=>w.cycle&&dist(w,p)<5);
+   p.cycle=source?.cycle||Array.from({length:4},()=>at(p.x,p.z));p.speed=source?.speed||0;
+  }
+ }
+ if(airUnit){airUnit.cool=2;airUnit.phase=0}
+}
+
+</script>
+<script>
+'use strict';
 // A single registry for parked cars, traffic and team seats. Negative IDs are reserved for players' cars.
 let citySerial=0,visitorCity=null,actingSlot=0,lawSlot=0,remoteClock=0;
 const cityId=c=>c===starter?-1-duo.slot:c.netId??(c.netId=++citySerial);
@@ -5885,7 +6225,8 @@ const privateCar=c=>duo.online&&cityId(c)<0&&c!==starter&&c!==redCar;
 function enterSharedCity(){
  if(duo.host){
   cars.forEach(cityId);walkers.forEach(cityId);
-  if(player.car)duo.seats=[[cityId(player.car),0]];
+  if(redCar)redCar.netId=-11-duo.slot;
+  if(player.car)duo.seats=[[cityId(player.car),duo.slot]];
   return;
  }
  // Preserve references needed to resume the solo itinerary after a disconnect.
@@ -5914,7 +6255,7 @@ function leaveSharedCity(){
 }
 function removeCrewCar(id){
  cars=cars.filter(c=>!c.netPrivate||c.owner!==id);
- if(lawSlot===id)lawSlot=0;
+ if(lawSlot===id)lawSlot=duo.slot;
 }
 function unseatLocal(){
  const v=player.car;if(!v)return;
@@ -5961,11 +6302,11 @@ function releaseRider(id){
 }
 function seatRequest(id,cid){
  const current=seatOf(id);
- const deny=note=>id?toSlot(id,{t:'doorFail',note}):toast(note);
+ const deny=note=>id!==duo.slot?toSlot(id,{t:'doorFail',note}):toast(note);
  const c=findCityCar(cid);
  if(!c||c.cop)return deny('车辆已离开');
- const p=id?duo.peers.get(id):player;
- if(!p||id&&p.room!==-1)return deny('请先走到室外');
+ const p=id!==duo.slot?duo.peers.get(id):player;
+ if(!p||id!==duo.slot&&p.room!==-1)return deny('请先走到室外');
  const row=seatCar(c);
  if(current){
   if(current[0]!==cid)return deny('请先下车');
@@ -5985,7 +6326,7 @@ function crewDoor(c){
   if(performance.now()<(duo.rideWait||0))return true;
   duo.rideWait=performance.now()+1200;
   sendPose();netSend({t:'door',cid:cityId(c)});
- }else seatRequest(0,cityId(c));
+ }else seatRequest(duo.slot,cityId(c));
  return true;
 }
 function syncRemoteCar(id,p){
@@ -6019,19 +6360,20 @@ function syncRemoteCar(id,p){
 function wirePose(c){return [cityId(c),round(c.x*100),round(c.z*100),round(c.a*1000)]}
 function sendCity(full=false){
  if(!duo.online||!duo.host||!initialized)return;
- const v=cars.map(c=>[...wirePose(c),c.type,c.paint,round(c.v*10),round(c.hp),+!!c.auto+2*!!c.cop+4*!!c.station+8*!!c.armored+16*!!c.braking+32*!!c.boosting+64*!!c.disabled,c.intent||0]);
- const guards=officers.map(o=>[...wirePose(o),cityId(o.car),+!!o.onFoot,+!!o.aim,round(o.stunned*10),o.hp,round(o.walk*10),o.skin]);
+ const v=cars.map(c=>[...wirePose(c),c.type,c.paint,round(c.v*10),round(c.hp),+!!c.auto+2*!!c.cop+4*!!c.station+8*!!c.armored+16*!!c.braking+32*!!c.boosting+64*!!c.disabled,c.intent||0,c.next||0,round((c.wait||0)*10)]);
+ const guards=officers.map(o=>[...wirePose(o),cityId(o.car),+!!o.onFoot,+!!o.aim,round(o.stunned*10),o.hp,round(o.walk*10),o.skin,round(o.home.x*100),round(o.home.z*100),round(o.delay*100)]);
  const h=airUnit;
  const air=h?[...wirePose(h),round(h.y*100),+h.tracking,h.mark?[h.mark.x,h.mark.z,h.mark.left]:null]:null;
- netSend({t:'world',v,guards,air,law:[heat,evade,arrest,lawSlot],seats:duo.seats,clock:climate.elapsed});
+ netSend({t:'world',v,guards,air,law:[heat,evade,arrest,lawSlot],seats:duo.seats,clock:climate.elapsed,threat});
  // Send appearance only on join and occasional refresh. Every motion packet is a complete roster.
  const clothes=full||duo.tick%60===0;
  const people=walkers.map(p=>{
-  const row=[...wirePose(p),round(p.walk*10),round(p.down*100),round((p.dead||0)*100),p.health??2];
+  const row=[...wirePose(p),round(p.walk*10),round(p.down*100),round((p.dead||0)*100),p.health??2,p.next||0];
   if(clothes)row.push(p.color,p.skin,p.hair);
   return row;
  });
  netSend({t:'ped',people});
+ if(clothes)sendPaths();
 }
 function aimReplica(entity,row,instant=false){
  const x=row[1]/100,z=row[2]/100,a=row[3]/1000;
@@ -6044,11 +6386,11 @@ function readPeople(m){
  if(!Array.isArray(m.people)||m.people.length>400)return;
  const old=new Map(walkers.map(w=>[w.netId,w])),next=[];
  for(const a of m.people){
-  if(!atPose(a)||![8,11].includes(a.length)||!a.slice(4,8).every(Number.isFinite)||!a.slice(8).every(c=>typeof c==='string'&&/^[0-9a-f]{6}$/i.test(c)))continue;
+  if(!atPose(a)||![9,12].includes(a.length)||!a.slice(4,9).every(Number.isFinite)||!a.slice(9).every(c=>typeof c==='string'&&/^[0-9a-f]{6}$/i.test(c)))continue;
   const w=old.get(a[0])||{netId:a[0],phase:a[0]%20};
   aimReplica(w,a);
-  if(a.length===11||!w.color)Object.assign(w,{color:a[8]||'e9f0fc',skin:a[9]||'f1ba94',hair:a[10]||'312544'});
-  Object.assign(w,{walk:a[4]/10,down:a[5]/100,dead:a[6]/100,health:a[7]});
+  if(a.length===12||!w.color)Object.assign(w,{color:a[9]||'e9f0fc',skin:a[10]||'f1ba94',hair:a[11]||'312544'});
+  Object.assign(w,{walk:a[4]/10,down:a[5]/100,dead:a[6]/100||undefined,health:a[7],next:crewIndex(a[8],4,0)});
   next.push(w);
  }
  walkers=next;
@@ -6063,11 +6405,12 @@ function readCity(m){
  heat=crewIndex(m.law[0],6,0);evade=clamp(m.law[1]);arrest=clamp(m.law[2]);lawSlot=crewIndex(m.law[3],4,0);
  if(prev>heat)toast(heat?'追缉降至  '+heat+' ★':'已摆脱追缉',heat===4?'装甲车仍在追缉':heat?'继续甩开巡逻车':'巡逻车停止搜索');
  if(Number.isFinite(m.clock))remoteClock=m.clock;
+ if(Number.isFinite(m.threat))threat=clamp(m.threat,-1,15);
  const old=new Map(cars.map(c=>[cityId(c),c])),next=[starter];
  if(trial)next.push(trial.c);
  if(redCar){redCar.netId=-11-duo.slot;next.push(redCar)}
  for(const a of m.v){
-  if(!atPose(a)||a.length!==10||!a.every(Number.isFinite))continue;
+  if(!atPose(a)||a.length!==12||!a.every(Number.isFinite))continue;
   const [id,,,,type,paint,v,hp,flags,intent]=a;
   if(id===-duo.slot-1||id===-duo.slot-11||id===-duo.slot-21||crewIndex(type,models.length)<0||crewIndex(paint,paints.length)<0)continue;
   const c=old.get(id)||{netId:id,side:0,steer:0};
@@ -6076,18 +6419,19 @@ function readCity(m){
   const team=m.seats.some(s=>s[0]===id);
   aimReplica(c,a,!visitorCity.seen||mode!=='play'||!!(flags&2)&&!heat||!team&&!(flags&3));
   Object.assign(c,{type,paint,v:v/10,hp,auto:!!(flags&1),cop:!!(flags&2),station:!!(flags&4),armored:!!(flags&8),
-   braking:!!(flags&16),boosting:!!(flags&32),disabled:flags&64?1:0,intent});
+   braking:!!(flags&16),boosting:!!(flags&32),disabled:flags&64?1:0,intent,next:crewIndex(a[10],4,0),wait:a[11]/10});
+  if(id<0){c.owner=(-1-id)%10;c.netPrivate=true}
   if(type>=5)c.name=models[type];
  }
  cars=next;police=cars.filter(c=>c.cop&&!c.station);
  prestigeCars.splice(0,prestigeCars.length,...cars.filter(c=>c.type>=5&&cityId(c)>0));
  const guards=new Map(officers.map(o=>[o.netId,o]));officers=[];
  for(const a of m.guards){
-  if(!atPose(a)||a.length!==11||!a.slice(0,10).every(Number.isFinite))continue;
+  if(!atPose(a)||a.length!==14||!a.slice(0,10).every(Number.isFinite)||!a.slice(11).every(Number.isFinite))continue;
   const c=findCityCar(a[4]);if(!c)continue;
   const o=guards.get(a[0])||{netId:a[0],officer:true,phase:0,hair:'241f33',color:'29508a'};
   aimReplica(o,a);c.officer=o;
-  Object.assign(o,{car:c,station:c.station,onFoot:!!a[5],aim:!!a[6],stunned:a[7]/10,hp:a[8],walk:a[9]/10,skin:a[10]==='d88453'?a[10]:'f0ae71'});
+  Object.assign(o,{car:c,home:at(a[11]/100,a[12]/100),delay:a[13]/100,flash:0,station:c.station,onFoot:!!a[5],aim:!!a[6],stunned:a[7]/10,hp:a[8],walk:a[9]/10,skin:a[10]==='d88453'?a[10]:'f0ae71'});
   officers.push(o);
  }
  if(heat===5&&atPose(m.air)&&Number.isFinite(m.air[4])){
@@ -6110,6 +6454,7 @@ function readCity(m){
  }
  visitorCity.seen=true;
  applySeats(m.seats);
+ if(visitorCity.resume){resumeSpot(visitorCity.resume);visitorCity.resume=null}
 }
 function followCity(dt){
  const k=1-Math.exp(-dt*17);
@@ -6133,7 +6478,7 @@ function backgroundCity(elapsed){
 function lawTarget(){
  if(!duo.online)return focus();
  const id=seatOf(lawSlot)?.[1]??lawSlot;
- if(id&&outside(duo.peers.get(id)))return findCityCar(seatOf(id)?.[0])||duo.peers.get(id);
+ if(id!==duo.slot&&outside(duo.peers.get(id)))return findCityCar(seatOf(id)?.[0])||duo.peers.get(id);
  if(!room&&mode==='play')return focus();
  for(const [slot,p] of duo.peers)if(outside(p)&&p.active)return findCityCar(seatOf(slot)?.[0])||p;
  return focus();
@@ -6144,16 +6489,16 @@ function lawVehicle(){
 }
 function lawVictim(){
  const f=lawTarget();
- return f===focus()&&!passenger()?0:seatCar(f)?.[1]??f.slot??0;
+ return f===focus()&&!passenger()?duo.slot:seatCar(f)?.[1]??f.slot??duo.slot;
 }
 function policeDamage(n){
  const id=duo.online?lawVictim():0;
- if(!id){damage(n);return}
+ if(id===duo.slot){damage(n);return}
  hitCD=.71;toSlot(id,{t:'harm',n});
 }
 function arrestTarget(){
  const id=duo.online?lawVictim():0;
- if(!id){busted('被警员截停');return}
+ if(id===duo.slot){busted('被警员截停');return}
  toSlot(id,{t:'caught'});releaseRider(id);heat=arrest=evade=0;clearPolice();
  if(duo.run)endDuoTask('队员被截停，行动中止');
 }
@@ -6219,6 +6564,7 @@ function handleCityPacket(m,from){
  }else{
   switch(m.t){
    case 'world':readCity(m);return true;
+   case 'paths':readPaths(m.paths);return true;
    case 'ped':readPeople(m);return true;
    case 'seats':if(validSeats(m.rows))applySeats(m.rows);return true;
    case 'doorFail':duo.rideWait=0;if(typeof m.note==='string')toast(m.note.slice(0,24));return true;
@@ -6250,44 +6596,70 @@ const raids=[
   {kind:'ride',at:[-640,0],hint:'全员同车接走运钞箱',alarm:4,clock:90},
   {kind:'ride',at:[-448,0],hint:'同车通过天际桥中段',driveBy:true},
   {kind:'ride',at:[-316,0],hint:'同车驶出跨海高架',driveBy:true,clock:0},
-  {kind:'end',at:[-128,-128],hint:'全队会合交箱'}]}
+  {kind:'end',at:[-128,-128],hint:'全队会合交箱'}]},
+ {name:'霓虹车展劫案',gift:'show',prize:7200,stars:3,brief:'分头取钥匙，各开一辆车到自己的交接圈。限时 100 秒，送达后甩开追兵，在南港会合。',steps:[
+  {kind:'collect',zones:[[128,10],[128,29],[128,45],[104,0]],hint:'下车领取车展钥匙',alarm:3,clock:100},
+  {kind:'convoy',zones:[[-64,112],[-64,85],[-100,128],[-33,128]],hint:'各开一辆车驶入自己的交接圈',clock:0},
+  {kind:'end',at:[-192,192],hint:'全队在南港码头会合'}]},
+ {name:'北湾名画失窃夜',gift:'gallery',prize:9600,stars:4,brief:'按分工依次取走画卷，再搭同一辆车。四星追缉下，通过西山检查点，在新港交货。',steps:[
+  {kind:'relay',zones:[[-16,-128],[0,-152],[0,-175],[21,-192]],hint:'依次取走画卷',alarm:4,clock:115},
+  {kind:'ride',at:[-256,-64],hint:'同车通过西山检查点',driveBy:true},
+  {kind:'ride',at:[-576,0],hint:'同车穿过天际桥西出口',driveBy:true,clock:0},
+  {kind:'end',at:[-704,64],hint:'到新港仓库交画'}]},
+ {name:'新港黑钻押运',gift:'diamond',prize:12500,stars:5,brief:'全队步行同步开库，同车停车装箱 3 秒。五星追缉下，95 秒内过桥抵达东城，再脱逃交货。',steps:[
+  {kind:'sync',zones:[[-768,26],[-768,46],[-792,64],[-744,64]],hint:'步行同步开启黑钻库',hold:2.5},
+  {kind:'park',at:[-704,0],hint:'全队同车停稳 3 秒装箱',hold:3,alarm:5,clock:95},
+  {kind:'ride',at:[-448,0],hint:'同车穿过桥中央',driveBy:true},
+  {kind:'ride',at:[-192,0],hint:'同车驶入东城',driveBy:true,clock:0},
+  {kind:'end',at:[128,-64],hint:'全队交付黑钻'}]}
 ];
 const currentRaid=()=>raids[duo.run?.choice??duo.chosen];
 const raidStep=()=>currentRaid().steps[duo.run.phase];
 function duoGoal(id=duo.slot){
- const step=raidStep(),slot=duo.ids.indexOf(id);
- return step.zones?point(step.zones[max(0,slot)],4):point(step.at,step.driveBy?18:13);
+ const step=raidStep(),slot=duo.run.places.indexOf(id);
+ return step.zones?point(step.zones[max(0,slot)],step.kind==='convoy'?9:4):point(step.at,step.driveBy?18:13);
 }
-function crewOnBoard(){return duo.seats.some(s=>s.length===duo.ids.length+1)}
+function crewOnBoard(){return duo.seats.some(s=>s.length===duo.ids.length+1&&duo.ids.every(id=>s.slice(1).includes(id)))}
 function duoHint(){
  const r=duo.run,s=raidStep();
+ if(missingRaiders())return '等待队友重连 · 计时暂停';
  if(s.kind==='end'&&heat)return '甩开追缉，再到黄圈集合';
- if(r.hold>.03)return '全队同步  '+min(100,round(r.hold*100/(s.hold||1)))+'%';
- if(s.kind==='collect'&&r.taken.includes(duo.slot))return '已拿到  ·  等队友  '+r.taken.length+' / '+duo.ids.length;
+ if(r.hold>.03)return (s.kind==='park'?'装箱进度  ':'全队同步  ')+min(100,round(r.hold*100/(s.hold||1)))+'%';
+ if(r.taken.includes(duo.slot))return '已完成 · 等队友  '+r.taken.length+' / '+r.order.length;
+ if(s.kind==='relay'){
+  const next=r.order.find(id=>!r.taken.includes(id));
+  return next===duo.slot?'轮到你了 · 步行取画':'到黄圈等候 · '+crewName(next)+' 先取';
+ }
  if(s.kind==='ride'&&!crewOnBoard())return touch?'全员上同一辆车 · 靠近点乘车':'全员同车 · 靠近按 F 搭乘';
  return s.hint;
 }
 function drawMembers(){
  const list=$('crewMembers');list.replaceChildren();
- for(const id of duo.ids){
+ for(const id of [...duo.ids,...waitingMembers().map(m=>m.id)]){
   const me=id===duo.slot,p=me?localPose():duo.peers.get(id),seat=seatOf(id);
   const el=document.createElement('div'),nick=document.createElement('strong'),info=document.createElement('span');
   nick.style.color=crewColors[id];nick.textContent=crewName(id)+(me?' · 我':'');
-  info.textContent=duo.pending?duo.ready.includes(id)?'已就绪':'待确认':!p?'加入中':p.room>=0?'室内':seat?seat[1]===id?'驾驶 · '+(seat.length-1)+' 人':'搭乘 '+(seat[1]+1)+' 号车':!p.active?'待命':me?'步行':round(dist(focus(),p))+' m';
+  const away=duo.members.get(id)?.until;
+  info.textContent=away?'掉线 · '+max(0,Math.ceil((away-Date.now())/1000))+'s':duo.pending?duo.ready.includes(id)?'已就绪':'待确认':!p?'加入中':p.room>=0?'室内':seat?seat[1]===id?'驾驶 · '+(seat.length-1)+' 人':'搭乘 '+(seat[1]+1)+' 号车':!p.active?'待命':me?'步行':round(dist(focus(),p))+' m';
+  if(away)info.style.color='#ffbc78';
+  else if(duo.run?.taken.includes(id)){info.textContent='✓ 已完成';info.style.color='#81ffcf'}
   el.append(nick,info);list.append(el);
  }
 }
 function drawTeamMenu(){
  const spec=currentRaid(),busy=!!(duo.run||duo.pending);
+ $('raidPage').textContent=String((duo.run?.choice??duo.chosen)+1).padStart(2,'0')+' / '+String(raids.length).padStart(2,'0');
  $('crewCount').textContent='小队  '+duo.ids.length+' / '+(lobby?4:2);
  $('crewCode').textContent=lobby?.code||'手动直连';
- $('crewShare').hidden=!duo.host||!lobby||duo.ids.length>=4||busy;
+ $('crewShare').hidden=!duo.host||!lobby||duo.members.size>=4||busy;
  $('raidName').textContent=spec.name;
  $('raidReward').textContent='每人 '+cash(spec.prize)+'  ·  '+'★'.repeat(spec.stars);
  $('prevRaid').disabled=$('nextRaid').disabled=!duo.host||busy;
  $('netInfo').textContent=duo.run?duoHint():spec.brief+rewardHint(spec.gift);
  $('netJob').textContent=duo.run?'取消行动':duo.pending?duo.host?'撤回邀请':duo.ready.includes(duo.slot)?'取消就绪':'接受邀请':duo.host?'发起行动':'等待队长发起';
- $('netJob').disabled=!busy&&!duo.host;
+ const waiting=waitingMembers().length>0;
+ if(duo.host&&!busy&&(duo.ids.length<2||waiting))$('netJob').textContent=waiting?'等待队友重连':'等待队友加入';
+ $('netJob').disabled=duo.recovering||!busy&&(!duo.host||duo.ids.length<2||waiting);
  $('netPlay').textContent=duo.run?'继续行动':'一起漫游';
  drawMembers();
 }
@@ -6297,18 +6669,18 @@ function chooseRaid(dir){
  netSend({t:'choice',choice:duo.chosen});drawTeamMenu();
 }
 function teamAction(){
- if(!duo.online)return;
+ if(!duo.online||duo.recovering||!duo.run&&(duo.ids.length<2||waitingMembers().length))return;
  if(duo.run||duo.host&&duo.pending){endDuoTask('行动已取消');return}
  if(room||trial){netNote('请先离开室内或结束试驾');return}
  if(duo.host){
-  duo.pending=Date.now();duo.ready=[0];netSend({t:'invite',id:duo.pending,choice:duo.chosen});
+  duo.pending=Date.now();duo.ready=[duo.slot];netSend({t:'invite',id:duo.pending,choice:duo.chosen});
   netNote('邀请已发出。全员就绪后自动开始。');teamUI();
  }else if(duo.pending){
   sendPose();netSend({t:'accept',id:duo.pending,ready:!duo.ready.includes(duo.slot)});
  }
 }
 function startDuoTask(id){
- duo.run={id,choice:duo.chosen,phase:0,hold:0,taken:[],left:0};
+ duo.run={id,choice:duo.chosen,order:[...duo.ids],places:[...duo.ids],phase:0,hold:0,taken:[],left:0};
  duo.pending=0;duo.ready=[];waypoint=null;
  if(mode!=='play')begin();
  teamUI();banner(currentRaid().name,duoHint(),2.6);sendPose();
@@ -6320,6 +6692,9 @@ function endDuoTask(reason,notifyPeer=true){
  if(initialized)toast(reason,'已恢复原委托');
 }
 function duoPrize(){
+ if(!duo.run)return;
+ if(save.lastRaid===duo.run.id){duo.run=null;teamUI();return}
+ save.lastRaid=duo.run.id;
  const spec=currentRaid(),gift=rewardGear(spec.gift);
  duo.run=null;save.cash+=spec.prize;persist();teamUI();sound('win');
  banner(spec.name+'完成  +'+cash(spec.prize),gift||'全队撤离成功');sendPose();
@@ -6328,23 +6703,27 @@ function raidStatus(r){
  return {t:'progress',id:r.id,phase:r.phase,hold:r.hold,taken:r.taken,left:r.left,stars:heat};
 }
 function advanceRaid(dt){
- const r=duo.run;if(!r||!duo.host)return;
+ const r=duo.run;if(!r||!duo.host||duo.recovering||missingRaiders()||duo.ids.length<2)return;
  if(r.left>0&&(r.left-=dt)<=0){endDuoTask('行动超时');return}
- const s=raidStep(),players=duo.ids.map(id=>id?duo.peers.get(id):localPose());
+ const s=raidStep(),players=duo.ids.map(id=>id!==duo.slot?duo.peers.get(id):localPose());
  const valid=(p,i)=>p&&(!i||outside(p))&&p.active&&p.room<0&&p.run===r.id&&p.phase===r.phase;
  const inCircle=(p,i)=>{const g=duoGoal(duo.ids[i]);return valid(p,i)&&dist(g,p)<=g.r};
  const together=players.every(valid);
  let done=false;
- if(s.kind==='collect'){
+ if(['collect','convoy','relay'].includes(s.kind)){
   players.forEach((p,i)=>{
    const id=duo.ids[i];
-   if(inCircle(p,i)&&p.type<0&&!r.taken.includes(id))r.taken.push(id);
+   if(!inCircle(p,i)||r.taken.includes(id))return;
+   if(s.kind==='convoy'?p.type<0||seatOf(id)?.[1]!==id:p.type>=0)return;
+   if(s.kind==='relay'&&r.order.find(k=>!r.taken.includes(k))!==id)return;
+   r.taken.push(id);
   });
   done=together&&r.taken.length===duo.ids.length;
- }else if(s.kind==='ride'){
+ }else if(s.kind==='ride'||s.kind==='park'){
   const driver=duo.seats.find(row=>row.length===duo.ids.length+1)?.[1];
   const i=duo.ids.indexOf(driver);
-  done=together&&i>=0&&inCircle(players[i],i)&&players.every(p=>p.type>=0);
+  done=together&&crewOnBoard()&&i>=0&&inCircle(players[i],i)&&players.every(p=>p.type>=0);
+  if(s.kind==='park'){r.hold=done&&abs(players[i].v)<.8?r.hold+dt:0;done=r.hold>=s.hold}
  }else{
   const ready=together&&players.every(inCircle)&&(s.kind==='sync'?players.every(p=>p.type<0):!heat);
   r.hold=ready?r.hold+dt:0;done=r.hold>=(s.hold||1);
@@ -6379,7 +6758,7 @@ function handleTeam(m,from){
  if(m.t==='choice'&&!r&&!duo.pending){duo.chosen=crewIndex(m.choice,raids.length,0);teamUI();return}
  if(!Number.isSafeInteger(m.id)||m.id<=0)return;
  if(m.t==='invite'&&!r&&!duo.pending){
-  duo.chosen=crewIndex(m.choice,raids.length,0);duo.pending=m.id;duo.ready=[0];teamUI();
+  duo.chosen=crewIndex(m.choice,raids.length,0);duo.pending=m.id;duo.ready=[duo.leader];teamUI();
   netNote('队长邀请你参加「'+currentRaid().name+'」');
   toast('收到行动邀请',touch?'点左上角「邀请」':'按 O 查看并接受',6);return;
  }
@@ -6572,7 +6951,7 @@ const canDriveFire=i=>gunKinds[i]==='手枪'||gunKinds[i]==='冲锋枪';
 const vestItem={name:'防弹衣',color:'82bcff',price:450,vest:true,info:'穿上后护甲恢复到 100 点，优先抵挡约四分之三的步行伤害。'};
 save.vest=Number.isFinite(save.vest)?clamp(save.vest,0,100):0;
 save.rounds={6:clamp(floor(+save.rounds?.[6]||0),0,12),7:clamp(floor(+save.rounds?.[7]||0),0,9)};
-const drops={0:1,2:2,3:3,4:4,11:5,12:6,13:7,15:3,16:6,duo:7,cargo:4,gem:5,bridge:6};
+const drops={0:1,2:2,3:3,4:4,11:5,12:6,13:7,15:3,16:6,duo:7,cargo:4,gem:5,bridge:6,show:10,gallery:11,diamond:13};
 save.claimed=Array.isArray(save.claimed)?save.claimed:[];
 function rewardHint(id){
  if(!drops[id]||save.claimed.includes(id))return '';
@@ -6584,7 +6963,7 @@ function rewardGear(id){
  save.claimed.push(id);
  if(!save.gear.includes(slot)){
   save.gear.push(slot);if(w.ammo)save.rounds[slot]=w.ammo;
-  return '获得 '+w.name+'  ·  '+(touch?'点换枪切换':'按 '+(slot+1)+' 装备');
+  return '获得 '+w.name+'  ·  '+(touch?'点换枪切换':'按 '+gunKeys[slot]+' 装备');
  }
  if(w.ammo&&save.rounds[slot]<w.limit){
   const n=min(w.ammo,w.limit-save.rounds[slot]);save.rounds[slot]+=n;
@@ -6797,6 +7176,56 @@ function setupLandscape(){
  }
 }
 
+// One thumb can flip through contracts without covering either arrow.
+function bindTeamTouch(){
+ const handle=$('raidSwipe');
+ let contact=null;
+ handle.addEventListener('pointerdown',e=>{
+  if(e.pointerType==='mouse'||!duo.host||duo.run||duo.pending)return;
+  handle.setPointerCapture(e.pointerId);
+  contact={id:e.pointerId,x:gamePoint(e).x};
+ });
+ handle.addEventListener('pointerup',e=>{
+  if(!contact||e.pointerId!==contact.id)return;
+  const dx=gamePoint(e).x-contact.x;
+  if(abs(dx)>32)chooseRaid(dx<0?1:-1);
+  contact=null;
+ });
+ handle.addEventListener('pointercancel',()=>contact=null);
+ // A swipe may suppress the browser's next compatibility click. Handle a short
+ // touch release once and leave mouse, keyboard and accessibility clicks intact.
+ for(const b of $('netTeam').querySelectorAll('button')){
+  let down=null,until=0;
+  b.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='touch'&&!b.disabled)down={id:e.pointerId,x:e.clientX,y:e.clientY};
+  });
+  b.addEventListener('pointercancel',()=>down=null);
+  b.addEventListener('pointerup',e=>{
+   if(down?.id!==e.pointerId)return;
+   const start=down;down=null;
+   if(b.disabled||mode!=='network'||hypot(e.clientX-start.x,e.clientY-start.y)>14)return;
+   until=performance.now()+460;b.click();
+  });
+  b.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+  b.addEventListener('click',e=>{
+   if(e.isTrusted&&e.detail>0&&performance.now()<until){e.preventDefault();e.stopImmediatePropagation()}
+  },true);
+ }
+ const input=$('roomInput');
+ function fieldFit(){
+  const v=window.visualViewport;
+  const edit=touch&&!sideways&&document.activeElement===input&&W>H&&v&&v.height<H*.85;
+  $('network').classList.toggle('editing',!!edit);
+  if(edit){
+   $('network').style.setProperty('--keyH',v.height+'px');
+   $('network').style.setProperty('--keyY',v.offsetTop+'px');
+  }
+ }
+ for(const evt of ['focus','blur'])input.addEventListener(evt,fieldFit);
+ window.visualViewport?.addEventListener('resize',fieldFit);
+ window.visualViewport?.addEventListener('scroll',fieldFit);
+}
+
 </script>
 <script>
 'use strict';
@@ -6931,7 +7360,7 @@ $('selectJob').onclick=()=>{
  if(mission===selectedJob&&save.exploring){exploreCity(false);return}
  save.exploring=false;job(selectedJob);
 };
-$('home').onclick=()=>{if(duo.pc||lobby)closeDuo('已退出联机');persist();state('menu')};
+$('home').onclick=()=>{if(duo.pc||lobby){departure(true);closeDuo('已退出联机')}persist();state('menu')};
 $('recover').onclick=()=>{if(!room&&!trial)resetRoad();state('play')};
 $('retry').onclick=()=>{
  if(mission===2&&player.car===redCar){player.car.v=0;getIn()}
@@ -7097,7 +7526,7 @@ for(const b of document.querySelectorAll('#pad button')){
   if(mode!=='play')return;
   e.preventDefault();b.setPointerCapture(e.pointerId);
   pressPad(e.pointerId,b);
-  if(b.id==='carFire'&&padPresses.has(e.pointerId))padPresses.get(e.pointerId).aim=gamePoint(e);
+  if((b.id==='carFire'||b.id==='attack'&&!player.car&&!room)&&padPresses.has(e.pointerId))padPresses.get(e.pointerId).aim=gamePoint(e);
  });
  b.addEventListener('pointermove',e=>{
   const id=e.pointerId,group=padGroup(b),press=padPresses.get(id);
@@ -7113,7 +7542,7 @@ for(const b of document.querySelectorAll('#pad button')){
 }
 function frame(now){
  const dt=clamp((now-prev)/1000,0,.11);prev=now;
- if(mode==='play'){
+ if(mode==='play'&&!duo.recovering){
    let remain=dt;
    while(mode==='play'&&remain>.00001){const tick=min(remain,1/72);simulate(tick);remain-=tick}
    if(mode==='play'){render(time);drawHUD();soundUpdate()}
@@ -7122,7 +7551,7 @@ function frame(now){
  requestAnimationFrame(frame);
 }
 touch=matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&innerWidth<1000;
-setupLandscape();logo();fitHud();muteUI();state('menu');initNetwork();requestAnimationFrame(frame);
+setupLandscape();bindTeamTouch();logo();fitHud();muteUI();state('menu');initNetwork();requestAnimationFrame(frame);
 
 </script>
 </body>
