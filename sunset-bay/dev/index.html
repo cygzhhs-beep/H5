@@ -6704,7 +6704,7 @@ function receiveDuo(ch,data){
 }
 function crewPulse(){
  if(!duo.online||duo.recovering)return;
- const now=performance.now(),dt=clamp((now-duo.lastTick)*.001,0,.22);
+ const now=performance.now(),elapsed=max(0,(now-duo.lastTick)*.001),dt=min(elapsed,.22);
  duo.lastTick=now;duo.tick++;
  for(const l of [...duo.links.values()])if(now-l.seen>16500||['closed','failed'].includes(l.pc.connectionState)||l.ch.readyState==='closed')lostLink(l.ch);
  if(!duo.online||duo.recovering)return;
@@ -6731,7 +6731,9 @@ function crewPulse(){
   if((mode!=='play'||room)&&[...duo.peers.values()].some(p=>outside(p)&&p.active))backgroundCity(dt);
   if(duo.tick%(awake?2:20)===0)sendCity();
   if(lobby&&duo.tick%36===0&&duo.links.size)netSend(rosterPacket());
-  if(duo.run)advanceRaid(dt);
+  // Race time follows the monotonic clock, even when rendering delays a pulse.
+  // Limit a suspended tab's first update and keep simulation substeps small.
+  if(duo.run)advanceRaid(duo.run.race?min(elapsed,2):dt);
  }
  if(mode==='network'&&duo.tick%6===0)drawMembers();
 }
@@ -7052,7 +7054,7 @@ function removeCrewCar(id){
 function unseatLocal(){
  const v=player.car;if(!v)return;
  let spot;
- const row=seatOf(duo.slot),i=row?max(0,row.indexOf(duo.slot)-1):0;
+ const row=seatOf(duo.slot),i=row?max(0,row.indexOf(duo.slot,1)-1):0;
  const options=[[-1.95,-.65],[1.95,-.65],[-1.95,1],[1.95,1],[0,3.8],[0,-3.8],[-3,0],[3,0]];
  for(let j=0;j<options.length;j++){
   const [dx,dz]=options[(i+j)%options.length],p=at(v.x+dx*cos(v.a)-dz*sin(v.a),v.z+dx*sin(v.a)+dz*cos(v.a));
@@ -7072,7 +7074,7 @@ function applySeats(rows){
  if(old&&old[0]!==now?.[0]&&player.car&&cityId(player.car)===old[0]){
   unseatLocal();sound('door');
  }
- if(old&&now&&old[0]===now[0]&&old.indexOf(duo.slot)!==now.indexOf(duo.slot)){
+ if(old&&now&&old[0]===now[0]&&old.indexOf(duo.slot,1)!==now.indexOf(duo.slot,1)){
   keys.clear();$('gunTray').hidden=$('chairs').hidden=true;volley=null;mouseFire=false;camDist=0;sound('door');
  }
  duo.seats=rows;duo.rideWait=0;
@@ -7469,7 +7471,7 @@ function drawMembers(){
   const el=document.createElement('div'),nick=document.createElement('strong'),info=document.createElement('span');
   nick.style.color=crewColors[id];nick.textContent=crewName(id)+(me?' · 我':'');
   const away=duo.members.get(id)?.until;
-  info.textContent=away?'掉线 · '+max(0,Math.ceil((away-Date.now())/1000))+'s':duo.pending?duo.ready.includes(id)?'已就绪':'待确认':!p?'加入中':p.room>=0?'室内':seat?seat[1]===id?'驾驶 · '+rowCount(seat)+' 人':seatNames[seat.indexOf(id)-1]:!p.active?'待命':me?'步行':round(dist(focus(),p))+' m';
+  info.textContent=away?'掉线 · '+max(0,Math.ceil((away-Date.now())/1000))+'s':duo.pending?duo.ready.includes(id)?'已就绪':'待确认':!p?'加入中':p.room>=0?'室内':seat?seat[1]===id?'驾驶 · '+rowCount(seat)+' 人':seatNames[seat.indexOf(id,1)-1]:!p.active?'待命':me?'步行':round(dist(focus(),p))+' m';
   if(away)info.style.color='#ffbc78';
   else if(duo.run?.taken.includes(id)){info.textContent='✓ 已完成';info.style.color='#81ffcf'}
   el.append(nick,info);list.append(el);
@@ -8068,7 +8070,7 @@ function bindTeamTouch(){
 'use strict';
 const seatNames=['驾驶位','副驾驶','左后排','右后排'];
 const rowCount=row=>row?row.slice(1).filter(slotOK).length:0;
-const seatNo=()=>duo.online?max(0,(seatOf(duo.slot)?.indexOf(duo.slot)??1)-1):player.car?.soloSeat||0;
+const seatNo=()=>duo.online?max(0,(seatOf(duo.slot)?.indexOf(duo.slot,1)??1)-1):player.car?.soloSeat||0;
 function fillChair(row,id,chair=-1){
  const copy=row.slice();
  for(let i=1;i<copy.length;i++)if(copy[i]===id)copy[i]=null;
@@ -8651,7 +8653,7 @@ function raceResult(){
 }
 function advanceRace(dt){
  const r=duo.run,race=r.race,track=currentRaid();
- const doneBefore=race.gates.join();
+ const doneBefore=race.gates.join(),waiting=race.clock<0;
  race.clock+=dt;
  if(race.clock>=0)for(const id of r.order){
   if(race.finish[id]!=null)continue;
@@ -8667,7 +8669,8 @@ function advanceRace(dt){
  if(r.order.every(id=>race.finish[id]!=null)||race.clock>=(race.grace??240)){
   netSend({t:'finish',id:r.id,race});raceResult();return;
  }
- if(race.clock<.5||doneBefore!==race.gates.join()||duo.tick%3===0)netSend({t:doneBefore!==race.gates.join()?'raceGate':'progress',id:r.id,race});
+ const important=(waiting&&race.clock>=0)||doneBefore!==race.gates.join();
+ if(important||race.clock<.5||duo.tick%3===0)netSend({t:important?'raceGate':'progress',id:r.id,race});
 }
 function receiveRace(m){
  const r=duo.run;if(!r?.race||m.id!==r.id||!['progress','raceGate','finish'].includes(m.t))return;
