@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#18132f">
-<meta name="description" content="在落日湾和新港之间自由探索，开豪车飞驰过跨海高架，接取双城主线、支线和随机事件。邀请好友联机完成双钥金库。支持电脑和手机。">
-<title>落日湾 · SUNSET BAY 6.2 · 双城行动</title>
+<meta name="description" content="在落日湾和新港之间自由探索，开豪车飞驰过跨海高架，接取双城主线、支线和随机事件。组建四人小队，同车漫游，共享街景与追缉，挑战四个合作行动。支持电脑和手机横屏。">
+<title>落日湾 · SUNSET BAY 7.0 · 四人行动</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -474,6 +474,107 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
  #network #netInfo{margin:5px 0;font-size:14px}
 }
 
+/* Squad controls. In landscape the passenger gets three large buttons, no pedals. */
+#squadKey{position:absolute;top:calc(var(--hud-inset,14px) + 48px);left:var(--hud-inset,14px);width:48px;height:36px;font-size:12px;font-weight:900;color:#8effef;background:#171531ef;box-shadow:inset 0 0 0 2px #64f6de9c;z-index:2;touch-action:manipulation}
+#squadKey.notice{background:#ffde5d;color:#18152d}
+.mobile #pad.riding :is(#arrows button,#sprint){display:none}
+.mobile #pad.riding #actions{display:contents}
+.mobile #pad.riding #actions button{position:absolute;bottom:var(--edge);height:var(--s);width:calc(var(--s)*1.5);pointer-events:auto}
+.mobile #pad.riding #actions #interact{left:var(--edge);bottom:var(--edge);color:#ffdc6b}
+.mobile #pad.riding #actions #attack{left:auto;right:var(--edge);bottom:var(--edge)}
+.mobile #pad.riding #actions #brake{right:calc(var(--edge) + var(--s)*1.5 + 8px);bottom:var(--edge)}
+#network.joined{width:min(96cqw,710px)}
+#crewHub{display:grid;grid-template-columns:0.88fr 1.12fr;gap:12px}
+.crewSide{background:#17152e;border:1px solid #55466d;padding:13px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.crewSide header,#crewMembers>div{display:flex;align-items:center;justify-content:space-between}
+#crewCode{color:#ffdc6a;font:900 19px/1.2 monospace;letter-spacing:1.6px}
+#crewMembers{display:grid;grid-template-rows:repeat(4,1fr);flex:1}
+#crewMembers>div{min-height:31px;border-top:1px solid #3c3656;font-size:14px}
+#crewMembers span{color:#ede6fd;font-size:13px}
+#crewShare,#raidChoice{display:flex;gap:8px;text-align:center;align-items:center;justify-content:space-between}
+#crewShare button,#raidChoice button{background:#344566;color:#9ffbee;height:38px;flex:1;font-size:14px;font-weight:800}
+#moreField{width:100%;user-select:text;touch-action:auto}
+#raidChoice button{flex:0 0 40px;font-size:27px}
+#raidChoice button:disabled{opacity:.3}
+#raidName{color:var(--gold);font-size:18px}
+#raidReward{display:block;color:#ffdea1;font-weight:750;margin-top:3px}
+#network #netInfo{margin:0 auto;flex:1;font-size:14px}
+#network #netTeam .btn{width:100%;margin:0;height:40px}
+@container (max-width:510px){
+ #crewHub{grid-template-columns:1fr}
+ #crewMembers{grid-template-rows:auto}
+ .crewSide{padding:10px}
+ #network #netStatus{font-size:13px}
+}
+@container (orientation:landscape) and (max-height:460px){
+ #network.joined{padding:9px 16px 5px}
+ #network.joined h2{margin-bottom:5px}
+ #network.joined #netStatus{font-size:13px;margin:6px 0}
+ #network.joined #netTeam .netFine{display:none}
+ #network.joined #netReset{min-height:30px;padding:5px 0}
+ #network.joined #crewHub{gap:9px}
+ .crewSide{padding:8px;gap:5px}
+ #crewMembers>div{min-height:23px;font-size:13px}
+ #crewMembers span,#crewShare button{font-size:12px}
+ #crewShare button,#raidChoice button{height:34px}
+ #raidChoice button{flex-basis:34px}
+ #raidName{font-size:15px}
+ #raidReward{font-size:12px}
+ #network.joined #netInfo{font-size:12px;line-height:1.35}
+ #network.joined #netTeam .btn{height:35px;font-size:14px}
+}
+@container (orientation:landscape) and (max-height:345px){
+ #network.joined{padding:6px 13px 3px}
+ #network.joined #netStatus{margin:5px 0;font-size:12px}
+ #network.joined #netBack{height:32px}
+ #network.joined #netReset{min-height:27px}
+ #crewCode{font-size:16px}
+ #network.joined #netTeam .btn{height:33px}
+ #squadKey{height:31px}
+}
+
+#pad #carFire{pointer-events:auto;position:absolute;bottom:calc(var(--edge) + var(--step));right:calc(var(--edge) + 2 * var(--step));width:var(--s);color:#ffc99a;background:#702b36da}
+#pad #carFire.down{color:#1f1520;background:#ffb669}
+@container (orientation:landscape){
+ .mobile #pad.driving :is(#switchGun,#carFire){right:calc(var(--edge) + 2.84 * var(--s) + 14px);width:calc(1.16 * var(--s))}
+ .mobile #pad.driving #enterShop{right:calc(var(--edge) + 4 * var(--s) + 21px)}
+ .mobile #pad.riding #carFire{width:calc(1.65 * var(--s));right:var(--edge)}
+ .mobile #pad.riding #switchGun{width:calc(1.41 * var(--s));right:calc(var(--edge) + 1.65 * var(--s) + 7px);bottom:calc(var(--edge) + var(--step))}
+}
+@container (orientation:portrait){
+ .mobile #pad #carFire:not([hidden])~#enterShop{bottom:calc(var(--edge) + 2 * var(--step))}
+}
+
+#shopStock{min-width:0}
+#armTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-bottom:7px}
+#armTabs button{background:#39314f;min-height:36px;font-size:14px;color:#fceeff;font-weight:800;white-space:nowrap;touch-action:manipulation}
+#armTabs [aria-pressed=true]{color:#1b1630;background:#ffe06a}
+#shopStock #shelf.armory{max-height:min(42cqh,385px)}
+#gunTray{position:absolute;z-index:5;left:50%;top:46%;transform:translate(-50%,-50%);width:min(86cqw,576px);max-height:92cqh;overflow:auto;touch-action:pan-y;padding:12px 14px 14px;border:2px solid #94769f;background:#171630f7;box-shadow:0 6px 0 #120e27}
+#gunTray header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;color:#ffde77}
+#closeTray{width:37px;height:34px;background:#423451;color:white;font-size:23px}
+#gunList{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#gunList button{padding:7px 3px;color:var(--tone);font-weight:850;font-size:14px;background:#353153;min-height:43px;box-shadow:inset 0 -3px var(--tone)}
+#gunList button[aria-pressed=true]{background:var(--tone);color:#171632}
+#gunList small{display:block;font-size:11px;opacity:.87}
+@container (orientation:portrait){
+ #gunList{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #gunList button{font-size:12px}
+ #shopStock #shelf.armory{max-height:24cqh}
+}
+@container (orientation:landscape) and (max-height:570px){
+ #armTabs{gap:3px;padding-bottom:4px}
+ #armTabs button{font-size:12px;min-height:30px}
+ #shopStock #shelf.armory{max-height:42cqh}
+ #shopStock #shelf.armory .product{font-size:12px;min-height:32px}
+ #shopStock #shelf.armory .product i{width:17px}
+ #shopPage.sellingGuns #itemArt{height:clamp(52px,19cqh,108px)}
+ #shopPage.sellingGuns #itemNote{min-height:0}
+ #gunTray{top:48%;padding:7px 10px 11px}
+ #gunTray header{font-size:14px;margin-bottom:5px}
+ #gunList button{font-size:13px;min-height:38px;padding:5px}
+}
+
 </style>
 </head>
 <body>
@@ -488,11 +589,11 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
    <div class="choices">
     <button class="btn primary" id="start"><svg viewBox="0 0 16 16"><path d="M3 1h2v1h2v1h2v2h2v1h2v1h2v2h-2v1h-2v1H9v2H7v1H5v1H3z"/></svg><span id="startLabel">开始游戏</span></button>
     <button class="btn" id="explore"><svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3 0H17V2H20V18H17V20H3V18H0V2H3ZM3 3V17H17V3ZM15 5L12 12L5 15L8 8ZM9 9V11H11V9Z"/></svg>自由探索</button>
-    <button class="btn" id="netTitle"><svg viewBox="0 0 20 16"><path d="M2 1h5v5H2zm11 0h5v5h-5zM0 9h2V8h5v1h2v6H0zm11 0h2V8h5v1h2v6h-9z"/></svg>双人联机</button>
+    <button class="btn" id="netTitle"><svg viewBox="0 0 20 16"><path d="M2 1h5v5H2zm11 0h5v5h-5zM0 9h2V8h5v1h2v6H0zm11 0h2V8h5v1h2v6h-9z"/></svg>多人联机</button>
     <button class="btn" id="guide"><svg viewBox="0 0 20 16"><path fill-rule="evenodd" d="M3 2h14v2h2v4h1v6h-2v1h-3v-1h-2v-2H7v2H5v1H2v-1H0V8h1V4h2zm1 3v2H2v2h2v2h2V9h2V7H6V5zm8 2v2h2V7zm3-2v2h2V5z"/></svg>操作指南</button>
    </div>
   </div>
-  <div class="edition">V 6.2　/　双城行动</div>
+  <div class="edition">V 7.0　/　四人行动</div>
 </div>
 <button id="titleWide" hidden>横屏优先</button>
 <nav id="quick">
@@ -500,16 +601,22 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
  <button class="icon" id="full" title="切换全屏" aria-label="切换全屏"><svg viewBox="0 0 20 20"><path d="M1 1h7v3H4v4H1zm11 0h7v7h-3V4h-4zM1 12h3v4h4v3H1zm15 0h3v7h-7v-3h4z"/></svg></button>
 </nav>
 <button id="pause" aria-label="暂停" class="icon" hidden><svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button>
+<button id="squadKey" hidden aria-label="打开联机队伍">队伍</button>
 <div id="pad" hidden>
  <div id="arrows">
  <button id="forward" data-key="KeyW">▲</button><button data-key="KeyA">◀</button><button id="backward" data-key="KeyS">▼</button><button data-key="KeyD">▶</button>
  </div>
+ <button data-key="KeyJ" id="carFire" hidden aria-label="车内射击，按住滑动瞄准">射击</button>
  <button data-key="Tab" id="switchGun" aria-label="切换武器">换枪</button>
  <button data-key="KeyB" id="enterShop" hidden>进店</button>
  <div id="actions">
  <button data-key="KeyF" id="interact">上车</button><button data-key="Space" id="brake">跳跃</button><button data-key="ShiftLeft" id="sprint">冲刺</button><button data-key="KeyJ" id="attack">脉冲</button>
  </div>
 </div>
+<aside id="gunTray" hidden aria-label="选择已拥有的武器">
+ <header><strong id="gunTrayLabel"></strong><button id="closeTray" aria-label="关闭武器选择">×</button></header>
+ <div id="gunList"></div>
+</aside>
 <section id="motorPage" hidden aria-label="车辆展示">
  <div id="displayGlass">
   <div id="displayBrand"><i></i><span id="brandSign"></span><small id="bayNo"></small></div>
@@ -532,14 +639,14 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
 <div id="veil" hidden>
  <section id="network" class="card" hidden>
   <div class="netHead"><span>SB　/　CO-OP</span><button id="netBack" aria-label="关闭联机面板">×</button></div>
-  <h2>双人联机</h2>
+  <h2>多人联机</h2>
   <p id="netStatus" role="status">创建房间，或输入朋友发来的房间码。</p>
   <div id="netSetup">
    <div id="roomLobby">
     <div id="roomStart">
      <div class="roomChoice">
       <b><i>01</i> 邀请朋友</b>
-      <span>获得专属链接和 6 位房间码</span>
+      <span>2–4 人同城 · 链接或 6 位房间码</span>
       <button class="btn primary" id="netHost">创建房间</button>
      </div>
      <form id="roomForm" class="roomChoice">
@@ -579,11 +686,21 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
    <button id="netMethod">无法配对？改用手动直连</button>
   </div>
   <div id="netTeam" hidden>
-   <b>双人行动　/　双钥金库</b>
-   <p id="netInfo"></p>
-   <button id="netJob" class="btn primary">发起行动</button>
-   <button id="netPlay" class="btn">进入双城</button>
-   <p class="netFine">按 O 或从暂停菜单回到这里。队友、座驾和双人行动实时同步。交通、追缉和存档由各自的浏览器管理。</p>
+   <div id="crewHub">
+    <section class="crewSide">
+     <header><b id="crewCount"></b><span id="crewCode"></span></header>
+     <div id="crewMembers"></div>
+     <div id="crewShare"><button id="moreLink">复制链接</button><button id="moreCode">复制房间码</button></div>
+     <input id="moreField" readonly aria-label="分享内容" hidden>
+    </section>
+    <section class="crewSide">
+     <div id="raidChoice"><button id="prevRaid" aria-label="上一个行动">‹</button><div><strong id="raidName"></strong><small id="raidReward"></small></div><button id="nextRaid" aria-label="下一个行动">›</button></div>
+     <p id="netInfo"></p>
+     <button id="netJob" class="btn primary">发起行动</button>
+     <button id="netPlay" class="btn">进入双城</button>
+    </section>
+   </div>
+   <p class="netFine">靠近停稳的队友座驾，按 F 或点「乘车」。队长离开会解散房间。存档和奖励各自保存。</p>
   </div>
   <button id="netReset" hidden>断开并重置</button>
  </section>
@@ -593,16 +710,16 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
    <div><h3>步行</h3>
     <p><kbd>W A S D</kbd> 移动</p><p><kbd>Shift</kbd> 奔跑</p>
     <p><kbd>空格</kbd> 跳跃</p><p><kbd>F</kbd> 靠近车辆上车</p>
-    <p><kbd>J</kbd> 射击</p><p><kbd>1 – 8</kbd> 切换武器</p><p><kbd>Z / X</kbd> 上一把 / 下一把</p>
+    <p><kbd>J</kbd> 射击</p><p><kbd>数字键</kbd> 切换武器</p><p><kbd>Z / X</kbd> 上一把 / 下一把</p>
    </div>
    <div><h3>驾驶</h3>
     <p><kbd>W / S</kbd> 油门 / 刹车倒车</p><p><kbd>A / D</kbd> 左右转向</p>
     <p><kbd>空格</kbd> 手刹漂移</p><p><kbd>Shift</kbd> 无限氮气</p>
-    <p><kbd>F</kbd> 减速后下车</p><p><kbd>B</kbd> 进店或进厂</p><p><kbd>H</kbd> 鸣笛</p>
+    <p><kbd>F</kbd> 减速后下车</p><p><kbd>B</kbd> 进店或进厂</p><p><kbd>H</kbd> 鸣笛</p><p><kbd>J</kbd> 车内射击</p>
    </div>
   </div>
-  <p class="phoneGuide">手机横屏时，左手按住方向键左右滑动，右手可在油门、刹车和氮气键之间滑动。点小地图选地点。点左上角暂停，可切换横屏模式或创建双人房间。</p>
-  <div class="common"><b>M</b> 地图与赚钱任务　<b>C</b> 远近镜头　<b>R</b> 返回车道　<b>Esc</b> 暂停<br>移动鼠标转动视角，左键或 J 开火。G 切回上把，Tab 和滚轮循环切换。<br>走进店门或按 B 进店，靠近店员按 F 交谈，R 离店。4S 店和车库按 F 看车。<br>试驾时按 R 还车。买车、改装和车漆保存在当前浏览器。<br>在室外按 N 切换时段，T 切换天气。暂停菜单可调整湿路倒影。<br><b>K</b> 隐藏或恢复委托，自由探索期间单人任务暂停。<br><b>O</b> 双人联机　<b>U</b> 使用急救包　<b>F</b> 处理橙色随机事件<br>地图「双城」接新主线，「支线」接单，「住处」查看藏身点。<br>完成指定任务可获武器。枪械店可买防弹衣、手雷和 RPG。<br>击杀路人一星警告，连续击杀逐星上升。袭警至少二星。<br>二星开火，三星多车追捕，四星增派装甲车，五星空中拦截。<br>甩开直升机降至四星，甩开装甲车降至三星。三星及以下可直接脱逃。<br>路人有概率掉落绿色钞票，步行或开车靠近可拾取。</div>
+  <p class="phoneGuide">手机横屏时，左手按住方向键左右滑动，右手可在油门、刹车和氮气键之间滑动。车内按住射击键滑动瞄准。点换枪切换，长按打开武器栏。点小地图选地点。点左上角暂停，可切换横屏模式或创建四人房间。</p>
+  <div class="common"><b>M</b> 地图与赚钱任务　<b>C</b> 远近镜头　<b>R</b> 返回车道　<b>Esc</b> 暂停<br>移动鼠标转动视角，左键或 J 开火。驾驶位可用手枪和冲锋枪，其他座位可用全部已购武器。G 切回上把，Tab 和滚轮循环切换。<br>快捷键 1–9、0、-、=、[、] 对应枪械店图标。<br>走进店门或按 B 进店，靠近店员按 F 交谈，R 离店。4S 店和车库按 F 看车。<br>试驾时按 R 还车。买车、改装和车漆保存在当前浏览器。<br>在室外按 N 切换时段，T 切换天气。暂停菜单可调整湿路倒影。<br><b>K</b> 隐藏或恢复委托，自由探索期间单人任务暂停。<br><b>O</b> 多人联机，队友停车后按 F 乘车，停车后再按 F 下车<br>　<b>U</b> 使用急救包　<b>F</b> 处理橙色随机事件<br>地图「双城」接新主线，「支线」接单，「住处」查看藏身点。<br>完成指定任务可获武器。枪械店提供 14 种武器和防弹衣，点「新到 6」查看新款。<br>击杀路人一星警告，连续击杀逐星上升。袭警至少二星。<br>二星开火，三星多车追捕，四星增派装甲车，五星空中拦截。<br>甩开直升机降至四星，甩开装甲车降至三星。三星及以下可直接脱逃。<br>路人有概率掉落绿色钞票，步行或开车靠近可拾取。</div>
   <button id="helpBack" class="btn primary">返 回</button>
  </section>
  <section id="paused" class="card" hidden>
@@ -611,7 +728,7 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
   <button class="btn primary" id="resume">继续游戏</button>
   <button class="btn" id="hideMission">隐藏委托</button>
   <button class="btn" id="openMap">城市地图</button>
-  <button class="btn" id="netPause">双人联机</button>
+  <button class="btn" id="netPause">多人联机</button>
   <button class="btn" id="pauseGuide">操作指南</button>
   <button class="btn" id="recover">返回车道</button>
   <button class="btn" id="retry">重试委托</button>
@@ -668,7 +785,10 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
     <div id="shopStatus" role="status"></div>
     <button id="purchase" class="btn primary"></button>
    </div>
-   <div id="shelf"></div>
+   <div id="shopStock">
+    <div id="armTabs" hidden aria-label="枪械分类"><button>全部</button><button>新到 6</button><button>驾驶</button><button>重装</button></div>
+    <div id="shelf"></div>
+   </div>
   </div>
   <footer id="shopKeys">↑ ↓ 选择商品　 Enter 确认　 Esc 结束交谈</footer>
  </section>
@@ -1652,7 +1772,7 @@ function person(p,t,hero){
    box(s*.373,shoot?1.35:.98+walk*.077+wave*1.58,shoot?-.56:hand,.173,.09,.182,jacket);
    box(s*.374,shoot?1.35:.863+walk*.077+wave*1.58,shoot?-.68:hand,.146,.17,.15,skin);
    if(shoot){
-    const slot=p.officer?0:p.remote?p.gun:save.gun,len=[.4,.62,.83,1.16,.94,1.42,.14,1.21][slot],c=p.officer?'ffb369':weapons[slot].color;
+    const slot=p.officer?0:p.remote?p.gun:save.gun,len=[.4,.62,.83,1.16,.94,1.42,.14,1.21,.52,.57,.99,1.04,1.28,1.53][slot],c=p.officer?'ffb369':weapons[slot].color;
     if(slot===6){
      box(.37,1.49,-.69,.2,.24,.21,'628253');box(.37,1.63,-.69,.14,.09,.19,c,1);continue;
     }
@@ -1664,7 +1784,10 @@ function person(p,t,hero){
     box(.374,1.534,-.58-len/2,.135,.052,len*.8,c,1);
     box(.374,1.48,-.6-len,.091,.073,.06,c,1);
     if(slot>0)box(.374,1.319,-.831,.094,.22,.139,'46425d');
-    if(slot===3||slot===5)box(.374,1.61,-.884,.112,.11,.35,c);
+    if(slot===10)box(.374,1.36,-1.34,.14,.12,.43,'ae624e');
+    if(slot===12)box(.374,1.30,-.91,.24,.31,.29,'6c6173');
+    if(slot===8)box(.374,1.46,-.82,.22,.21,.23,'5c4867');
+    if(slot===3||slot===5||slot===11||slot===13)box(.374,1.61,-.884,.112,.11,.35,c);
    }
  }
  if(hero&&(p.remote?p.vest:save.vest)){
@@ -1887,7 +2010,7 @@ function job(id,show=true){
  mission=save.job=id;stage=0;timer=0;waypoint=null;drones=[];
  if(redCar&&redCar!==player.car)cars=cars.filter(c=>c!==redCar);
  redCar=null;
- if(id===2)redCar=car(-123,151,0,4,1);
+ if(id===2){redCar=car(-123,151,0,4,1);if(netGuest())redCar.netId=-11-duo.slot}
  if(id===3)for(const [x,z] of [[121,68],[135,58],[126,47]])drones.push({x,z,ox:x,oz:z,y:4.2,hp:3});
  if(show&&!freeExplore())banner(jobs[id].title,jobs[id].brief);
  persist();
@@ -1943,8 +2066,9 @@ function spawn(){
  seed=1998; // Keep starting traffic independent of scenery generation.
  player={x:193.9,z:110,a:0,walk:0,jump:0,vy:0,phase:0,hp:100,car:null,aim:false,aimT:0};
  cars=[];walkers=[];loot=[];effects=[];police=[];drones=[];clearBills();
- const guest=duo.online&&!duo.host;if(guest)player.z+=10;
- starter=spawnOwned(save.favorite,196,guest?118:108,0);redCar=null;
+ const guest=netGuest(),offset=guest?[0,10,31,42][duo.slot]:0;player.z+=offset;
+ if(guest)player.x=195.7;
+ starter=spawnOwned(save.favorite,guest?198:196,108+offset,0);redCar=null;
  for(let i=-3;i<=3;i++)for(let j=-3;j<=2;j++){
    const x=i*64,z=j*64+32;
    if(i===3&&j>=0||i===-2&&j===2)continue;
@@ -2041,12 +2165,18 @@ function bend(p,goal){
 }
 function nearestCar(){
  let v=null,r=4.4;
- for(const c of cars)if(!c.cop&&dist(c,player)<r&&abs(c.v)<15){r=dist(c,player);v=c}
+ if(duo.online){
+  const friend=cars.filter(c=>drivingFriend(c)&&dist(c,player)<4.8&&abs(c.v)<4).sort((a,b)=>dist(player,a)-dist(player,b))[0];
+  if(friend)return friend;
+ }
+ for(const c of cars)if(!c.cop&&!privateCar(c)&&dist(c,player)<r&&abs(c.v)<15){r=dist(c,player);v=c}
  return v;
 }
 function nearShop(){return shops.find(g=>dist(focus(),g)<5.8)}
 function getIn(){
+ $('gunTray').hidden=true;
  let v=player.car;
+ if(duo.online&&crewDoor(v||nearestCar()))return;
  if(v){
   if(abs(v.v)>11){toast('先减速再下车','按住空格刹车');return}
   let spot;
@@ -2078,6 +2208,7 @@ function freeRoadSpot(q,car){
  return true;
 }
 function resetRoad(){
+ if(passenger()){toast("乘车时由驾驶员控制车辆");return}
  const p=focus(),north=onNorthRoad(p);
  let spot=null;
  for(const vertical of [north,!north]){
@@ -2116,6 +2247,7 @@ function busted(reason){
  if(trial){trial.left=0;trial.end=reason;return}
  const hospital=!player.car&&player.hp<=0?closestHospital(player):null;
  if(duo.run)endDuoTask('行动中断');
+ if(duo.online){if(duo.host)releaseRider(0);else netSend({t:'release'})}
  save.cash=max(0,save.cash-100);
  if(player.car){player.car.v=player.car.side=0;player.car.hp=100;player.car.boosting=false}
  if(player.car!==starter&&dist(starter,at(196,108))>10)starter.v=0;
@@ -2134,6 +2266,8 @@ function busted(reason){
  job(mission,false);banner(reason,hospital?'医院救治完成，已恢复生命':relocated?'已返回'+residences[activeHome()].name:freeExplore()?'已返回海岸':'已返回海岸，当前委托重新开始',3);
 }
 function crime(level,force=false){
+ if(netGuest()){netSend({t:'incident',level});return}
+ if(duo.online)lawSlot=actingSlot;
  if(crimeCD>0&&!force)return;
  const old=heat;
  search.lost=search.check=0;search.fix=at(focus().x,focus().z);
@@ -2146,7 +2280,7 @@ function patrolTarget(dt,p){
  if(search.check<=0){
   search.check=.19;
   const seen=airUnit?.tracking||officers.some(o=>o.onFoot&&!o.stunned&&o.aim)||
-   police.some(c=>dist(c,p)<53&&cleanSight(c,p,c,player.car));
+   police.some(c=>dist(c,p)<53&&cleanSight(c,p,c,lawVehicle()));
   if(seen||!search.fix){
    search.fix=at(p.x,p.z);search.lost=0;
   }else search.lost+=.19;
@@ -2157,7 +2291,7 @@ function clearPolice(){
  search.lost=search.check=0;search.fix=null;
  cars=cars.filter(c=>!c.cop||c.station);police=[];airUnit=null;
  officers=officers.filter(o=>o.station);
- for(const o of officers)resetGuard(o);
+ for(const o of officers)if(o.home)resetGuard(o);
 }
 const patrolSize=[0,1,1,3,4,5];
 function escapeStage(){
@@ -2183,7 +2317,7 @@ function escapeStage(){
 }
 function updatePolice(dt){
  if(!heat){updateOfficers(dt);return}
- const p=focus(),last=patrolTarget(dt,p);
+ const p=lawTarget(),last=patrolTarget(dt,p);
  const units=patrolSize[heat];
  if(police.length<units){
   const i=police.length,a=p.a+[Math.PI,-Math.PI*.5,Math.PI*.5,0,.5][i];
@@ -2207,15 +2341,15 @@ function updatePolice(dt){
   if(c.officer&&c.officer.onFoot&&d<34&&!c.armored){c.v=0;continue}
   if(d>166&&last===p){c.warp+=dt;if(c.warp>2&&heat>1&&evade<.55){
    Object.assign(c,roadPoint(p.x+(p.x>0?-64:64),p.z));c.warp=0;c.a=dir(c,p)}}
-  const target=last!==p?last:c.interceptor&&d>20&&player.car?roadPoint(p.x+sin(p.a)*p.v*.8,p.z-cos(p.a)*p.v*.8):p;
+  const target=last!==p?last:c.interceptor&&d>20&&lawVehicle()?roadPoint(p.x+sin(p.a)*p.v*.8,p.z-cos(p.a)*p.v*.8):p;
   const waypoint=dist(c,target)<24?target:pathTo(c,target).find(o=>dist(o,c)>9)||target;
   c.a+=clamp(wrap(dir(c,waypoint)-c.a),-3.2*dt,3.2*dt);
   const speed=d<4||last!==p&&dist(c,target)<5?0:d<14?11:15+heat*2.5+(c.interceptor?3.5:0);
   if(!c.armored&&!c.officer&&d<20&&(last===p||d<5.8))deployOfficer(c,false);
   if(c.armored&&d<4.2&&hitCD<=0&&time>(c.ramTime||0)&&last===p){
    c.ramTime=time+2.7;
-   if(player.car){p.v*=.64;p.side+=sin(p.a-c.a)*4}
-   damage(player.car?14:7);if(!heat)return
+   if(lawVehicle()){p.v*=.64;p.side+=sin(p.a-c.a)*4}
+   policeDamage(lawVehicle()?14:7);if(!heat)return
   }
   c.v=mix(c.v,speed,dt*3);c.x+=sin(c.a)*c.v*dt;c.z-=cos(c.a)*c.v*dt;
   if(carWalls(c))c.v*=.45;
@@ -2226,8 +2360,8 @@ function updatePolice(dt){
  if(!heat)return;
  threat-=dt;
  for(const o of officers)if(o.onFoot&&!o.stunned&&o.aim)near=min(near,dist(o,p));
- if(heat>=2&&officers.some(o=>o.onFoot&&o.aim&&!o.stunned&&dist(o,p)<5.8)&&(!player.car||abs(p.v)<5.6))arrest+=dt*(.235+max(0,heat-3)*.045+(near<4?.043:0));else arrest=max(0,arrest-dt*.64);
- if(arrest>=1){busted('被警员截停');return}
+ if(heat>=2&&officers.some(o=>o.onFoot&&o.aim&&!o.stunned&&dist(o,p)<5.8)&&(!lawVehicle()||abs(p.v)<5.6))arrest+=dt*(.235+max(0,heat-3)*.045+(near<4?.043:0));else arrest=max(0,arrest-dt*.64);
+ if(arrest>=1){arrestTarget();return}
  // Break line of sight or outrun the patrol. Heat cools down faster at distance.
  if(threat<0){
   if(heat===5&&airUnit&&!airUnit.tracking)evade+=dt/4.2;
@@ -2333,7 +2467,8 @@ function foot(dt){
 }
 function traffic(dt){
  const trafficTargets=[...cars,...walkers.filter(p=>p.crossing&&!p.down)];
- if(!player.car)trafficTargets.push(player);
+ if(!player.car&&!room)trafficTargets.push(player);
+ if(duo.online)for(const p of duo.peers.values())if(outside(p)&&p.type<0)trafficTargets.push(p);
  for(const c of cars)if(c.auto){
   let t=c.loop[c.next],d=dist(c,t);
   if(d<2.7){c.next=(c.next+1)%4;t=c.loop[c.next];d=dist(c,t)}
@@ -2372,21 +2507,27 @@ function simulate(dt){
  if(room){moveInside(dt);duoTick(dt);return}
  updateSky(dt);
  while(skids.length&&skids[0].until<time)skids.shift();
- if(player.car)drive(player.car,dt);
+ if(netGuest())followCity(dt);
+ if(player.car){
+  if(!passenger())drive(player.car,dt);
+  player.aimT-=dt;player.aim=player.aimT>0;
+ }
  else{
   foot(dt);
   const door=shops.find(g=>abs(g.z-player.z)<2.25&&player.x<g.x-4.9&&player.x>g.x-6.5);
   if(door&&!heat&&(has('KeyW','ArrowUp','KeyS','ArrowDown','KeyA','ArrowLeft','KeyD','ArrowRight'))){
    enterRoom(door);return;
   }
-  if(has('KeyJ')||mouseFire)fire();
  }
- stepOrdnance(dt);traffic(dt);updatePolice(dt);collectBills();
+ updateTrigger();
+ stepOrdnance(dt);
+ if(!netGuest()){traffic(dt);updatePolice(dt)}
+ if(!passenger())collectBills();
  if(!trial){localEvents(dt);duoTick(dt)}
  if(trial){
   trial.left-=dt;
   if(trial.left<=0){endTrial(trial.end||'试驾结束');return}
- }else updateJob(dt);
+ }else if(!passenger())updateJob(dt);
  if(!trial)for(const l of loot)if(!l.taken&&dist(l,focus())<(save.perks.magnet?7:2.6)){
   l.taken=true;save.items.push(l.id);save.cash+=100;
   if(save.items.length===loot.length){save.cash+=1500;banner('全城磁带集齐','隐藏奖励 +$1,500')}
@@ -2557,7 +2698,7 @@ function hitWalker(c,p,n){
  const vx=c.v*sa+c.side*ca,vz=-c.v*ca+c.side*sa;
  const speed=hypot(vx,vz),impact=vx*n.x+vz*n.z;
  p.x+=n.x*n.depth;p.z+=n.z*n.depth;
- if(c!==player.car||p.grace>0||speed<2.8||impact<2.1)return;
+ if(c!==player.car&&!seatCar(c)||p.grace>0||speed<2.8||impact<2.1)return;
  const kick=clamp(speed*.65,4,13);
  p.down=2.65;p.grace=4;p.walk=0;
  // A glancing impact carries the pedestrian across the bonnet and off its side.
@@ -2567,7 +2708,7 @@ function hitWalker(c,p,n){
  p.a=atan2(-p.kx,p.kz);
  c.v*=.81;c.side*=.7;shake=.13;flash=.09;
  sparks(p.x,.55,p.z,'ffe1a0',6);sound('hit');
- if(speed>=14&&impact>8)strikeCivilian(p,3);
+ if(speed>=14&&impact>8)remoteAct(seatCar(c)?.[1]||0,()=>strikeCivilian(p,3));
  else toast('路人受伤','减速避让行人',1.25);
 }
 function crowd(dt){
@@ -2595,7 +2736,7 @@ function crowd(dt){
    }
    p.walk=v>3?.96:v?.59:0;p.phase+=v*4.2*dt;p.x+=sin(p.a)*dt*v;p.z-=cos(p.a)*dt*v;
   }
-  const near=abs(p.x-f.x)<70&&abs(p.z-f.z)<70;
+  const near=abs(p.x-f.x)<70&&abs(p.z-f.z)<70||duo.online&&[...duo.peers.values()].some(v=>outside(v)&&dist(v,p)<65);
   if(near){
    for(const c of cars){
     if(p.down>.45&&p.down<2.51)continue;
@@ -2603,12 +2744,12 @@ function crowd(dt){
     const n=carContact(c,p,WALK_R);
     if(n)hitWalker(c,p,n);
    }
-   if(!player.car&&player.jump<.85&&p.down<.2)separatePeople(player,p,.72);
+   if(!room&&!player.car&&player.jump<.85&&p.down<.2)separatePeople(player,p,.72);
    for(let j=0;j<i;j++)if(!p.down&&!walkers[j].down)separatePeople(p,walkers[j],.5);
   }
   bump(p,0,0,WALK_R);
  }
- if(!player.car)bump(player,0,0,HERO_R);
+ if(!room&&!player.car)bump(player,0,0,HERO_R);
  if(walkers.some(w=>w.dead===0))walkers=walkers.filter(w=>w.dead!==0);
 }
 
@@ -2634,24 +2775,34 @@ const goods=[
  {name:'涡轮增压器',price:380,key:'nitro',color:'8b9cff',info:'全车系无限氮气。安装后，使用氮气时提速更快，极速再增约 11 公里/小时。'},
  {name:'车身防撞套件',price:550,key:'armor',color:'ff7994',info:'所有车辆受到的碰撞损伤降低 30%。'}
 ];
-let lastGun=save.gun;
+let lastGun=save.gun,volley=null;
+function driverOnly(){return !!player.car&&!passenger()}
+function handGun(){return driverOnly()&&!canDriveFire(save.gun)?0:save.gun}
+function gunSource(){
+ const c=player.car;if(!c)return player;
+ const seat=max(0,(seatOf(duo.slot)?.indexOf(duo.slot)??1)-1);
+ const side=seat%2?.94:-.94,forward=seat<2?.55:-.67;
+ return {x:c.x+side*cos(c.a)+forward*sin(c.a),z:c.z+side*sin(c.a)-forward*cos(c.a),jump:0};
+}
 function switchGun(id){
+ if(driverOnly()&&!canDriveFire(id)){toast('驾驶位仅限手枪和冲锋枪','副驾驶和后排可用重武器');return}
  if(!weapons[id])return;
  if(!save.gear.includes(id)){toast('尚未解锁 · '+weapons[id].name,'在城市地图中选择枪械店导航');return}
  if(id!==save.gun)lastGun=save.gun;
- save.gun=id;persist();sound('tap');
- toast((id+1)+'  /  '+weapons[id].name,player.car?'下车后即可使用':weapons[id].ammo?'剩余弹药 '+save.rounds[id]:'射程 '+weapons[id].reach+' 米',1.3);
+ volley=null;save.gun=id;persist();sound('tap');
+ toast(gunKeys[id]+'  /  '+weapons[id].name,driverOnly()?'驾驶位  ·  随车射击':weapons[id].ammo?'剩余弹药 '+save.rounds[id]:'射程 '+weapons[id].reach+' 米',1.3);
 }
 function cycleGun(step=1){
- const owned=save.gear.slice().sort((a,b)=>a-b);
- if(owned.length<2){toast('目前只有脉冲手枪','地图 → 枪械店，购买后即可切换');return}
- switchGun(owned[(owned.indexOf(save.gun)+step+owned.length)%owned.length]);
+ const owned=save.gear.filter(i=>!driverOnly()||canDriveFire(i)).sort((a,b)=>a-b);
+ if(owned.length<2){toast('当前只有一把可用武器','地图 → 枪械店，购买后即可切换');return}
+ switchGun(owned[(owned.indexOf(handGun())+step+owned.length)%owned.length]);
 }
 // Test the ray against nearby scenery so a drone behind a shop cannot be hit.
 function shotLength(a,reach,yEnd){
+ const src=gunSource();
  const sx=sin(a),sz=-cos(a);
  for(let d=.45;d<reach;d+=.36){
-  const x=player.x+d*sx,z=player.z+d*sz,y=mix(1.48+player.jump,yEnd,d/reach);
+  const x=src.x+d*sx,z=src.z+d*sz,y=mix(1.48+src.jump,yEnd,d/reach);
   if(solidsAt(x,z).some(o=>o.h>=y&&insideSolid(o,x,z,.12)))return d;
  }
  return reach;
@@ -2662,7 +2813,8 @@ let cashFlash=null;
 function clearBills(){bills.length=0;cashFlash=null}
 function dropBills(p){
  if(trial||Math.random()>=.35)return;
- bills.push({x:p.x,z:p.z,amount:8+floor(Math.random()*29),born:time});
+ const note={x:p.x,z:p.z,amount:8+floor(Math.random()*29),born:time};
+ if(duo.online&&actingSlot)toSlot(actingSlot,{t:'bill',...note});else bills.push(note);
 }
 function collectBills(){
  if(!bills.length)return;
@@ -2678,34 +2830,44 @@ function collectBills(){
  cashFlash={gain:gain+(cashFlash?.until>time?cashFlash.gain:0),until:time+1.6};
 }
 function strikeCivilian(p,power){
- if(p.dead)return;
+ if(p.dead||reportImpact("walker",p,power))return;
  p.health=(p.health??2)-power;p.flash=.15;
  if(p.health>0){p.walk=1;return}
  p.dead=3.5;p.down=1.4;p.walk=0;dropBills(p);
  crime(1,true);
  toast('路人死亡　'+'★'.repeat(heat),heat===1?'警员将鸣枪警告':'离开警员视线，降低追缉',1.65);
 }
-function fire(){
- if(room||player.car||fireCD>0)return;
- const w=weapons[save.gun],a=camYaw,spread=save.gun===2;
- fireCD=w.delay;player.aim=true;player.aimT=.65;player.a=a;
- if(w.ammo){launchRound(save.gun,w);return}
- const angleTo=o=>abs(wrap(dir(player,o)-a));
+function updateTrigger(){
+ if(volley&&(volley.slot!==handGun()||volley.seat!==player.car||room||trial))volley=null;
+ if(volley&&fireCD<=0)fire(true);
+ else if(has('KeyJ')||mouseFire)fire();
+}
+function fire(followUp=false){
+ if(room||trial||fireCD>0)return;
+ const slot=handGun(),src=gunSource(),w=weapons[slot],a=wrap(camYaw+(camBack?Math.PI:0)),spread=slot===2||!!w.spread;
+ if(player.car)camFree=max(camFree,1.3);
+ if(w.burst){
+  if(!followUp||!volley)volley={slot,seat:player.car,left:w.burst};
+  if(--volley.left<=0)volley=null;
+ }else volley=null;
+ fireCD=volley ? .083 : w.delay;player.aim=true;player.aimT=.65;player.a=a;
+ if(w.ammo){launchRound(slot,w);return}
+ const angleTo=o=>abs(wrap(dir(src,o)-a));
  const bystanders=walkers.filter(p=>!p.dead&&!p.down);
  const target=officers.filter(o=>o.onFoot&&!o.stunned).concat(bystanders)
-  .filter(p=>{const d=dist(player,p);return d<w.reach&&angleTo(p)<(spread?.26:min(.18,.05+.39/max(d,.3)))&&cleanSight(player,p)})
-  .sort((p,q)=>dist(player,p)-dist(player,q))[0];
- const targets=duo.run||freeExplore()?[]:drones.filter(o=>o.hp>0&&dist(o,player)<w.reach&&angleTo(o)<(save.gun===3||save.gun===5?.48:1.17))
-   .sort((p,q)=>angleTo(p)-angleTo(q)).filter(o=>shotLength(dir(player,o),dist(o,player),o.y)>=dist(o,player));
- if(target&&(!targets.length||target.officer&&angleTo(target)<=angleTo(targets[0]))){targets.length=0;player.a=dir(player,target)}
- if(targets.length)player.a=dir(player,targets[0]);
+  .filter(p=>{const d=dist(src,p);return d<w.reach&&angleTo(p)<(spread?.26:min(.18,.05+.39/max(d,.3)))&&cleanSight(src,p,player.car)})
+  .sort((p,q)=>dist(src,p)-dist(src,q))[0];
+ const targets=duo.run||freeExplore()?[]:drones.filter(o=>o.hp>0&&dist(o,src)<w.reach&&angleTo(o)<(slot===3||gunKinds[slot]==='狙击枪' ? .48 : 1.17))
+   .sort((p,q)=>angleTo(p)-angleTo(q)).filter(o=>shotLength(dir(src,o),dist(o,src),o.y)>=dist(o,src));
+ if(target&&(!targets.length||target.officer&&angleTo(target)<=angleTo(targets[0]))){targets.length=0;player.a=dir(src,target)}
+ if(targets.length)player.a=dir(src,targets[0]);
  const yaw=player.a;
- const origin=[player.x+.38*cos(yaw)+sin(yaw),1.48+player.jump,player.z+.38*sin(yaw)-cos(yaw)];
- origin[1]+=roadY(player.x);
- const beam=end=>{const tip=[...end];tip[1]+=roadY(end[0]);effects.push(Object.assign([...origin],{end:tip,col:w.color,life:min(.118,w.delay*.83),width:save.gun===3?.089:.044}));sparks(...end,w.color,3)};
+ const origin=[src.x+.38*cos(yaw)+sin(yaw),1.48+src.jump,src.z+.38*sin(yaw)-cos(yaw)];
+ origin[1]+=roadY(src.x);
+ const beam=end=>{const tip=[...end];tip[1]+=roadY(end[0]);shotTrace(origin,tip,w.color);effects.push(Object.assign([...origin],{end:tip,col:w.color,life:min(.118,w.delay*.83),width:slot===3||slot===13 ? .089 : .044}));sparks(...end,w.color,3)};
  if(targets.length){
   for(const o of targets){
-   if(abs(wrap(dir(player,o)-yaw))>(spread?.35:.001))continue;
+   if(abs(wrap(dir(src,o)-yaw))>(spread?.35:.001))continue;
    const end=[o.x,o.y,o.z];beam(end);o.hp=max(0,o.hp-w.power);
    if(!o.hp){stage++;sparks(...end,'ffcd5e',24);sound('hit')}
    if(!spread)break;
@@ -2715,20 +2877,16 @@ function fire(){
   if(target.officer)hitOfficer(target,w.power);else strikeCivilian(target,w.power);
  }else{
   let range=shotLength(a,w.reach,1.4);
-  const v=cars.filter(v=>dist(v,player)<range&&angleTo(v)*dist(player,v)<1.26).sort((p,q)=>dist(p,player)-dist(q,player))[0];
+  const v=cars.filter(v=>v!==player.car&&dist(v,src)<range&&angleTo(v)*dist(src,v)<1.26).sort((p,q)=>dist(p,player)-dist(q,player))[0];
   if(v){
-   beam([v.x,1,v.z]);v.wait=3;
-   if(v.cop){
-    policeCrime();
-    if(!v.station&&!v.disabled&&(v.hp-=w.power*23)<=0){v.disabled=8;v.v=0;toast('拦截车辆暂时停驶')}
-   }
+   beam([v.x,1,v.z]);sharedCarHit(v,w.power);
   }
-  else beam([player.x+sin(a)*range,1.4,player.z-cos(a)*range]);
+  else beam([src.x+sin(a)*range,1.4,src.z-cos(a)*range]);
 
  }
  if(spread)for(const da of [-.29,-.14,.14,.29]){
   const len=shotLength(yaw+da,w.reach,1.54);
-  beam([player.x+sin(yaw+da)*len,1.54,player.z-cos(yaw+da)*len]);
+  beam([src.x+sin(yaw+da)*len,1.54,src.z-cos(yaw+da)*len]);
  }
  sound(w.fx);
 }
@@ -2781,7 +2939,9 @@ function transact(){
  persist();sound('gate');drawShop('✓  '+item.name+(item.price?'  −'+cash(item.price):activeShop.kind==='hospital'?'  已治疗':'  已装备'));
 }
 function moveChoice(step){
- const n=stock().length;choice=(choice+step+n)%n;drawShop();sound('tap');
+ const n=stock().length;
+ do{choice=(choice+step+n)%n}while(activeShop.kind==='arms'&&!armoryMatch(choice));
+ drawShop();sound('tap');
 }
 
 </script>
@@ -2839,7 +2999,7 @@ function fitHud(){
  hud.width=round(W*dpr);hud.height=round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
  sc=clamp(min(W/1240,H/740),.72,1.55);
  if(W<600)sc=.67;
- $('pause').style.setProperty('--hud-inset',round((W/sc<780?14:25)*sc)+'px');
+ for(const id of ['pause','squadKey'])$(id).style.setProperty('--hud-inset',round((W/sc<780?14:25)*sc)+'px');
 }
 function text2(g,str,x,y,size,col=white,align='left',bold=800,shadow=2,font='"Microsoft YaHei","PingFang SC",sans-serif'){
  g.save();g.font=bold+' '+size+'px '+font;g.textAlign=align;g.textBaseline='middle';
@@ -2929,7 +3089,7 @@ function dial(g,cx,cy,r,big=false){
   const t=big?1:min(1,(r-9)/z/(dist(f,d)||1));
   diamond(g,mix(f.x,d.x,t),mix(f.z,d.z,t),big?7.3:6.8/z,col);
  };
- if(duo.peer&&duo.peer.room===-1)marker(duo.peer,teamColor);
+ for(const [id,p] of duo.peers)if(outside(p))marker(p,crewColors[id]);
  if(incident)marker(incident,'#ff9348');
  marker(goal(),gold);if(!waypoint?.kind||(!big&&dist(waypoint,f)>72))marker(waypoint,c);
  g.translate(f.x,f.z);g.rotate(f.a);
@@ -3014,7 +3174,7 @@ function drawHUD(){
  mini={x:mx*sc,y:my*sc,r:r*sc};
  marker(g,waypoint||f,waypoint?'#ff8ee4':gold,mini);
  if(incident&&!trial&&!waypoint&&dist(p,incident)<90&&!heat)marker(g,incident,'#ff9b54',mini);
- if(duo.peer&&duo.peer.room===-1&&dist(p,duo.peer)>12&&dist(p,duo.peer)<145)marker(g,duo.peer,teamColor,mini);
+ for(const [id,peer] of duo.peers)if(outside(peer)&&dist(p,peer)>12&&dist(p,peer)<145)marker(g,peer,crewColors[id],mini);
  g.save();g.scale(sc,sc);
  g.save();g.translate(margin+(touch?52/sc:0),margin);
  const panelW=small?251:282,hiddenTask=freeExplore()&&!trial;
@@ -3023,9 +3183,13 @@ function drawHUD(){
  rect(g,0,4,4,64,gold);
  diamond(g,24,23,10.5,gold);
  rect(g,23,17,2.5,7,navy);rect(g,23,26,2.5,2,navy);
- text2(g,trial?'试驾 · '+models[c.type]:duo.run?'双钥金库':jobs[mission].title,43,23,19,gold,'left',900,0);
+ text2(g,trial?'试驾 · '+models[c.type]:duo.run?currentRaid().name:jobs[mission].title,43,23,19,gold,'left',900,0);
  if(!trial&&!duo.run&&mission<5)text2(g,'0'+(mission+1)+' / 05',panelW-14,23,13,'#edccac','right',800,0,'Consolas, monospace');
  text2(g,touch?objective().replace('按 F ','点击'):objective(),17,51,small?14:15,white,'left',700,0);
+ if(duo.run){
+  const r=duo.run;
+  text2(g,r.left>0?Math.ceil(r.left)+' s':(r.phase+1)+' / '+currentRaid().steps.length,panelW-14,23,15,r.left>0&&r.left<20?red:teamColor,'right',900,0);
+ }
  if(timer>0&&!duo.run||trial){
    pill(g,0,79,124,31,'#17132dda');
    text2(g,'剩余  '+(trial?trial.left:timer).toFixed(1)+'s',12,94,16,(trial?trial.left:timer)<15?red:white,'left',800,0);
@@ -3041,8 +3205,16 @@ function drawHUD(){
  }
  let lineY=hiddenTask?(waypoint?54:15):timer||c&&bend(c,waypoint||f)?.d<65?133:95;
  if(duo.online){
-  const peer=duo.peer,info=duo.pending?(touch?'队伍  ·  收到邀请':'O  ·  双人邀请'):!peer?'等待队友进入':peer.room!==-1?'队友在室内':!peer.active?'队友已暂停':'队友  '+round(dist(p,peer))+' m  ·  生命 '+peer.hp;
-  text2(g,info,5,lineY,15,teamColor);lineY+=24;
+  const row=seatOf(duo.slot);
+  const info=duo.pending?(touch?'队伍  ·  收到邀请':'O  ·  收到行动邀请'):row?(passenger()?'搭乘 '+crewName(row[1])+'  ·  ':'驾驶  ·  ')+(row.length-1)+' / 4 人':duo.ids.length+' 人在线';
+  text2(g,info,5,lineY,15,teamColor);
+  let pos=14+info.length*13;
+  for(const [id,other] of duo.peers){
+   if(row?.slice(1).includes(id))continue;
+   const near=other.room>=0?'室内':round(dist(p,other))+'m';
+   text2(g,(id+1)+'号 '+near,pos,lineY,14,crewColors[id]);pos+=77;
+  }
+  lineY+=24;
  }
  if(incident&&!heat&&!trial)text2(g,'◆ '+incident.name+'   '+Math.ceil(incident.left)+' s',5,lineY,15,'#ffad6e');
  g.restore();
@@ -3078,7 +3250,7 @@ function drawHUD(){
  }
  if(c){
   g.save();g.translate(w-margin,h-margin-padH);
-  text2(g,(c.personal?'私家车 · ':c.type>=5&&!trial?'临时车 · ':'')+models[c.type],0,-88,17,gold,'right');
+  text2(g,(passenger()?'搭乘 · ':c.personal?'私家车 · ':c.type>=5&&!trial?'临时车 · ':'')+models[c.type],0,-88,17,gold,'right');
   text2(g,Math.abs(round(c.v*3.6))+'',-64,-50,54,white,'right','italic 1000',3.5,'Consolas,Arial,sans-serif');
   text2(g,'KM/H',0,-43,17,white,'right',900);
   const gear=driveGear(c),rev=engineRev(c);
@@ -3088,15 +3260,31 @@ function drawHUD(){
    for(let j=0;j<20;j++)rect(g,-141+j*7,-110,5,5,j<rev*20?j<15?aqua:j<18?gold:red:'#211934ba');
   }
   pill(g,-141,-24,139,26,c.boosting?'#45efec':'#181731df');
-  text2(g,c.boosting?'∞  氮气加速':'N₂O   ∞   无限',-72,-11,16,c.boosting?navy:aqua,'center',900,0);
+  text2(g,passenger()?'乘客 · 停车下车':c.boosting?'∞  氮气加速':'N₂O   ∞   无限',-72,-11,16,c.boosting?navy:aqua,'center',900,0);
   g.restore();
+  if(!trial){
+   const slot=handGun(),weapon=weapons[slot],col='#'+weapon.color;
+   const seat=seatOf(duo.slot),where=passenger()?(seat.indexOf(duo.slot)===2?'副驾':'后排'):'驾驶';
+   const label=where+' · '+weapon.name+(weapon.ammo?' ×'+save.rounds[slot]:'');
+   const slim=touch&&W>H,wy=slim?h-38:touch?h-padH-22:h-margin-46;
+   if(!touch||W>H||h>600){
+    const len=slim?183:208;
+    pill(g,w/2-len/2,wy-16,len,32,'#16142eee');
+    text2(g,label,w/2,wy,slim?15:16,col,'center',850,0);
+   }
+   if(player.aim||camFree>.25&&time>1){
+    const x=w*.5,y=h*.5;
+    for(const s of [-1,1]){rect(g,x+s*11-3,y-1,6,2,col);rect(g,x-1,y+s*11-3,2,6,col)}
+    disc(g,x,y,1.8,col);
+   }
+  }
  }else{
   g.save();g.translate(w-margin,h-margin-padH);
   const weapon=weapons[save.gun];
   if(!touch)text2(g,'磁带   '+save.items.length+' / '+loot.length,0,-74,16,gold,'right');
   pill(g,-156,-59,156,32,'#16142ee8');drawIcon(g,'gun',-134,-42,1.75,'#'+weapon.color);
-  text2(g,(save.gun+1)+'  '+weapon.name+(weapon.ammo?' ×'+save.rounds[save.gun]:''),-12,-42,15,'#'+weapon.color,'right',800,0);
-  text2(g,touch?'点击射击 · 拖动转向':'1–8 / Z X 换枪   ·   G 切回',0,-10,14,white,'right',800);
+  text2(g,gunKeys[save.gun]+'  '+weapon.name+(weapon.ammo?' ×'+save.rounds[save.gun]:''),-12,-42,15,'#'+weapon.color,'right',800,0);
+  text2(g,touch?'长按换枪 · 快速选择':'Z X / 滚轮换枪   ·   G 切回',0,-10,14,white,'right',800);
   if(player.aim){
    const cx=w*.5-(w-margin),cy=h*.5-(h-margin-padH),c='#'+weapon.color;
    for(const s of [-1,1]){rect(g,cx+s*10-3,cy-1,6,2,c);rect(g,cx-1,cy+s*10-3,2,6,c)}
@@ -3118,7 +3306,8 @@ function drawHUD(){
  else if(shop){
   tip=shop.name+'  ·  '+(canEnter(shop)||(touch?'点击进店':'走向正门或按 B 进入'));
   if(!touch&&near)extra='按 F 上车';
- }else if(!c&&near){tip=touch?'点击上车':'F   上车  ·  '+(near.personal?'私家车 ':'')+models[near.type]}
+ }else if(!c&&near&&drivingFriend(near)){tip=touch?'点乘车，搭乘队友座驾':'F   搭乘'+crewName(drivingFriend(near)[1])+'的车'}
+ else if(!c&&near){tip=touch?'点击上车':'F   上车  ·  '+(near.personal?'私家车 ':'')+models[near.type]}
  else if(!duo.run&&mission===3&&f&&dist(f,p)<weapons[save.gun].reach)tip=c?'减速后下车':touch?'对准无人机，按射击':'面向无人机，按住 J 自动瞄准';
  else if(!hiddenTask&&time<22&&!touch&&!small)tip=c?'W 油门  ·  S 刹车  ·  A D 转向  ·  Shift 加速':'W A S D 移动  ·  Shift 奔跑  ·  F 上车';
  if(arrest>.02){tip=c?'即将被截停，迅速驶离':'即将被截停，冲刺避开警员';extra=''}
@@ -3135,9 +3324,11 @@ function drawHUD(){
  g.restore();
  if(touch){
    touchLayout(!!c);
-   $('interact').textContent=trial?'还车':actionName|| (c?'下车':'上车');$('brake').textContent=c?'手刹':'跳跃';$('sprint').textContent=c?'氮气':'冲刺';
-   $('attack').textContent=trial?'还车':c?'复位':'射击';
-   $('switchGun').hidden=!!c;$('enterShop').hidden=!!trial||!shop||!!canEnter(shop);
+   $('pad').classList.toggle('riding',passenger());
+   $('interact').textContent=trial?'还车':actionName|| (c?'下车':near&&drivingFriend(near)?'乘车':'上车');$('brake').textContent=passenger()?'地图':c?'手刹':'跳跃';$('sprint').textContent=c?'氮气':'冲刺';
+   $('attack').textContent=trial?'还车':passenger()?'镜头':c?'复位':'射击';
+   $('carFire').hidden=!c||!!trial;
+   $('switchGun').hidden=!!trial;$('enterShop').hidden=!!trial||!shop||!!canEnter(shop);
  }
 }
 function showMap(){
@@ -3157,7 +3348,7 @@ function editList(){
  }
  $('details').textContent=jobs[selectedJob].brief+rewardHint(selectedJob)+(selectedJob===4&&save.best?' 最快 '+save.best.toFixed(2)+' 秒。':'');
  $('selectJob').hidden=selectedJob===mission&&(!save.exploring||mission===5)||!!duo.run;
- if(duo.run)$('details').textContent='双钥金库进行中。双人行动结束后可切换单人委托。';
+ if(duo.run)$('details').textContent=currentRaid().name+'进行中。组队行动结束后可切换单人委托。';
  $('selectJob').textContent=selectedJob===mission?'恢复委托':showingContracts?'接单  +'+cash(jobs[selectedJob].prize):'切换委托';
 }
 function refreshMap(){
@@ -3203,7 +3394,7 @@ function mapTab(tab){
   list.append(el);
  };
  if(incident)extra(incident,incident.name,'◆');
- if(duo.peer?.room===-1)extra(at(duo.peer.x,duo.peer.z),'队友当前位置','◎');
+ for(const [id,p] of duo.peers)if(outside(p))extra(at(p.x,p.z),crewName(id)+'的位置','◎');
  extra(at(region(focus())===2?-320:-576,0),region(focus())===2?'跨海桥 · 去落日湾':'跨海桥 · 去新港','↗');
  for(const [kind,spec] of Object.entries(shopTypes)){
   if(kind==='home')continue;
@@ -3291,7 +3482,7 @@ function itemPreview(item){
   box(20,25,57,9,'#66746b');box(75,17,22,25,'#69925b');
   box(97,21,7,17,ink);box(104,25,7,9,c);box(53,36,9,13,ink);box(41,15,12,7,ink);
  }else if(kind==='arms'){
-  const stock=[0,10,16,22,16,24][choice],length=[26,38,53,65,58,76][choice],x=60-floor((length-stock)*.5);
+  const stock=[0,10,16,22,16,24,0,0,0,8,18,19,24,25][choice],length=[26,38,53,65,58,76,0,0,34,40,58,64,69,79][choice],x=60-floor((length-stock)*.5);
   if(stock){
    box(x-stock,23,stock,9,ink);box(x-stock,22,6,15,ink);box(x-stock+2,24,stock,4,mid);
    box(x-stock+2,24,3,10,c);
@@ -3301,6 +3492,12 @@ function itemPreview(item){
   box(x+13,35,7,2,ink);box(x+19,30,2,6,ink);
   box(x+2,21,length-6,6,c);box(x+3,21,length-9,1,w);box(x+3,28,length-5,2,mid);
   for(let i=0;i<3;i++)box(x+4+i*3,23,2,4,mid);
+  if(choice===8){box(x+7,27,13,9,ink);box(x+9,27,9,6,c);box(x+22,16,7,3,mid)}
+  if(choice===9){box(x+15,29,8,16,ink);box(x+16,31,5,11,mid);box(x+27,15,8,5,c)}
+  if(choice===10){box(x+24,30,27,7,ink);box(x+26,31,20,4,'#a26645');box(x+51,29,8,6,mid)}
+  if(choice===11){box(x+13,12,16,7,ink);box(x+15,14,9,3,c);for(let i=0;i<3;i++)box(x+29+6*i,28,3,3,c)}
+  if(choice===12){box(x+15,31,20,16,ink);box(x+18,33,14,11,mid);box(x+21,37,8,3,c);box(x+7,13,27,5,ink)}
+  if(choice===13){box(x+14,11,35,9,ink);box(x+18,12,24,4,mid);box(x+39,10,7,11,c);box(x+50,31,6,11,mid)}
   if(choice===1){box(x+22,29,8,14,ink);box(x+23,31,6,10,mid)}
   if(choice===2){box(x+23,28,18,6,ink);box(x+24,28,16,4,'#d16a52')}
   if(choice===3||choice===5){box(x+12,12,22,8,ink);box(x+16,13,12,4,mid);box(x+30,11,5,9,c)}
@@ -3332,6 +3529,18 @@ function itemPreview(item){
   text2(g,mark,60,31,18,ink,'center',1000,0,'monospace');
  }
 }
+let armoryFilter=0;
+function armoryMatch(i){
+ if(!armoryFilter)return true;
+ if(armoryFilter===1)return i>=8&&i<weapons.length;
+ if(armoryFilter===2)return canDriveFire(i);
+ return i===weapons.length||[5,6,7,12,13].includes(i);
+}
+for(const [id,b] of [...$('armTabs').children].entries())b.onclick=()=>{
+ armoryFilter=id;
+ choice=armoryStock().findIndex((_,i)=>armoryMatch(i));
+ drawShop();$('shelf').scrollTop=0;sound('tap');
+};
 function drawShop(feedback=''){
  const g=activeShop,items=stock(),i=choice,p=items[i],kind=g.kind;
  const needsCar=g.car&&!room.serviced;
@@ -3341,11 +3550,18 @@ function drawShop(feedback=''){
  $('shopPage').style.setProperty('--shop','#'+g.color);
  $('shelf').classList.toggle('palette',kind==='paint');
  $('shelf').classList.toggle('armory',kind==='arms');
+ $('armTabs').hidden=kind!=='arms';
+ $('shopPage').classList.toggle('sellingGuns',kind==='arms');
+ for(const [id,b] of [...$('armTabs').children].entries())b.setAttribute('aria-pressed',String(id===armoryFilter));
  $('shelf').replaceChildren();
  items.forEach((item,k)=>{
   const btn=document.createElement('button');btn.className='product'+(k===i?' chosen':'');
+  if(kind==='arms'){
+   btn.hidden=!armoryMatch(k);btn.dataset.slot=k;
+   if(!item.vest)btn.title=(canDriveFire(k)?'驾驶位可用':'乘客可用')+' · '+gunKinds[k]+' · '+gunKeys[k];
+  }
   const label=item.disabled?item.label:item.refillCount?'补给 '+cash(item.price):item.price?cash(item.price):kind==='hospital'?'免费':'已拥有';
-  btn.innerHTML='<i style="--swatch:#'+item.color+'">'+(kind==='paint'?'':item.vest?'+':k+1)+'</i><span>'+item.name+'</span><small>'+label+'</small>';
+  btn.innerHTML='<i style="--swatch:#'+item.color+'">'+(kind==='paint'?'':item.vest?'+':kind==='arms'?gunKeys[k]:k+1)+'</i><span>'+item.name+'</span><small>'+label+'</small>';
   btn.onclick=()=>{choice=k;drawShop();sound('tap')};
   $('shelf').append(btn);
  });
@@ -3356,7 +3572,7 @@ function drawShop(feedback=''){
    else if(top<0)list.scrollTop+=top;
   }
  }
- itemPreview(p);$('itemTitle').textContent=p.name;$('itemNote').textContent=p.info;
+ itemPreview(p);$('itemTitle').textContent=p.name;$('itemNote').textContent=kind==='arms'&&!p.vest?(canDriveFire(i)?'驾驶可用':'乘客可用')+' · '+p.info.replace('驾驶位可用。',''):p.info;
  let stat=needsCar?'车辆未停靠  /  仅浏览':kind==='arms'?armoryStat(p,i):
   kind==='repair'?('车况 '+round(room.serviced.hp)+'%　·　引擎 '+engineLevel(room.serviced)+' / 3'):
   kind==='hospital'?'生命 '+Math.ceil(player.hp)+' / 100　·　急救包 '+save.kits+' / 3':kind==='mall'?'永久装备  /  购买后立即生效':kind==='style'?'已解锁 '+save.wardrobe.length+' / '+looks.length:'当前车漆  /  '+paintNames[room.serviced.paint];
@@ -3383,7 +3599,7 @@ const greetings={
  hospital:['林医生','这里可以免费治疗。带上急救包，受伤后再用。','路边的绿色十字可以补充 45 点生命。','急救包可以带 3 个。按 U 或点生命条使用。'],
  dealer:['阿驰','靠近展车看配置，也可以直接找我试驾。'],
  garage:['小夏','选一辆开走，车漆和引擎会跟着车保存。'],
- arms:['阿洛','想试试哪种手感？','购买防弹衣可以吸收部分伤害，任务也能获得武器。','选中已装备的手雷或 RPG，就能补充弹药。'],
+ arms:['阿洛','14 种武器，新到 6 款。','驾驶位限手枪和冲锋枪，其他座位都能用。','选中已装备的手雷或 RPG，就能补充弹药。'],
  mall:['小满','欢迎来星湾广场，今天想逛什么？','中庭后面有两家专柜，沿两侧通道走就能看到。','所有车都能无限加速，增压器还能提升动力。'],
  style:['米娅','来试件新外套吧！','薄荷绿配棒球帽，紫电配护目镜。','买过的套装都能免费换回来。'],
  repair:['老邱','把车交给我吧。','修理只恢复车况，会保留你选的车漆。','引擎最多升三级，所有车都能用。'],
@@ -3485,10 +3701,10 @@ function roomModel(kind,venue){
    box(x,2.22,z,4.68,.14,1.34,rail);
   }
  }
- function weaponWall(x,z){
+ function weaponWall(x,z,slots=[0,1,2,3]){
   block(x,z,5.84,.63,3.6);box(x,1.9,z,5.84,3.67,.56,ink);
   for(let i=0;i<4;i++){
-   const y=.72+i*.78,col=weapons[i].color;
+   const y=.72+i*.78,col=weapons[slots[i]].color;
    box(x,y,z+.29,5.5,.71,.11,'3d3650');
    for(let j=-2;j<3;j++)box(x+j*.97,y,z+.366,.03,.63,.04,'524858');
    box(x,y+.1,z+.42,1.38+i*.6,.24,.22,'1a1b31');
@@ -3544,7 +3760,7 @@ function roomModel(kind,venue){
   box(0,.45,-8,5.8,.89,5.8,cream);box(0,.91,-8,5.35,.06,5.35,'3fcdd6',1);
   box(0,1.26,-8,1.12,.78,1.12,'9da6d0');box(0,1.76,-8,2.4,.29,2.4,'6dedff',1);
   sign(0,5.2,-d+.61,10,2.15,0);
-  weaponWall(11,-15.55);rack(-11,-15.37,'style');
+  weaponWall(11,-15.55,[8,9,11,13]);rack(-11,-15.37,'style');
   for(let j=0;j<12;j++){
    const a=j*TAU/12,x=cos(a)*4.4,z=-8+sin(a)*4.4;
    box(x,7.91,z,.09,2.44,.09,ink);box(x,6.45,z,.41,.82,.41,j%2?'ff9386':'ffce64',1);
@@ -3570,11 +3786,11 @@ function roomModel(kind,venue){
  }else{
   for(const s of [-1,1]){
    if(kind==='arms'){
-    weaponWall(6.48*s,-8.96);weaponWall(6.62*s,-2.87);
+    weaponWall(6.48*s,-8.96,s<0?[0,1,2,3]:[8,9,10,11]);weaponWall(6.62*s,-2.87,s<0?[0,2,4,5]:[8,10,12,13]);
     const x=s*5.8;block(x,3.34,4.92,1.56,1.1);
     box(x,.49,3.34,4.9,.98,1.56,rail);box(x,1.01,3.34,4.9,.11,1.56,'88efff',3);
     for(let i=0;i<3;i++){
-     box(x-1.37+i*1.37,1.13,3.32,.94,.135,.19,weapons[i+1].color);
+     box(x-1.37+i*1.37,1.13,3.32,.94,.135,.19,weapons[(s>0?8:1)+i].color);
      box(x-1.71+i*1.37,1.13,3.49,.17,.13,.38,ink);
     }
    }else{
@@ -3587,6 +3803,8 @@ function roomModel(kind,venue){
  rooms.set(id,model);return model;
 }
 function canEnter(g){
+ if(passenger())return '请先下车';
+ if(duo.online&&player.car&&seatCar(player.car)?.length>2)return '请等乘客下车';
  if(heat)return '先摆脱追缉';
  if(g.kind==='home'&&!g.price&&!ownedHome(g.id))return g.condition+'后开放';
  if(player.car&&!g.car&&!g.motor)return '下车后步行进店';
@@ -3597,6 +3815,7 @@ function enterRoom(g){
  if(room||!g||mode!=='play')return;
  const reason=canEnter(g);if(reason){toast(reason);return}
  const outside=focus(),drove=player.car;
+ if(duo.online&&drove){if(duo.host)releaseRider(0);else netSend({t:'release'})}
  const serviced=g.car?(drove||cars.filter(c=>!c.cop&&!c.auto&&dist(c,g)<8).sort((a,b)=>dist(a,g)-dist(b,g))[0]):null;
  if(drove){drove.v=drove.side=0;drove.boosting=drove.braking=false}
  room={...roomModel(g.kind,g),g,serviced,drove,back:at(outside.x,outside.z),clock:0,plan:false,hint:'',hintUntil:0};
@@ -3617,7 +3836,8 @@ function leaveRoom(){
    if(!blocked(p,HERO_R)&&!cars.some(c=>carContact(c,p,HERO_R))){Object.assign(exit,p);break}
   }
  }
- Object.assign(player,exit,{car:drove,a:Math.PI/2,jump:0,vy:0,walk:0});
+ Object.assign(player,exit,{car:duo.online?null:drove,a:Math.PI/2,jump:0,vy:0,walk:0});
+ if(duo.online&&drove){Object.assign(player,{x:drove.x,z:drove.z});crewDoor(drove)}
  camYaw=focus().a;camPitch=drove?.2:.16;camDist=0;camFree=0;camBack=false;
  keys.clear();sound('door');follow(0,true);toast('返回'+district(g),'',1.3);
 }
@@ -3630,6 +3850,7 @@ function roomAction(){
  const clerk=clerkNear();
  if(!clerk){room.hint='走到店员面前再交谈';room.hintUntil=room.clock+1.8;return}
  activeShop=clerk.kind===room.g.kind?room.g:{...room.g,...shopTypes[clerk.kind],kind:clerk.kind};
+ armoryFilter=0;
  choice=activeShop.kind==='paint'?(room.serviced?.paint??0):activeShop.kind==='style'?save.look:activeShop.kind==='arms'?save.gun:0;
  reply=1;state('shop');drawShop();sound('tap');
 }
@@ -3750,7 +3971,7 @@ function roomHUD(){
  if(!touch)text2(g,'M  室内地图　·　Esc  暂停',24,h-29,14);
  g.restore();
  if(touch){
-  touchLayout(false);$('switchGun').hidden=true;$('enterShop').hidden=true;
+  touchLayout(false);$('pad').classList.remove('riding');$('carFire').hidden=$('switchGun').hidden=true;$('enterShop').hidden=true;
   $('interact').textContent=exit?'离开':inHome?homeFocus(r.g):r.g.motor?r.g.kind==='dealer'?'看车':'取车':'交谈';$('brake').textContent='导览';$('sprint').textContent='冲刺';$('attack').textContent='出门';
  }
 }
@@ -3760,6 +3981,8 @@ function roomHUD(){
 'use strict';
 let officers=[],airUnit=null;
 function policeCrime(){
+ if(netGuest()){netSend({t:'incident',cop:true});return}
+ if(duo.online)lawSlot=actingSlot;
  // First offence sets a floor instead of adding three to an existing level.
  if(heat<2)crime(2-heat,true);
  else if(crimeCD<=0)crime(1,true);
@@ -3802,11 +4025,12 @@ function cleanSight(from,to,ignore,endVehicle){
  return true;
 }
 function hitOfficer(o,power){
+ if(reportImpact('guard',o,power))return;
  policeCrime();o.hp-=power;o.flash=.16;o.delay=max(o.delay,.36);
  if(o.hp<=0){o.stunned=6.2;o.aim=false;o.walk=0;toast('警员暂时失去行动能力','离开巡逻区域',1.4)}
 }
 function updateOfficers(dt){
- const f=focus();
+ const f=lawTarget();
  for(const o of officers){
   o.flash=max(0,o.flash-dt);
   if(o.stunned>0){o.stunned-=dt;if(o.stunned<=0){o.stunned=0;o.hp=3;o.delay=1}continue}
@@ -3822,17 +4046,17 @@ function updateOfficers(dt){
   }
   if(!o.onFoot)continue;
   const d=dist(o,f);
-  if(player.car){
-   const n=carContact(player.car,o,.36);
+  if(lawVehicle()){
+   const n=carContact(lawVehicle(),o,.36);
    if(n){
     o.x+=n.x*n.depth;o.z+=n.z*n.depth;
     if(abs(f.v)>5.5){hitOfficer(o,3);f.v*=.81;continue}
    }
-  }else if(d<.78)separatePeople(player,o,.76);
+  }else if(d<.78)separatePeople(f,o,.76);
   o.aim=false;o.walk=0;
   if(!heat||o.station&&d>38)continue;
   o.a=dir(o,f);
-  const visible=d<=28&&cleanSight(o,f,null,player.car);
+  const visible=d<=28&&cleanSight(o,f,null,lawVehicle());
   if(d>4.4||!visible){
    const a=visible?o.a:o.a+(.78*sin(time*1.35+o.home.z));
    const speed=dt*(visible?2.2:3.7);
@@ -3848,28 +4072,29 @@ function updateOfficers(dt){
   if(o.delay>0)continue;
   o.delay=1.88-heat*.13+rand()*.65;
   const start=[o.x+sin(o.a)+.37*cos(o.a),1.48,o.z-cos(o.a)+.37*sin(o.a)];
-  const warning=heat===1,miss=warning||player.car&&abs(f.v)>21&&rand()>.34;
-  const end=warning?[f.x+cos(o.a)*3,3.8,f.z+sin(o.a)*3]:[f.x+(miss?2.6:0),player.car?.91:1.23+player.jump,f.z];
+  const warning=heat===1,miss=warning||lawVehicle()&&abs(f.v)>21&&rand()>.34;
+  const end=warning?[f.x+cos(o.a)*3,3.8,f.z+sin(o.a)*3]:[f.x+(miss?2.6:0),lawVehicle()?.91:1.23+player.jump,f.z];
   if(warning&&time>(o.warned||0)){o.warned=time+6;toast('警员鸣枪警告','远离警员或离开视线即可脱身',1.8)}
   const ray=[...start];ray[1]+=roadY(start[0]);const tip=[...end];tip[1]+=roadY(end[0]);
+  shotTrace(ray,tip,warning?'ffdf77':'ffab66');
   effects.push(Object.assign(ray,{end:tip,col:warning?'ffdf77':'ffab66',life:.132,width:.044}));
   sparks(...start,'ffcd57',4);sparks(...end,'ff9b52',3);sound('pistol');
-  if(!miss&&hitCD<=0){damage(player.car?5+heat:4+heat);if(!heat)return}
+  if(!miss&&hitCD<=0){policeDamage(lawVehicle()?5+heat:4+heat);if(!heat)return}
  }
 }
 function launchAir(){
- const f=focus();
+ const f=lawTarget();
  airUnit={x:f.x+sin(f.a)*34+8*cos(f.a),z:f.z-cos(f.a)*34+8*sin(f.a),y:12,a:f.a+Math.PI,
   phase:0,cool:1.95,mark:null,tracking:false};
 }
 function updateAir(dt){
  if(heat!==5){airUnit=null;return}
  if(!airUnit)launchAir();
- const h=airUnit,f=focus(),a=f.a;
+ const h=airUnit,f=lawTarget(),a=f.a;
  h.phase+=dt;
- const lead=player.car?clamp(33+f.v*.27,26,43):31,side=8+sin(h.phase*.51)*2.4;
+ const lead=lawVehicle()?clamp(33+f.v*.27,26,43):31,side=8+sin(h.phase*.51)*2.4;
  const x=f.x+sin(a)*lead+cos(a)*side,z=f.z-cos(a)*lead+sin(a)*side;
- const speed=clamp(18+(player.car?abs(f.v)*.67:0),18,44);
+ const speed=clamp(18+(lawVehicle()?abs(f.v)*.67:0),18,44);
  const k=min(1.45*dt,speed*dt/max(1,hypot(x-h.x,z-h.z)));
  h.x+=(x-h.x)*k;h.z+=(z-h.z)*k;
  h.a+=wrap(dir(h,f)-h.a)*min(1,dt*3.2);
@@ -3887,12 +4112,12 @@ function updateAir(dt){
   if(m.left>0)return;
   h.mark=null;h.cool=3.8;
   if(dist(f,m)<5.25&&h.tracking){
-   if(player.car){f.v*=.29;f.side*=.3}
-   sparks(f.x,1,f.z,'71f8ff',15);damage(player.car?12:9);
-   if(heat)toast('空中拦截命中',player.car?'车辆减速，按住氮气突围':'冲刺离开照射范围',1.6);
+   if(lawVehicle()){f.v*=.29;f.side*=.3}
+   sparks(f.x,1,f.z,'71f8ff',15);policeDamage(lawVehicle()?12:9);
+   if(heat)toast('空中拦截命中',lawVehicle()?'车辆减速，按住氮气突围':'冲刺离开照射范围',1.6);
   }
  }else if(h.tracking&&(h.cool-=dt)<=0){
-  const d=player.car?clamp(f.v*.59,-5,16):0;
+  const d=lawVehicle()?clamp(f.v*.59,-5,16):0;
   h.mark={x:f.x+sin(a)*d,z:f.z-cos(a)*d,left:1.72};
   sound('alert');
  }
@@ -3959,7 +4184,7 @@ function drawPatrol(t){
   b.bar([sin(a)*7.36,0,cos(a)*7.36],[sin(a)*7.86,0,cos(a)*7.86],.23,'ffdb60',1);
  }
  b.local();
- const target=h.mark||focus(),floorY=roadY(target.x),col=h.mark?'ff735c':'fffab6';
+ const target=h.mark||lawTarget(),floorY=roadY(target.x),col=h.mark?'ff735c':'fffab6';
  if(h.tracking||h.mark){
   for(let j=0;j<44;j++){
    const a=j*TAU/44+t*.72,r=h.mark?5.25:3.86;
@@ -4280,14 +4505,14 @@ function takeVehicle(type){
 }
 function startTrial(){
  if(!motor||trial||!motor.store||mode!=='motor')return;
- if(duo.run){motorMessage('请先结束双人行动再试驾');return}
+ if(duo.run||duo.pending){motorMessage('请先结束组队行动再试驾');return}
  // Prefer the northbound coastal road so acceleration tests have a clear run.
  const lane=(region(room.g)===2?[96,82,110,72,124].map(z=>at(-637,z)):[160,150,170,140,180].map(z=>at(195,z))).find(p=>
   !cars.some(c=>dist(c,p)<8)&&!walkers.some(o=>dist(o,p)<4)&&!blocked(p,1.5));
  const pos=lane||freeApron(room.g);
  if(!pos){motorMessage('试驾出口暂时被占用，请稍后再试。');return}
  const c=car(pos.x,pos.z,lane?0:Math.PI/2,motor.type,motor.paint);
- c.loan=true;c.level=ownedSpec(c.type)?.tune??save.legacyTune;
+ c.loan=true;if(duo.online)c.netId=-21-duo.slot;c.level=ownedSpec(c.type)?.tune??save.legacyTune;
  trial={left:60,c,room,motor,player:{...player},camYaw,camPitch,camFar,waypoint};
  room=motor=waypoint=null;player.car=c;camDist=camFree=0;camYaw=c.a;camPitch=.2;
  notification=announcement=null;motorButtonsReset();state('play');follow(0,true);sound('door');
@@ -4296,7 +4521,10 @@ function startTrial(){
 function endTrial(reason){
  if(!trial)return;
  const ride=trial;trial=null;
- cars=cars.filter(c=>c!==ride.c);clearPolice();heat=evade=threat=crimeCD=arrest=hitCD=flash=shake=0;
+ if(duo.online&&seatOf(duo.slot)){if(duo.host)releaseRider(0);else netSend({t:'release'})}
+ cars=cars.filter(c=>c!==ride.c);
+ if(!duo.online){clearPolice();heat=evade=threat=crimeCD=arrest=0}
+ hitCD=flash=shake=0;
  effects=[];keys.clear();notification=announcement=null;
  Object.assign(player,ride.player);
  room=ride.room;motor=ride.motor;waypoint=ride.waypoint;
@@ -4648,7 +4876,7 @@ updateSky(0,true);
 // Signal posts are static, only the lit faces are streamed each frame.
 const signals=[],skids=[];
 function signalPhase(x,z,across){
- return (climate.elapsed+96-x/64*1.65-z/64*1.38+(across?12:0))%24;
+ return ((netGuest()?remoteClock:climate.elapsed)+96-x/64*1.65-z/64*1.38+(across?12:0))%24;
 }
 function signalColor(x,z,across){
  const phase=signalPhase(x,z,across);
@@ -5155,7 +5383,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 'use strict';
 // A code names a temporary PeerJS endpoint. Pose and mission packets travel over WebRTC.
 const lobbyAlphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const lobbyURL='https://cygzhhs-beep.github.io/H5/sunset-bay/?v=6.2#room=';
+const lobbyURL='https://cygzhhs-beep.github.io/H5/sunset-bay/?v=7.0#room=';
 let lobby=null,manualMode=false;
 function makeCode(n=6){
  const bytes=crypto.getRandomValues(new Uint8Array(n));
@@ -5174,14 +5402,14 @@ function lobbyUI(){
  $('roomStart').hidden=!!lobby;
  $('roomShare').hidden=!lobby;
  $('roomCopies').hidden=!(lobby?.ready&&duo.host);
- $('roomLabel').textContent=duo.host?'房间码  ·  1 / 2':'正在加入房间';
+ $('roomLabel').textContent=duo.host?'房间码  ·  1 / 4':'正在加入房间';
  $('roomCode').textContent=lobby?.ready||lobby&&!duo.host?lobby.code:'······';
 }
 function disposeLobby(){
  const old=lobby;
  lobby=null;
  if(!old)return;
- old.peer?.destroy();
+ clearTimeout(old.retry);old.peer?.destroy();
  $('roomLink').value='';$('roomLink').hidden=true;
  $('copyInvite').textContent='复制邀请链接';$('copyRoom').textContent='复制房间码';
 }
@@ -5190,74 +5418,96 @@ function lobbyTimeout(session,ms,note){
  duo.timeout=setTimeout(()=>{if(lobby===session&&!duo.online)closeDuo(note)},ms);
 }
 function connectLobbyPeer(session,conn){
- if(lobby!==session||session.conn||conn.label!=='sunset6'||conn.serialization!=='raw'||conn.metadata?.v!==62){
+ if(lobby!==session||conn.label!=='sunset7'||conn.serialization!=='raw'||conn.metadata?.v!==70){
   conn.close();return;
  }
- session.conn=conn;
- netNote('正在建立双人直连，请保持页面打开…');
- lobbyTimeout(session,24000,'直连超时，请尝试同一 Wi-Fi 或手动直连。');
+ if(!duo.host){
+  session.conn=conn;
+  netNote('正在加入队伍，请保持页面打开…');
+  lobbyTimeout(session,24000,'直连超时，请尝试同一 Wi-Fi 或手动直连。');
+ }
+ let channel=null;
  conn.on('open',()=>{
-  if(lobby!==session||session.conn!==conn){conn.close();return}
-  duo.pc=conn.peerConnection;duo.ch=conn.dataChannel;
-  connectedDuo(duo.pc);
+  if(lobby!==session){conn.close();return}
+  channel=conn.dataChannel;
+  if(!connectCrew(conn.peerConnection,channel)){setTimeout(()=>conn.close(),500);return}
   $('roomInput').value='';
  });
- conn.on('data',data=>{if(lobby===session)receiveDuo(conn.dataChannel,data)});
- conn.on('close',()=>{if(lobby===session)closeDuo('队友已离开，可重新创建房间。')});
- conn.on('error',()=>{if(lobby===session)closeDuo('连接中断，请重新创建房间。')});
+ conn.on('data',data=>{if(lobby===session&&channel)receiveDuo(channel,data)});
+ const leave=()=>{if(lobby===session&&channel)lostLink(channel)};
+ conn.on('close',leave);conn.on('error',leave);
 }
-function startLobby(host,attempt=0){
+function startLobby(host,attempt=0,priorCode=''){
  if(lobby||duo.pc||manualMode)return;
- const code=host?makeCode():readRoom($('roomInput').value);
+ const code=priorCode||(host?makeCode():readRoom($('roomInput').value));
  if(!code){netNote('请输入 6 位房间码，或粘贴朋友发来的完整邀请链接。');return}
  if(!window.Peer||!window.RTCPeerConnection){netNote('此浏览器不支持联机，请尝试新版 Chrome 或 Edge。');return}
  if(!navigator.onLine){netNote('当前离线。同一 Wi-Fi 下可改用手动直连。');return}
  const session={code,ready:false,peer:null,conn:null};
  lobby=session;duo.host=host;teamUI();
- netNote(host?'正在创建双人房间…':'正在查找房间…');
- lobbyTimeout(session,15000,'配对服务暂时不可用，可重试或改用手动直连。');
- const id='sunsetbay62-'+code;
+ netNote(host?'正在创建四人房间…':'正在查找房间…');
+ const retry=()=>{
+  if(session!==lobby||session.retry||duo.online||duo.pc)return;
+  clearTimeout(duo.timeout);
+  if(attempt>=2||!navigator.onLine){closeDuo('配对服务暂时不可用，请稍后重试或改用手动直连。');return}
+  netNote('配对网络暂时中断，正在重试 '+(attempt+1)+' / 2…');
+  session.retry=setTimeout(()=>{
+   if(lobby!==session||duo.online||duo.pc)return;
+   disposeLobby();startLobby(host,attempt+1,code);
+  },850+attempt*1250+Math.random()*350);
+ };
+ duo.timeout=setTimeout(retry,8500);
+ const id='sunsetbay70-'+code;
  try{
-  const peer=session.peer=new Peer(host?id:'sunsetguest62-'+makeCode(12),{
+  const peer=session.peer=new Peer(host?id:'sunsetguest70-'+makeCode(12),{
    host:'0.peerjs.com',port:443,secure:true,path:'/',debug:0,
    config:{iceServers:[{urls:'stun:stun.cloudflare.com:3478'}]}
   });
   peer.on('open',()=>{
    if(session!==lobby||session.ready)return;
+   clearTimeout(session.retry);session.retry=null;
    session.ready=true;
    if(host){
     clearTimeout(duo.timeout);
     $('roomLink').value=lobbyURL+code;
     netNote('房间已创建。分享链接或房间码，保持本页打开。');teamUI();
    }else{
-    const conn=peer.connect(id,{label:'sunset6',serialization:'raw',reliable:true,metadata:{v:62}});
+    const conn=peer.connect(id,{label:'sunset7',serialization:'raw',reliable:true,metadata:{v:70}});
     if(!conn){closeDuo('无法加入，请确认队长仍在等待。');return}
     connectLobbyPeer(session,conn);
    }
   });
   peer.on('connection',conn=>{
-   if(!host||!/^sunsetguest62-[A-HJ-NP-Z2-9]{12}$/.test(conn.peer)){
+   if(!host||!/^sunsetguest70-[A-HJ-NP-Z2-9]{12}$/.test(conn.peer)){
     conn.close();return;
    }
    connectLobbyPeer(session,conn);
   });
   peer.on('call',call=>call.close());
   peer.on('disconnected',()=>{
-   if(lobby===session&&!duo.online&&!session.conn)closeDuo('配对服务已断开，请重试或改用手动直连。');
+   if(lobby!==session)return;
+   if(duo.online&&host&&!session.peer.destroyed){
+    clearTimeout(session.retry);
+    session.retry=setTimeout(()=>{
+     session.retry=null;
+     if(session===lobby&&session.peer.disconnected&&!session.peer.destroyed)try{session.peer.reconnect()}catch{}
+    },1500);
+   }else if(!session.conn)retry();
   });
   peer.on('error',err=>{
    if(lobby!==session||duo.online)return;
    if(err.type==='unavailable-id'&&attempt<2){
     closeDuo();startLobby(host,attempt+1);return;
    }
-   closeDuo(err.type==='peer-unavailable'?'房间不存在或已关闭，请核对房间码。':'未能配对，请重试或改用手动直连。');
+   if(err.type==='peer-unavailable'){closeDuo('房间不存在或已关闭，请核对房间码。');return}
+   if(!duo.pc)retry();
   });
  }catch{if(lobby===session)closeDuo('无法创建连接，请换用支持 WebRTC 的浏览器。')}
 }
 async function copyLobby(link){
  const session=lobby;
- if(!session?.ready||!duo.host||duo.online)return;
- const field=$('roomLink'),value=link?lobbyURL+session.code:session.code;
+ if(!session?.ready||!duo.host)return;
+ const field=$(duo.online?'moreField':'roomLink'),value=link?lobbyURL+session.code:session.code;
  try{await navigator.clipboard.writeText(value)}
  catch{
   if(lobby!==session)return;
@@ -5267,7 +5517,7 @@ async function copyLobby(link){
   }
   field.hidden=true;
  }
- if(lobby===session&&!duo.online)netNote((link?'邀请链接':'房间码')+'已复制，发送给朋友即可。');
+ if(lobby===session)netNote((link?'邀请链接':'房间码')+'已复制，发送给朋友即可。');
 }
 function receiveRoomInvite(){
  if(!location.hash.startsWith('#room='))return;
@@ -5275,7 +5525,7 @@ function receiveRoomInvite(){
  try{history.replaceState(null,'',location.pathname+location.search)}catch{}
  if(lobby||duo.pc||trial)return;
  manualMode=false;$('roomInput').value=value;openNetwork();
- netNote(value?'收到双人邀请。确认来自朋友后，点击「加入房间」。':'邀请链接不完整，请输入 6 位房间码。');
+ netNote(value?'收到组队邀请。确认来自朋友后，点击「加入房间」。':'邀请链接不完整，请输入 6 位房间码。');
 }
 function initLobby(){
  $('netHost').onclick=()=>startLobby(true);
@@ -5309,21 +5559,22 @@ function teamUI(){
  $('netInLabel').textContent=active?'朋友发来的回执':'加入朋友';
  $('netIn').placeholder=active?'粘贴朋友发回的回执':'粘贴邀请链接';
  $('netJoin').textContent=active?'确认回执，连接朋友':'加入并生成回执';
- $('netJob').textContent=duo.run?'取消本次行动':duo.pending?duo.host?'撤回行动邀请':'接受行动邀请':duo.host?'发起双钥金库':'等待队长发起行动';
- $('netJob').disabled=!duo.run&&!duo.pending&&!duo.host;
- $('netInfo').textContent='在新港金库分头站上两个黄圈，保持 2 秒。甩开追缉后，两人在旧城碰面，各得 $4,800。'+rewardHint('duo');
- $('netPlay').textContent=initialized?'继续游戏':'开始双人漫游';
- $('netPause').textContent=duo.online?'队伍 · 已连接':lobby?'查看房间':'双人联机';
+ $('netPlay').textContent=initialized?'继续游戏':'开始漫游';
+ $('netPause').textContent=duo.online?'队伍 · '+duo.ids.length+' 人':lobby?'查看房间':'多人联机';
+ $('network').classList.toggle('joined',duo.online);
+ if(duo.online)drawTeamMenu();
+ updateSquadKey();
 }
 function openNetwork(){
  if(mode!=='network')duo.prior=mode;
- if(duo.online)netNote((duo.host?'队长':'队员')+'  ·  已连接'+(room?'，离开室内后再接双人行动':''));
+ if(duo.online)netNote((duo.host?'队长':'队员')+'  ·  '+duo.ids.length+' 人在线'+(room?'，离开室内后再接行动':''));
  teamUI();state('network');
 }
 function exitNetwork(){state(duo.prior)}
 function closeDuo(reason='已断开，可重新创建房间'){
  const pc=duo.pc,ch=duo.ch,playing=duo.online;
  clearInterval(duo.pulse);clearTimeout(duo.timeout);
+ clearCrew();
  Object.assign(duo,{pc:null,ch:null,online:false,peer:null,sprite:null,run:null,pending:0,seen:0});
  disposeLobby();
  ch?.close();pc?.close();
@@ -5359,34 +5610,12 @@ async function signalLocal(pc,desc){
  $('netJoin').disabled=false;teamUI();
  netNote(host?'朋友打开链接并点击加入后，把收到的回执粘贴到下方。':'把回执发给队长。对方确认后，双方就能进入游戏。');
 }
-function netSend(packet){
- const c=duo.ch;
- if(!duo.online||c?.readyState!=='open'||packet.t==='move'&&c.bufferedAmount>24000)return;
- try{c.send(JSON.stringify(packet))}catch{closeDuo('网络中断，请重新邀请')}
-}
 function attachChannel(pc,ch){
- if(duo.pc!==pc||duo.ch||ch.label!=='sunset6'){ch.close();return}
+ if(duo.pc!==pc||duo.ch||ch.label!=='sunset7'){ch.close();return}
  duo.ch=ch;
- ch.onopen=()=>connectedDuo(pc);
+ ch.onopen=()=>{if(pc===duo.pc)connectCrew(pc,ch)};
  ch.onmessage=e=>receiveDuo(ch,e.data);
- ch.onclose=()=>{if(duo.ch===ch)closeDuo('队友已离开')};
-}
-function connectedDuo(pc){
- if(duo.pc!==pc||duo.online)return;
- clearTimeout(duo.timeout);duo.online=true;duo.seen=performance.now();
- $('netIn').value=$('netOut').value='';
- duo.pulse=setInterval(sendPose,80);
- netNote('已连接  ·  可以一起漫游，也可以由队长发起双人行动。');teamUI();
- toast('朋友已连接',touch?'左上角暂停 → 队伍':'按 O 打开队伍面板');
- sendPose();
-}
-function receiveDuo(ch,data){
- if(!duo.online||duo.ch!==ch||typeof data!=='string'||data.length>1152)return;
- let m;try{m=JSON.parse(data)}catch{return}
- if(!m||typeof m!=='object')return;
- duo.seen=performance.now();
- if(m.t==='move'){readPose(m);return}
- handleTeam(m);
+ ch.onclose=()=>lostLink(ch);
 }
 async function setupDuo(host){
  if(!window.RTCPeerConnection){netNote('当前浏览器不支持直连，请在新版 Chrome 或 Edge 打开');return}
@@ -5404,7 +5633,7 @@ async function setupDuo(host){
    else if(pc.connectionState==='disconnected')netNote('网络不稳定，正在等待重连');
    else if(pc.connectionState==='connected'&&duo.online)netNote('队友已连接');
   };
-  if(host){attachChannel(pc,pc.createDataChannel('sunset6'));await signalLocal(pc,await pc.createOffer())}
+  if(host){attachChannel(pc,pc.createDataChannel('sunset7'));await signalLocal(pc,await pc.createOffer())}
   else{
    pc.ondatachannel=e=>attachChannel(pc,e.channel);
    await pc.setRemoteDescription(input);await signalLocal(pc,await pc.createAnswer());
@@ -5434,6 +5663,9 @@ function initNetwork(){
   catch{$('netCopy').textContent=document.execCommand('copy')?'已复制':'已选中，请手动复制'}
  };
  $('netPlay').onclick=()=>begin();$('netJob').onclick=teamAction;
+ $('prevRaid').onclick=()=>chooseRaid(-1);$('nextRaid').onclick=()=>chooseRaid(1);
+ $('moreLink').onclick=()=>copyLobby(true);$('moreCode').onclick=()=>copyLobby(false);
+ $('squadKey').onclick=openNetwork;
  initLobby();
  if(location.hash.startsWith('#coop=')){
   manualMode=true;
@@ -5443,109 +5675,727 @@ function initNetwork(){
  }
  addEventListener('pagehide',()=>{if(duo.pc||lobby)closeDuo()});
 }
+
+</script>
+<script>
+'use strict';
+// A star topology. Only the host assigns a slot, relays movement, advances jobs and owns the city.
+const crewColors=['#ffdb5b','#68fff1','#ffa5e1','#a6ff7f'];
+const crewName=id=>id===0?'队长':'队员 '+(id+1);
+const crewIndex=(v,n,d=-1)=>Number.isInteger(v)&&v>=0&&v<n?v:d;
+const slotOK=v=>crewIndex(v,4)!==-1;
+const netGuest=()=>duo.online&&!duo.host;
+const outside=p=>p&&p.room===-1&&performance.now()-p.at<4500;
+Object.assign(duo,{links:new Map(),peers:new Map(),sprites:new Map(),ids:[0],slot:0,chosen:0,ready:[],seats:[],tick:0});
+function crewSend(link,m){
+ const c=link?.ch;
+ if(c?.readyState!=='open')return;
+ if(['move','world','ped','progress','shot'].includes(m.t)&&c.bufferedAmount>78000)return;
+ try{c.send(JSON.stringify(m))}catch{lostLink(c)}
+}
+function netSend(m,skip=-1){
+ for(const [id,l] of duo.links)if(id!==skip)crewSend(l,m);
+}
+function toSlot(id,m){crewSend(duo.links.get(id),m)}
+function updateSquadKey(){
+ const k=$('squadKey');
+ k.hidden=!touch||!duo.online||mode!=='play';
+ const name=duo.pending?'邀请':('队伍 '+duo.ids.length);
+ if(k.textContent!==name)k.textContent=name;
+ k.classList.toggle('notice',!!duo.pending);
+}
+function refreshPeers(ids){
+ duo.ids=ids;
+ for(const id of duo.peers.keys())if(!ids.includes(id)){duo.peers.delete(id);duo.sprites.delete(id)}
+ duo.peer=duo.peers.values().next().value||null;
+ teamUI();
+}
+function crewStart(){
+ clearTimeout(duo.timeout);duo.online=true;
+ const l=duo.links.values().next().value;
+ duo.pc=l.pc;duo.ch=l.ch;
+ if(!initialized){city();spawn();initialized=true}
+ enterSharedCity();
+ $('netIn').value=$('netOut').value='';
+ clearInterval(duo.pulse);
+ duo.lastTick=performance.now();duo.pulse=setInterval(crewPulse,85);
+}
+function connectCrew(pc,ch){
+ if(duo.host){
+  const id=[1,2,3].find(i=>!duo.links.has(i));
+  if(!id||duo.run||duo.pending){
+   crewSend({ch},{t:'deny',why:id?'busy':'full'});return false;
+  }
+  duo.links.set(id,{pc,ch,seen:performance.now()});duo.slot=0;
+  if(!duo.online)crewStart();
+  const ids=[0,...duo.links.keys()].sort();
+  refreshPeers(ids);
+  toSlot(id,{t:'welcome',id,ids,choice:duo.chosen});
+  netSend({t:'roster',ids,choice:duo.chosen});
+  sendPose();sendCity(true);
+  for(const [i,p] of duo.peers)if(i!==id&&p.packet)toSlot(id,p.packet);
+  netNote(crewName(id)+' 已加入  ·  '+(ids.length===4?'全员到齐':'还可邀请 '+(4-ids.length)+' 人'));
+  toast(crewName(id)+' 已加入',touch?'点左上角队伍':'按 O 查看队伍');
+ }else{
+  duo.links.set(0,{pc,ch,seen:performance.now()});duo.pc=pc;duo.ch=ch;
+  clearTimeout(duo.timeout);
+  duo.timeout=setTimeout(()=>{if(!duo.online&&duo.ch===ch)closeDuo('房主未响应，请重新加入')},12000);
+ }
+ return true;
+}
+function clearCrew(){
+ if(duo.online)leaveSharedCity();
+ duo.links.clear();duo.peers.clear();duo.sprites.clear();
+ Object.assign(duo,{ids:[0],slot:0,ready:[],seats:[],run:null,pending:0,chosen:0,peer:null,rideWait:0});
+ $('moreField').hidden=true;$('moreField').value='';
+}
+function lostLink(ch){
+ const pair=[...duo.links].find(([id,l])=>l.ch===ch);
+ if(!pair)return;
+ const [id,l]=pair;
+ duo.links.delete(id);
+ if(!duo.host||!lobby){closeDuo(duo.host?'队友已离开':'队长已离开，房间已关闭');return}
+ if(duo.pending||duo.run)endDuoTask('队员离开，行动中止');
+ releaseRider(id);removeCrewCar(id);
+ const ids=[0,...duo.links.keys()].sort();
+ if(duo.links.size){
+  const first=duo.links.values().next().value;
+  duo.pc=first.pc;duo.ch=first.ch;
+  netSend({t:'roster',ids,choice:duo.chosen});
+ }else{
+  clearInterval(duo.pulse);clearCrew();duo.online=false;duo.pc=duo.ch=null;
+  if(lobby?.peer?.disconnected){closeDuo('配对服务已断开，请重新建房。');return}
+ }
+ refreshPeers(ids);
+ netNote('队员已离开，原房间码仍可使用。');toast('队员已离开','其余队员可继续漫游');
+ l.pc?.close();
+}
+function receiveDuo(ch,data){
+ if(typeof data!=='string'||data.length>(duo.host?1500:48000))return;
+ const pair=[...duo.links].find(([id,l])=>l.ch===ch);
+ if(!pair)return;
+ let m;try{m=JSON.parse(data)}catch{return}
+ if(!m||typeof m!=='object'||typeof m.t!=='string')return;
+ const [from,l]=pair;l.seen=performance.now();
+ if(!duo.host){
+  if(m.t==='deny'){closeDuo(m.why==='full'?'房间已满，最多四人。':'队伍正在行动，请稍后加入。');return}
+  if(['welcome','roster'].includes(m.t)){
+   if(!Array.isArray(m.ids)||m.ids.length>4||!m.ids.every(slotOK)||m.ids[0]!==0||new Set(m.ids).size!==m.ids.length)return;
+   if(m.t==='welcome'&&!duo.online&&m.id>0&&m.ids.includes(m.id)){
+    duo.slot=m.id;crewStart();netNote('已加入房间，等待队长发起行动。');
+   }
+   if(!duo.online||!m.ids.includes(duo.slot))return;
+   duo.chosen=crewIndex(m.choice,raids.length,0);refreshPeers(m.ids);sendPose();return;
+  }
+ }
+ if(!duo.online)return;
+ if(m.t==='move'){
+  const id=duo.host?from:m.slot;
+  if(id===duo.slot||!duo.ids.includes(id))return;
+  const p=readPose(m,id);if(!p)return;
+  if(duo.host){syncRemoteCar(id,p);netSend(p.packet,id)}
+  return;
+ }
+ if(handleCityPacket(m,from))return;
+ handleTeam(m,from);
+}
+function crewPulse(){
+ if(!duo.online)return;
+ const now=performance.now(),dt=clamp((now-duo.lastTick)*.001,0,.22);
+ duo.lastTick=now;duo.tick++;
+ for(const l of [...duo.links.values()])if(now-l.seen>40000||l.pc.connectionState==='failed')lostLink(l.ch);
+ if(!duo.online)return;
+ sendPose();
+ if(duo.host){
+  if(trial&&!seatOf(0))relaySeats([...duo.seats,[cityId(trial.c),0]]);
+  if((mode!=='play'||room)&&[...duo.peers.values()].some(p=>outside(p)&&p.active))backgroundCity(dt);
+  if(duo.tick%2===0)sendCity();
+  if(duo.run)advanceRaid(dt);
+ }
+ if(mode==='network'&&duo.tick%6===0)drawMembers();
+}
+function localPose(){
+ const p=focus(),c=player.car;
+ return {t:'move',slot:duo.slot,x:p.x,z:p.z,a:p.a,v:c?c.v:0,walk:player.walk,jump:player.jump,aim:!!player.aim,
+  gun:handGun(),look:save.look,vest:save.vest>0,type:c?c.type:-1,paint:c?c.paint:0,hp:Math.ceil(player.hp),heat,
+  room:room?shops.indexOf(room.g):-1,active:mode==='play'&&!trial,run:duo.run?.id||0,phase:duo.run?.phase||0,
+  cid:c?cityId(c):0,body:c?c.hp:0,boost:!!c?.boosting,brake:!!c?.braking,
+  loan:!!trial,special:redCar?[redCar.x,redCar.z,redCar.a]:null,
+  parked:[starter.x,starter.z,starter.a,starter.type,starter.paint,starter.hp]};
+}
 function sendPose(){
  if(!initialized||!duo.online)return;
- const p=focus(),c=player.car;
- netSend({t:'move',x:p.x,z:p.z,a:p.a,v:c?c.v:0,walk:player.walk,jump:player.jump,aim:!!player.aim,
-  gun:save.gun,look:save.look,vest:save.vest>0,type:c?c.type:-1,paint:c?c.paint:0,hp:Math.ceil(player.hp),heat,
-  room:room?shops.indexOf(room.g):-1,active:mode==='play'&&!trial,run:duo.run?.id||0,phase:duo.run?.phase||0});
+ netSend(localPose());
 }
-function readPose(m){
- if(![m.x,m.z,m.a,m.walk,m.v,m.jump].every(Number.isFinite)||m.x<NOVA-20||m.x>260||abs(m.z)>275)return;
- const index=(n,count,d=0)=>Number.isInteger(n)&&n>=0&&n<count?n:d;
- const p={remote:true,x:m.x,z:m.z,a:wrap(m.a),type:index(m.type,models.length,-1),paint:index(m.paint,paints.length),
-  aim:m.aim===true,vest:m.vest===true,gun:index(m.gun,weapons.length),look:index(m.look,looks.length),walk:clamp(m.walk),jump:clamp(m.jump,0,3),
-  v:clamp(m.v,-60,90),hp:index(m.hp,101),heat:index(m.heat,6,5),room:index(m.room,shops.length,-1),active:m.active===true,
-  run:m.run,phase:m.phase,at:performance.now()};
- if(!duo.sprite||p.room!==duo.peer?.room||dist(duo.sprite,p)>16)duo.sprite={...p,phase:0};
- duo.peer=p;
+function validXZ(x,z){return Number.isFinite(x)&&Number.isFinite(z)&&x>=NOVA-22&&x<275&&abs(z)<282}
+function readPose(m,id){
+ if(!validXZ(m.x,m.z)||![m.a,m.walk,m.v,m.jump,m.body].every(Number.isFinite))return;
+ const park=m.parked;
+ if(!Array.isArray(park)||park.length!==6||!park.every(Number.isFinite)||!validXZ(park[0],park[1]))return;
+ const packet={t:'move',slot:id,x:m.x,z:m.z,a:wrap(m.a),type:crewIndex(m.type,models.length),paint:crewIndex(m.paint,paints.length,0),
+  aim:m.aim===true,vest:m.vest===true,gun:crewIndex(m.gun,weapons.length,0),look:crewIndex(m.look,looks.length,0),
+  walk:clamp(m.walk),jump:clamp(m.jump,0,3),v:clamp(m.v,-65,105),hp:crewIndex(m.hp,101,0),heat:crewIndex(m.heat,6,0),
+  room:crewIndex(m.room,shops.length),active:m.active===true,run:Number.isSafeInteger(m.run)?m.run:0,phase:crewIndex(m.phase,12,0),
+  body:clamp(m.body,0,100),boost:m.boost===true,brake:m.brake===true,cid:Number.isSafeInteger(m.cid)?m.cid:0,
+  loan:m.loan===true,special:Array.isArray(m.special)&&m.special.length===3&&m.special.every(Number.isFinite)&&validXZ(...m.special)?m.special:null,
+  parked:[park[0],park[1],wrap(park[2]),crewIndex(park[3],models.length,0),crewIndex(park[4],paints.length,0),clamp(park[5],0,100)]};
+ const p={...packet,at:performance.now(),remote:true,packet};
+ const old=duo.sprites.get(id);
+ if(!old||old.room!==p.room||dist(old,p)>15)duo.sprites.set(id,{...p,phase:0});
+ duo.peers.set(id,p);duo.peer=duo.peers.values().next().value;
+ return p;
+}
+function duoTick(dt){
+ if(!duo.online)return;
+ const k=1-Math.exp(-dt*17);
+ for(const [id,p] of duo.peers){
+  const v=duo.sprites.get(id);
+  Object.assign(v,{x:mix(v.x,p.x,k),z:mix(v.z,p.z,k),a:v.a+wrap(p.a-v.a)*k,phase:v.phase+dt*10*p.walk,
+   walk:p.walk,jump:p.jump,look:p.look,vest:p.vest,gun:p.gun,aim:p.aim,type:p.type,paint:p.paint});
+ }
 }
 function drawPartner(b,t){
- const p=duo.peer,v=duo.sprite;
- if(!p||!v||performance.now()-p.at>6000||p.room!==(room?shops.indexOf(room.g):-1)||dist(v,focus())>150)return;
- if(v.type>=0){
-  v.lift=roadY(v.x)+(road(v)>8?.107:.016);streetFleet.push(v);
- }else person(v,t,true);
- b.local(v.x,(room?0:roadY(v.x))+2.98+.11*sin(t*4),v.z,camera.a);
- for(const side of [-1,1])b.bar([side*.47,.35,0],[0,0,0],.115,'5ffffa',1);
- b.local();
+ for(const [id,p] of duo.peers){
+  const v=duo.sprites.get(id);
+  if(!v||performance.now()-p.at>6000||p.room!==(room?shops.indexOf(room.g):-1)||dist(v,focus())>150)continue;
+  const row=seatOf(id);
+  if(!row&&v.type<0)person(v,t,true);
+  if(row&&row[1]!==id)continue;
+  const c=row&&findCityCar(row[0]);
+  if(c===player.car)continue;
+  const q=c||v;
+  b.local(q.x,(room?0:roadY(q.x))+2.98+.11*sin(t*4),q.z,camera.a);
+  for(const side of [-1,1])b.bar([side*.47,.35,0],[0,0,0],.115,crewColors[id].slice(1),1);
+  b.local();
+ }
 }
-const duoPoints=[point([-660,-32],4),point([-660,-20],4),point([-192,128],13)];
-function duoGoal(){return duoPoints[duo.run.phase?2:duo.host?0:1]}
+
+</script>
+<script>
+'use strict';
+// A single registry for parked cars, traffic and team seats. Negative IDs are reserved for players' cars.
+let citySerial=0,visitorCity=null,actingSlot=0,lawSlot=0,remoteClock=0;
+const cityId=c=>c===starter?-1-duo.slot:c.netId??(c.netId=++citySerial);
+const findCityCar=id=>cars.find(c=>cityId(c)===id);
+const seatOf=id=>duo.seats.find(s=>s.slice(1).includes(id));
+const seatCar=c=>c&&duo.seats.find(s=>s[0]===cityId(c));
+const passenger=()=>!!(duo.online&&player.car&&seatOf(duo.slot)?.slice(2).includes(duo.slot));
+const drivingFriend=c=>{const s=seatCar(c);return s&&s[1]!==duo.slot?s:null};
+const privateCar=c=>duo.online&&cityId(c)<0&&c!==starter&&c!==redCar;
+function enterSharedCity(){
+ if(duo.host){
+  cars.forEach(cityId);walkers.forEach(cityId);
+  if(player.car)duo.seats=[[cityId(player.car),0]];
+  return;
+ }
+ // Preserve references needed to resume the solo itinerary after a disconnect.
+ visitorCity={cars,walkers,officers,prestige:[...prestigeCars],home:starter,seen:false};
+ if(player.car)unseatLocal();
+ cars=[starter];walkers=[];officers=[];airUnit=null;police=[];prestigeCars.length=0;
+ if(redCar){redCar.netId=-11-duo.slot;cars.push(redCar)}
+ heat=evade=arrest=0;remoteClock=climate.elapsed;
+}
+function leaveSharedCity(){
+ const v=visitorCity;
+ if(passenger()||v&&player.car&&player.car!==starter&&player.car!==redCar)unseatLocal();
+ if(v){
+  cars=v.cars.filter(c=>!c.cop||c.station).filter(c=>c!==v.home&&c.type!==4);
+  cars.push(starter);if(redCar)cars.push(redCar);if(trial)cars.push(trial.c);
+  walkers=v.walkers;officers=v.officers;police=[];airUnit=null;visitorCity=null;
+  prestigeCars.splice(0,prestigeCars.length,...v.prestige);
+  for(const c of [...cars,...walkers])delete c.netId;
+  clearPolice();heat=evade=arrest=threat=0;
+  if(!room&&!player.car&&cars.some(c=>carContact(c,player,HERO_R)))resetRoad();
+ }else{
+  for(const s of duo.seats)if(s[1]!==0)parkCityCar(s[0]);
+  cars=cars.filter(c=>!c.netPrivate);
+ }
+ lawSlot=actingSlot=0;$('pad').classList.remove('riding');
+}
+function removeCrewCar(id){
+ cars=cars.filter(c=>!c.netPrivate||c.owner!==id);
+ if(lawSlot===id)lawSlot=0;
+}
+function unseatLocal(){
+ const v=player.car;if(!v)return;
+ let spot;
+ const row=seatOf(duo.slot),i=row?max(0,row.indexOf(duo.slot)-1):0;
+ const options=[[-1.95,-.65],[1.95,-.65],[-1.95,1],[1.95,1],[0,3.8],[0,-3.8],[-3,0],[3,0]];
+ for(let j=0;j<options.length;j++){
+  const [dx,dz]=options[(i+j)%options.length],p=at(v.x+dx*cos(v.a)-dz*sin(v.a),v.z+dx*sin(v.a)+dz*cos(v.a));
+  if(!blocked(p,HERO_R)&&!cars.some(c=>c!==v&&carContact(c,p,HERO_R))&&!walkers.some(w=>dist(p,w)<.8)){spot=p;break}
+ }
+ Object.assign(player,spot||at(v.x,v.z),{a:v.a,car:null,walk:0,aim:false,jump:0,vy:0});
+ if(!spot)resetRoad();
+ keys.clear();camDist=camFree=0;camPitch=.15;camYaw=v.a;
+}
+function parkCityCar(cid){
+ const c=findCityCar(cid);
+ if(c)Object.assign(c,{v:0,side:0,steer:0,boosting:false,braking:false,sliding:false,rearTrail:null,auto:false});
+}
+function applySeats(rows){
+ const old=seatOf(duo.slot),now=rows.find(s=>s.slice(1).includes(duo.slot));
+ if(old?.[0]!==now?.[0])$('gunTray').hidden=true;
+ if(old&&old[0]!==now?.[0]&&player.car&&cityId(player.car)===old[0]){
+  unseatLocal();sound('door');
+ }
+ duo.seats=rows;duo.rideWait=0;
+ if(now&&(!player.car||cityId(player.car)!==now[0])&&!room){
+  const c=findCityCar(now[0]);
+  if(c){
+   player.car=c;player.aim=false;player.jump=0;camYaw=c.a;camDist=camFree=0;camPitch=.2;keys.clear();
+   c.auto=false;sound('door');
+   if(now[1]!==duo.slot)toast('已搭乘'+crewName(now[1])+'的车',touch?'停车后点击下车':'停车后按 F 下车');
+  }
+ }
+ if(mode==='network')drawMembers();
+}
+function relaySeats(rows){
+ applySeats(rows);netSend({t:'seats',rows});
+}
+function releaseRider(id){
+ const row=seatOf(id);if(!row)return;
+ const rows=duo.seats.filter(s=>s!==row);
+ if(row[1]===id)parkCityCar(row[0]);else rows.push(row.filter((v,i)=>!i||v!==id));
+ relaySeats(rows);
+}
+function seatRequest(id,cid){
+ const current=seatOf(id);
+ const deny=note=>id?toSlot(id,{t:'doorFail',note}):toast(note);
+ const c=findCityCar(cid);
+ if(!c||c.cop)return deny('车辆已离开');
+ const p=id?duo.peers.get(id):player;
+ if(!p||id&&p.room!==-1)return deny('请先走到室外');
+ const row=seatCar(c);
+ if(current){
+  if(current[0]!==cid)return deny('请先下车');
+  if(abs(c.v)>9)return deny('先减速再下车');
+  releaseRider(id);return;
+ }
+ if(dist(p,c)>5.4)return deny('请靠近车门');
+ if(row&&abs(c.v)>3||abs(c.v)>15)return deny('请等车辆停稳');
+ if(!row&&cid<0&&cid!==-1-id&&cid!==-11-id)return deny('等车主上车后即可搭乘');
+ if(row?.length>=5)return deny('车已坐满');
+ if(!row)parkCityCar(cid);
+ relaySeats([...duo.seats.filter(s=>s!==row),...(row?[[...row,id]]:[[cid,id]])]);
+}
+function crewDoor(c){
+ if(!duo.online||!c||trial)return false;
+ if(netGuest()){
+  if(performance.now()<(duo.rideWait||0))return true;
+  duo.rideWait=performance.now()+1200;
+  sendPose();netSend({t:'door',cid:cityId(c)});
+ }else seatRequest(0,cityId(c));
+ return true;
+}
+function syncRemoteCar(id,p){
+ const [x,z,a,type,paint,hp]=p.parked;
+ const key=-1-id;
+ let carObj=findCityCar(key);
+ if(!carObj){
+  carObj=car(x,z,a,type,paint);Object.assign(carObj,{netId:key,owner:id,netPrivate:true});
+ }
+ Object.assign(carObj,{x,z,a,type,paint,hp});
+ if(p.special){
+  const [xx,zz,aa]=p.special,cid=-11-id;
+  let v=findCityCar(cid)||car(xx,zz,aa,4,1);
+  Object.assign(v,{netId:cid,netPrivate:true,owner:id,x:xx,z:zz,a:aa});
+ }else cars=cars.filter(c=>c.netId!==-11-id);
+ const loanId=-21-id;
+ if(p.loan&&p.cid===loanId&&p.type>=0){
+  if(!findCityCar(loanId)){
+   const loan=car(p.x,p.z,p.a,p.type,p.paint);Object.assign(loan,{netId:loanId,owner:id,netPrivate:true,loan:true});
+   if(!seatOf(id))relaySeats([...duo.seats,[loanId,id]]);
+  }
+ }else if(findCityCar(loanId)){
+  if(seatOf(id)?.[0]===loanId)releaseRider(id);
+  cars=cars.filter(c=>c.netId!==loanId);
+ }
+ const row=seatOf(id);
+ if(!row||row[1]!==id||p.cid!==row[0])return;
+ const c=findCityCar(row[0]);if(!c)return;
+ Object.assign(c,{x:p.x,z:p.z,a:p.a,v:p.v,auto:false,boosting:p.boost,braking:p.brake,hp:p.body,paint:p.paint});
+}
+function wirePose(c){return [cityId(c),round(c.x*100),round(c.z*100),round(c.a*1000)]}
+function sendCity(full=false){
+ if(!duo.online||!duo.host||!initialized)return;
+ const v=cars.map(c=>[...wirePose(c),c.type,c.paint,round(c.v*10),round(c.hp),+!!c.auto+2*!!c.cop+4*!!c.station+8*!!c.armored+16*!!c.braking+32*!!c.boosting+64*!!c.disabled,c.intent||0]);
+ const guards=officers.map(o=>[...wirePose(o),cityId(o.car),+!!o.onFoot,+!!o.aim,round(o.stunned*10),o.hp,round(o.walk*10),o.skin]);
+ const h=airUnit;
+ const air=h?[...wirePose(h),round(h.y*100),+h.tracking,h.mark?[h.mark.x,h.mark.z,h.mark.left]:null]:null;
+ netSend({t:'world',v,guards,air,law:[heat,evade,arrest,lawSlot],seats:duo.seats,clock:climate.elapsed});
+ // Send appearance only on join and occasional refresh. Every motion packet is a complete roster.
+ const clothes=full||duo.tick%60===0;
+ const people=walkers.map(p=>{
+  const row=[...wirePose(p),round(p.walk*10),round(p.down*100),round((p.dead||0)*100),p.health??2];
+  if(clothes)row.push(p.color,p.skin,p.hair);
+  return row;
+ });
+ netSend({t:'ped',people});
+}
+function aimReplica(entity,row,instant=false){
+ const x=row[1]/100,z=row[2]/100,a=row[3]/1000;
+ if(!validXZ(x,z)||!Number.isFinite(a))return;
+ if(instant||entity.x===undefined||dist(entity,{x,z})>12)Object.assign(entity,{x,z,a});
+ entity.sync={x,z,a};
+}
+function atPose(row){return Array.isArray(row)&&row.slice(0,4).length===4&&row.slice(0,4).every(Number.isFinite)&&validXZ(row[1]/100,row[2]/100)}
+function readPeople(m){
+ if(!Array.isArray(m.people)||m.people.length>400)return;
+ const old=new Map(walkers.map(w=>[w.netId,w])),next=[];
+ for(const a of m.people){
+  if(!atPose(a)||![8,11].includes(a.length)||!a.slice(4,8).every(Number.isFinite)||!a.slice(8).every(c=>typeof c==='string'&&/^[0-9a-f]{6}$/i.test(c)))continue;
+  const w=old.get(a[0])||{netId:a[0],phase:a[0]%20};
+  aimReplica(w,a);
+  if(a.length===11||!w.color)Object.assign(w,{color:a[8]||'e9f0fc',skin:a[9]||'f1ba94',hair:a[10]||'312544'});
+  Object.assign(w,{walk:a[4]/10,down:a[5]/100,dead:a[6]/100,health:a[7]});
+  next.push(w);
+ }
+ walkers=next;
+}
+function validSeats(rows){
+ return Array.isArray(rows)&&rows.length<=4&&rows.every(r=>Array.isArray(r)&&r.length>=2&&r.length<=5&&Number.isInteger(r[0])&&r.slice(1).every(slotOK));
+}
+function readCity(m){
+ if(!visitorCity||!Array.isArray(m.v)||m.v.length>260||!Array.isArray(m.guards)||m.guards.length>30||
+  !Array.isArray(m.law)||m.law.length!==4||!m.law.every(Number.isFinite)||!validSeats(m.seats))return;
+ const prev=heat;
+ heat=crewIndex(m.law[0],6,0);evade=clamp(m.law[1]);arrest=clamp(m.law[2]);lawSlot=crewIndex(m.law[3],4,0);
+ if(prev>heat)toast(heat?'追缉降至  '+heat+' ★':'已摆脱追缉',heat===4?'装甲车仍在追缉':heat?'继续甩开巡逻车':'巡逻车停止搜索');
+ if(Number.isFinite(m.clock))remoteClock=m.clock;
+ const old=new Map(cars.map(c=>[cityId(c),c])),next=[starter];
+ if(trial)next.push(trial.c);
+ if(redCar){redCar.netId=-11-duo.slot;next.push(redCar)}
+ for(const a of m.v){
+  if(!atPose(a)||a.length!==10||!a.every(Number.isFinite))continue;
+  const [id,,,,type,paint,v,hp,flags,intent]=a;
+  if(id===-duo.slot-1||id===-duo.slot-11||id===-duo.slot-21||crewIndex(type,models.length)<0||crewIndex(paint,paints.length)<0)continue;
+  const c=old.get(id)||{netId:id,side:0,steer:0};
+  next.push(c);
+  if(c===player.car&&!passenger())continue;
+  const team=m.seats.some(s=>s[0]===id);
+  aimReplica(c,a,!visitorCity.seen||mode!=='play'||!!(flags&2)&&!heat||!team&&!(flags&3));
+  Object.assign(c,{type,paint,v:v/10,hp,auto:!!(flags&1),cop:!!(flags&2),station:!!(flags&4),armored:!!(flags&8),
+   braking:!!(flags&16),boosting:!!(flags&32),disabled:flags&64?1:0,intent});
+  if(type>=5)c.name=models[type];
+ }
+ cars=next;police=cars.filter(c=>c.cop&&!c.station);
+ prestigeCars.splice(0,prestigeCars.length,...cars.filter(c=>c.type>=5&&cityId(c)>0));
+ const guards=new Map(officers.map(o=>[o.netId,o]));officers=[];
+ for(const a of m.guards){
+  if(!atPose(a)||a.length!==11||!a.slice(0,10).every(Number.isFinite))continue;
+  const c=findCityCar(a[4]);if(!c)continue;
+  const o=guards.get(a[0])||{netId:a[0],officer:true,phase:0,hair:'241f33',color:'29508a'};
+  aimReplica(o,a);c.officer=o;
+  Object.assign(o,{car:c,station:c.station,onFoot:!!a[5],aim:!!a[6],stunned:a[7]/10,hp:a[8],walk:a[9]/10,skin:a[10]==='d88453'?a[10]:'f0ae71'});
+  officers.push(o);
+ }
+ if(heat===5&&atPose(m.air)&&Number.isFinite(m.air[4])){
+  const h=airUnit||(airUnit={}),lock=m.air[6];
+  aimReplica(h,m.air);h.y=m.air[4]/100;h.tracking=!!m.air[5];
+  h.mark=Array.isArray(lock)&&lock.length===3&&lock.every(Number.isFinite)?{x:lock[0],z:lock[1],left:lock[2]}:null;
+ }else airUnit=null;
+ if(!visitorCity.seen&&!player.car&&!room&&cars.some(c=>c!==starter&&dist(c,starter)<4.8)){
+  const nearby=dist(player,starter)<5;
+  for(const dz of [10,23,-12,34,-26,45,-36]){
+   const spot={...starter,z:starter.z+dz};
+   if(!freeRoadSpot(spot,starter))continue;
+   if(nearby){
+    const beside=at(spot.x-2.2*cos(spot.a),spot.z-2.2*sin(spot.a));
+    if(!freeRoadSpot(beside,null))continue;
+    Object.assign(player,beside);
+   }
+   starter.z=spot.z;break;
+  }
+ }
+ visitorCity.seen=true;
+ applySeats(m.seats);
+}
+function followCity(dt){
+ const k=1-Math.exp(-dt*17);
+ const smooth=c=>{
+  const q=c.sync;if(!q)return;
+  c.x=mix(c.x,q.x,k);c.z=mix(c.z,q.z,k);c.a+=wrap(q.a-c.a)*k;
+ };
+ remoteClock+=dt;
+ for(const c of cars)if(c!==player.car||passenger())smooth(c);
+ for(const p of walkers){smooth(p);p.phase+=dt*8*p.walk;if(!player.car&&!p.down&&dist(player,p)<.73)separatePeople(player,p,.73)}
+ for(const o of officers){smooth(o);o.phase+=dt*9*o.walk}
+ if(airUnit)smooth(airUnit);
+}
+function backgroundCity(elapsed){
+ // The host can keep the team moving while checking the map or visiting a shop.
+ for(let left=elapsed;left>0;left-=1/48){
+  const dt=min(left,1/48);crimeCD-=dt;hitCD-=dt;climate.elapsed+=dt;
+  traffic(dt);if(heat)updatePolice(dt);
+ }
+}
+function lawTarget(){
+ if(!duo.online)return focus();
+ const id=seatOf(lawSlot)?.[1]??lawSlot;
+ if(id&&outside(duo.peers.get(id)))return findCityCar(seatOf(id)?.[0])||duo.peers.get(id);
+ if(!room&&mode==='play')return focus();
+ for(const [slot,p] of duo.peers)if(outside(p)&&p.active)return findCityCar(seatOf(slot)?.[0])||p;
+ return focus();
+}
+function lawVehicle(){
+ const target=lawTarget();
+ return target===focus()?player.car:target.type>=0&&target.netId!=null?target:null;
+}
+function lawVictim(){
+ const f=lawTarget();
+ return f===focus()&&!passenger()?0:seatCar(f)?.[1]??f.slot??0;
+}
+function policeDamage(n){
+ const id=duo.online?lawVictim():0;
+ if(!id){damage(n);return}
+ hitCD=.71;toSlot(id,{t:'harm',n});
+}
+function arrestTarget(){
+ const id=duo.online?lawVictim():0;
+ if(!id){busted('被警员截停');return}
+ toSlot(id,{t:'caught'});releaseRider(id);heat=arrest=evade=0;clearPolice();
+ if(duo.run)endDuoTask('队员被截停，行动中止');
+}
+function remoteAct(id,fn){
+ const prev=actingSlot;actingSlot=id;
+ try{fn()}finally{actingSlot=prev}
+}
+function reportImpact(kind,v,power){
+ if(!netGuest())return false;
+ netSend({t:'impact',kind,id:cityId(v),power});
+ return true;
+}
+function sharedCarHit(v,power){
+ if(reportImpact('car',v,power))return;
+ v.wait=3;
+ if(v.cop){
+  policeCrime();
+  if(!v.station&&!v.disabled&&(v.hp-=power*23)<=0){v.disabled=8;v.v=0;toast('拦截车辆暂时停驶')}
+ }
+}
+function shotTrace(a,end,color){
+ if(!duo.online)return;
+ netSend({t:'shot',a:[a[0],a[1],a[2]],end:[end[0],end[1],end[2]],color});
+}
+function handleCityPacket(m,from){
+ if(m.t==='round'){
+  const id=duo.host?from:m.slot;
+  if(!duo.ids.includes(id)||!validXZ(m.x,m.z)||![m.a,m.range].every(Number.isFinite)||m.range<0||m.range>100)return true;
+  const seat=seatOf(id);
+  if(seat&&seat[1]===id)return true;
+  if(duo.host)netSend({t:'round',slot:id,x:m.x,z:m.z,a:m.a,grenade:!!m.grenade,range:m.range},id);
+  if(mode==='play'&&!room&&ordnance.length<50)ordnance.push({visual:true,x:m.x,z:m.z,a:m.a,range:m.range,grenade:!!m.grenade,
+   source:seat?findCityCar(seat[0]):null,startY:1.52,y:1.52,age:0,d:0,burst:0,stopped:false});
+  return true;
+ }
+ if(m.t==='shot'){
+  if(![m.a,m.end].every(v=>Array.isArray(v)&&v.length===3&&v.every(Number.isFinite))||!/^([a-f0-9]{6})$/i.test(m.color))return true;
+  if(duo.host)netSend({t:'shot',a:m.a,end:m.end,color:m.color},from);
+  if(!room&&mode==='play')effects.push(Object.assign(m.a,{end:m.end,col:m.color,life:.13,width:.054}));
+  return true;
+ }
+ if(duo.host){
+  const p=duo.peers.get(from);
+  if(m.t==='door'&&Number.isInteger(m.cid)){seatRequest(from,m.cid);return true}
+  if(m.t==='release'){releaseRider(from);return true}
+  if(m.t==='incident'&&outside(p)){
+   remoteAct(from,()=>m.cop?policeCrime():crime(crewIndex(m.level,6,1)||1,true));return true;
+  }
+  if(m.t==='impact'&&outside(p)&&Number.isFinite(m.power)){
+   const v=(m.kind==='car'?cars:m.kind==='guard'?officers:walkers).find(o=>cityId(o)===m.id);
+   if(v&&dist(v,p)<140)remoteAct(from,()=>{
+    const power=clamp(m.power,0,12);
+    if(m.kind==='guard')hitOfficer(v,power);
+    else if(m.kind==='car')sharedCarHit(v,power);
+    else if(m.kind==='walker')strikeCivilian(v,power);
+   });
+   return true;
+  }
+  if(m.t==='blast'&&seatOf(from)?.[1]!==from&&outside(p)&&validXZ(m.x,m.z)&&dist(p,m)<130){
+   remoteAct(from,()=>burstRound({x:m.x,z:m.z,grenade:m.grenade===true,y:1,shared:true}));
+   return true;
+  }
+ }else{
+  switch(m.t){
+   case 'world':readCity(m);return true;
+   case 'ped':readPeople(m);return true;
+   case 'seats':if(validSeats(m.rows))applySeats(m.rows);return true;
+   case 'doorFail':duo.rideWait=0;if(typeof m.note==='string')toast(m.note.slice(0,24));return true;
+   case 'harm':if(!room&&hitCD<=0&&Number.isFinite(m.n))damage(clamp(m.n,0,15));return true;
+   case 'caught':busted('被警员截停');return true;
+   case 'bill':if(validXZ(m.x,m.z)&&Number.isInteger(m.amount)&&m.amount>=8&&m.amount<=36)bills.push({x:m.x,z:m.z,amount:m.amount,born:time});return true;
+  }
+ }
+ return false;
+}
+
+</script>
+<script>
+'use strict';
+// A squad uses one ordered route. Each foot assignment is tied to a roster position, not a network slot.
+const raids=[
+ {name:'双钥金库',gift:'duo',prize:4800,stars:2,brief:'分头站上新港金库的感应圈，保持 2 秒。拿到筹码后甩开追兵，在旧城会合。',steps:[
+  {kind:'sync',zones:[[-660,-32],[-660,-20],[-642,-32],[-642,-20]],hint:'步行站上自己的金库感应圈',hold:2,alarm:2},
+  {kind:'end',at:[-192,128],hint:'全队在旧城会合'}]},
+ {name:'南港劫货',gift:'cargo',prize:5700,stars:3,brief:'在南港各自取一箱货。全员搭乘同一辆车到西山转运，再甩开追兵去北湾交货。',steps:[
+  {kind:'collect',zones:[[-128,166],[-106,192],[-160,192],[-128,211]],hint:'下车取走负责的货箱'},
+  {kind:'ride',at:[-192,64],hint:'全员同车驶入西山转运点',alarm:3},
+  {kind:'end',at:[-64,-128],hint:'北湾街口交货'}]},
+ {name:'星荟珠宝劫案',gift:'gem',prize:6500,stars:3,brief:'到星荟中心同时关闭警报器，分头带走珠宝。120 秒内甩开追兵，在海岸碰面。',steps:[
+  {kind:'sync',zones:[[0,-28],[0,-42],[26,0],[40,0]],hint:'下车同步关闭警报器',hold:2.5},
+  {kind:'collect',zones:[[64,-32],[64,-14],[26,-64],[42,-64]],hint:'分头拿取珠宝箱',alarm:3,clock:120},
+  {kind:'end',at:[192,64],hint:'在椰风海岸会合'}]},
+ {name:'天际桥运钞线',gift:'bridge',prize:8200,stars:4,brief:'全队同车在新港接走运钞箱。四星追缉下，90 秒内穿过桥中段和东出口，再脱逃交箱。',steps:[
+  {kind:'ride',at:[-640,0],hint:'全员同车接走运钞箱',alarm:4,clock:90},
+  {kind:'ride',at:[-448,0],hint:'同车通过天际桥中段',driveBy:true},
+  {kind:'ride',at:[-316,0],hint:'同车驶出跨海高架',driveBy:true,clock:0},
+  {kind:'end',at:[-128,-128],hint:'全队会合交箱'}]}
+];
+const currentRaid=()=>raids[duo.run?.choice??duo.chosen];
+const raidStep=()=>currentRaid().steps[duo.run.phase];
+function duoGoal(id=duo.slot){
+ const step=raidStep(),slot=duo.ids.indexOf(id);
+ return step.zones?point(step.zones[max(0,slot)],4):point(step.at,step.driveBy?18:13);
+}
+function crewOnBoard(){return duo.seats.some(s=>s.length===duo.ids.length+1)}
 function duoHint(){
- const r=duo.run;
- if(r.phase)return heat?'摆脱追缉 · 返回旧城':'两人在旧城黄圈内会合';
- if(r.hold>0)return '双钥同步  '+min(100,round(r.hold*50))+'%';
- return player.car?'前往新港金库，下车站位':dist(player,duoGoal())<=4?'保持站位，等待队友':'步行站上自己的黄圈';
+ const r=duo.run,s=raidStep();
+ if(s.kind==='end'&&heat)return '甩开追缉，再到黄圈集合';
+ if(r.hold>.03)return '全队同步  '+min(100,round(r.hold*100/(s.hold||1)))+'%';
+ if(s.kind==='collect'&&r.taken.includes(duo.slot))return '已拿到  ·  等队友  '+r.taken.length+' / '+duo.ids.length;
+ if(s.kind==='ride'&&!crewOnBoard())return touch?'全员上同一辆车 · 靠近点乘车':'全员同车 · 靠近按 F 搭乘';
+ return s.hint;
 }
-function startDuoTask(id){
- duo.run={id,phase:0,hold:0};duo.pending=0;waypoint=null;
- teamUI();banner('双钥金库','在新港金库各自站进黄圈，保持 2 秒',3);sendPose();
+function drawMembers(){
+ const list=$('crewMembers');list.replaceChildren();
+ for(const id of duo.ids){
+  const me=id===duo.slot,p=me?localPose():duo.peers.get(id),seat=seatOf(id);
+  const el=document.createElement('div'),nick=document.createElement('strong'),info=document.createElement('span');
+  nick.style.color=crewColors[id];nick.textContent=crewName(id)+(me?' · 我':'');
+  info.textContent=duo.pending?duo.ready.includes(id)?'已就绪':'待确认':!p?'加入中':p.room>=0?'室内':seat?seat[1]===id?'驾驶 · '+(seat.length-1)+' 人':'搭乘 '+(seat[1]+1)+' 号车':!p.active?'待命':me?'步行':round(dist(focus(),p))+' m';
+  el.append(nick,info);list.append(el);
+ }
 }
-function endDuoTask(reason,notifyPeer=true){
- const id=duo.run?.id||duo.pending;
- if(!id)return;
- if(notifyPeer)netSend({t:'stop',id});
- duo.pending=0;duo.run=null;teamUI();netNote(reason);
- if(initialized)toast(reason,'已恢复原委托');
+function drawTeamMenu(){
+ const spec=currentRaid(),busy=!!(duo.run||duo.pending);
+ $('crewCount').textContent='小队  '+duo.ids.length+' / '+(lobby?4:2);
+ $('crewCode').textContent=lobby?.code||'手动直连';
+ $('crewShare').hidden=!duo.host||!lobby||duo.ids.length>=4||busy;
+ $('raidName').textContent=spec.name;
+ $('raidReward').textContent='每人 '+cash(spec.prize)+'  ·  '+'★'.repeat(spec.stars);
+ $('prevRaid').disabled=$('nextRaid').disabled=!duo.host||busy;
+ $('netInfo').textContent=duo.run?duoHint():spec.brief+rewardHint(spec.gift);
+ $('netJob').textContent=duo.run?'取消行动':duo.pending?duo.host?'撤回邀请':duo.ready.includes(duo.slot)?'取消就绪':'接受邀请':duo.host?'发起行动':'等待队长发起';
+ $('netJob').disabled=!busy&&!duo.host;
+ $('netPlay').textContent=duo.run?'继续行动':'一起漫游';
+ drawMembers();
+}
+function chooseRaid(dir){
+ if(!duo.host||duo.run||duo.pending)return;
+ duo.chosen=(duo.chosen+dir+raids.length)%raids.length;
+ netSend({t:'choice',choice:duo.chosen});drawTeamMenu();
 }
 function teamAction(){
  if(!duo.online)return;
  if(duo.run||duo.host&&duo.pending){endDuoTask('行动已取消');return}
  if(room||trial){netNote('请先离开室内或结束试驾');return}
  if(duo.host){
-  duo.pending=Date.now();netSend({t:'invite',id:duo.pending});netNote('已邀请队友，请等待对方接受。');teamUI();
+  duo.pending=Date.now();duo.ready=[0];netSend({t:'invite',id:duo.pending,choice:duo.chosen});
+  netNote('邀请已发出。全员就绪后自动开始。');teamUI();
  }else if(duo.pending){
-  const id=duo.pending;begin();startDuoTask(id);netSend({t:'accept',id});
+  sendPose();netSend({t:'accept',id:duo.pending,ready:!duo.ready.includes(duo.slot)});
  }
 }
-function escapeTogether(){
- duo.run.phase=1;duo.run.hold=0;duo.run.awaiting=0;duo.run.voted=false;raiseAlarm(2);sendPose();
- banner('双钥同步成功','甩开追缉，一起返回旧城会合');
+function startDuoTask(id){
+ duo.run={id,choice:duo.chosen,phase:0,hold:0,taken:[],left:0};
+ duo.pending=0;duo.ready=[];waypoint=null;
+ if(mode!=='play')begin();
+ teamUI();banner(currentRaid().name,duoHint(),2.6);sendPose();
+}
+function endDuoTask(reason,notifyPeer=true){
+ const id=duo.run?.id||duo.pending;if(!id)return;
+ if(notifyPeer)netSend({t:'stop',id});
+ duo.pending=0;duo.run=null;duo.ready=[];teamUI();netNote(reason);
+ if(initialized)toast(reason,'已恢复原委托');
 }
 function duoPrize(){
- const gift=rewardGear('duo');duo.run=null;save.cash+=4800;persist();teamUI();sound('win');
- banner('双钥金库完成  +$4,800',gift||'已恢复单人委托，可继续双人漫游');sendPose();
+ const spec=currentRaid(),gift=rewardGear(spec.gift);
+ duo.run=null;save.cash+=spec.prize;persist();teamUI();sound('win');
+ banner(spec.name+'完成  +'+cash(spec.prize),gift||'全队撤离成功');sendPose();
 }
-function handleTeam(m){
- if(!Number.isSafeInteger(m.id)||m.id<=0||!duo.online)return;
+function raidStatus(r){
+ return {t:'progress',id:r.id,phase:r.phase,hold:r.hold,taken:r.taken,left:r.left,stars:heat};
+}
+function advanceRaid(dt){
+ const r=duo.run;if(!r||!duo.host)return;
+ if(r.left>0&&(r.left-=dt)<=0){endDuoTask('行动超时');return}
+ const s=raidStep(),players=duo.ids.map(id=>id?duo.peers.get(id):localPose());
+ const valid=(p,i)=>p&&(!i||outside(p))&&p.active&&p.room<0&&p.run===r.id&&p.phase===r.phase;
+ const inCircle=(p,i)=>{const g=duoGoal(duo.ids[i]);return valid(p,i)&&dist(g,p)<=g.r};
+ const together=players.every(valid);
+ let done=false;
+ if(s.kind==='collect'){
+  players.forEach((p,i)=>{
+   const id=duo.ids[i];
+   if(inCircle(p,i)&&p.type<0&&!r.taken.includes(id))r.taken.push(id);
+  });
+  done=together&&r.taken.length===duo.ids.length;
+ }else if(s.kind==='ride'){
+  const driver=duo.seats.find(row=>row.length===duo.ids.length+1)?.[1];
+  const i=duo.ids.indexOf(driver);
+  done=together&&i>=0&&inCircle(players[i],i)&&players.every(p=>p.type>=0);
+ }else{
+  const ready=together&&players.every(inCircle)&&(s.kind==='sync'?players.every(p=>p.type<0):!heat);
+  r.hold=ready?r.hold+dt:0;done=r.hold>=(s.hold||1);
+ }
+ if(done){
+  if(s.kind==='end'){
+   netSend({t:'prize',id:r.id,phase:r.phase});duoPrize();return;
+  }
+  if(s.clock!==undefined)r.left=s.clock;
+  if(s.alarm)raiseAlarm(s.alarm);
+  r.phase++;r.hold=0;r.taken=[];waypoint=null;
+  banner(currentRaid().name,duoHint(),2.3);sound('gate');sendPose();
+ }
+ if(done||duo.tick%3===0)netSend(raidStatus(r));
+}
+function handleTeam(m,from){
  const r=duo.run;
- if(m.t==='invite'&&!duo.host&&!r&&!duo.pending){
-  duo.pending=m.id;teamUI();netNote('队长邀请你参加「双钥金库」');
-  toast('收到双人行动邀请',touch?'暂停 → 双人联机 → 接受':'按 O 查看并接受',6);return;
+ if(m.t==='stop'&&m.id>0&&m.id===(r?.id||duo.pending)){
+  endDuoTask('队友已取消行动',duo.host);return;
  }
- if(m.t==='accept'&&duo.host&&duo.pending===m.id){
-  if(room||trial){endDuoTask('队长暂时无法参加');return}
-  if(!initialized||mode==='network')begin();
-  startDuoTask(m.id);return;
+ if(duo.host){
+  if(m.t!=='accept'||!duo.pending||m.id!==duo.pending)return;
+  duo.ready=duo.ready.filter(id=>id!==from);
+  if(m.ready===true)duo.ready.push(from);
+  netSend({t:'ready',id:m.id,ids:duo.ready});teamUI();
+  if(duo.ready.length===duo.ids.length){
+   if(room||trial||[...duo.peers.values()].some(p=>p.room>=0||p.loan)){endDuoTask('请全员回到街上再发起');return}
+   netSend({t:'start',id:m.id});startDuoTask(m.id);
+  }
+  return;
  }
- if(m.t==='stop'&&m.id===(r?.id||duo.pending)){endDuoTask('队友已结束行动',false);return}
- if(!r||m.id!==r.id||m.phase!==r.phase)return;
- // Require an explicit ready vote so both clients advance together despite network jitter.
- if(m.t==='check'&&!duo.host&&!room&&!trial&&mode==='play'&&r.hold>.22){
-  r.voted=true;netSend({t:'ready',id:r.id,phase:r.phase});return
+ if(m.t==='choice'&&!r&&!duo.pending){duo.chosen=crewIndex(m.choice,raids.length,0);teamUI();return}
+ if(!Number.isSafeInteger(m.id)||m.id<=0)return;
+ if(m.t==='invite'&&!r&&!duo.pending){
+  duo.chosen=crewIndex(m.choice,raids.length,0);duo.pending=m.id;duo.ready=[0];teamUI();
+  netNote('队长邀请你参加「'+currentRaid().name+'」');
+  toast('收到行动邀请',touch?'点左上角「邀请」':'按 O 查看并接受',6);return;
  }
- if(m.t==='ready'&&duo.host&&r.awaiting&&r.hold>.22){
-  netSend({t:'advance',id:r.id,phase:r.phase});
- }else if(m.t!=='advance'||duo.host||!r.voted)return;
- if(r.phase)duoPrize();else escapeTogether();
-}
-function duoTick(dt){
- const p=duo.peer,v=duo.sprite,r=duo.run;
- if(!p||!v)return;
- const k=1-Math.exp(-dt*14);
- Object.assign(v,{x:mix(v.x,p.x,k),z:mix(v.z,p.z,k),a:v.a+wrap(p.a-v.a)*k,phase:v.phase+dt*10*p.walk,
-  walk:p.walk,jump:p.jump,look:p.look,vest:p.vest,gun:p.gun,aim:p.aim,type:p.type,paint:p.paint});
- if(!r||room||trial||p.run!==r.id||p.phase!==r.phase||p.room!==-1||!p.active||performance.now()-p.at>1700){
-  if(r)r.hold=0;return
+ if(m.id===duo.pending){
+  if(m.t==='ready'&&Array.isArray(m.ids)){duo.ready=m.ids.filter(slotOK);teamUI();return}
+  if(m.t==='start'&&duo.ready.includes(duo.slot)){startDuoTask(m.id);return}
  }
- const g=duoGoal(),other=r.phase?g:duoPoints[duo.host?1:0];
- const ready=dist(focus(),g)<=g.r&&dist(p,other)<=other.r&&(r.phase?!heat&&!p.heat:!player.car&&p.type<0);
- r.hold=ready?r.hold+dt:0;
- if(!r.hold){r.awaiting=0;return}
- if(!duo.host||r.hold<(r.phase?1:2))return;
- if(!r.awaiting||performance.now()-r.awaiting>550){
-  r.awaiting=performance.now();netSend({t:'check',id:r.id,phase:r.phase});
+ if(!r||r.id!==m.id)return;
+ if(m.t==='prize'&&r.phase===m.phase&&raidStep().kind==='end'){duoPrize();return}
+ if(m.t!=='progress'||![r.phase,r.phase+1].includes(m.phase)||!currentRaid().steps[m.phase]||
+  !Array.isArray(m.taken)||!Number.isFinite(m.hold)||!Number.isFinite(m.left))return;
+ const changed=r.phase!==m.phase;
+ Object.assign(r,{phase:m.phase,hold:m.hold,taken:m.taken.filter(slotOK),left:m.left});
+ if(changed){
+  heat=crewIndex(m.stars,6,heat);waypoint=null;
+  banner(currentRaid().name,duoHint(),2.3);sound('gate');teamUI();sendPose();
  }
 }
 
@@ -5707,10 +6557,22 @@ weapons.push(
  {name:'闪焰手雷',price:950,color:'ffbe54',reach:18,delay:1.04,power:4,fx:'tap',ammo:4,limit:12,refill:180,info:'沿抛物线投出，延时爆炸。首次附 4 枚，装备后可补给。'},
  {name:'彗星 RPG',price:3600,color:'ff796e',reach:94,delay:1.37,power:7,fx:'spread',ammo:3,limit:9,refill:420,info:'火箭弹飞行后在碰撞处爆炸。首次附 3 发，装备后可补给。'}
 );
+// Append-only slots keep every original save, shop purchase and mission reward valid.
+weapons.push(
+ {name:'星芒重手枪',price:650,color:'ffd96f',reach:58,delay:.39,power:2,fx:'pistol',info:'单发威力更高，射速较慢。驾驶位可用。'},
+ {name:'潮汐冲锋枪',price:980,color:'6bdfff',reach:32,delay:.063,power:1,fx:'rapid',info:'近距离高速连射。驾驶位可用。'},
+ {name:'雷雨霰弹枪',price:1580,color:'ff906a',reach:29,delay:.46,power:3,fx:'spread',spread:true,info:'宽幅散射，适合近距离多个目标。'},
+ {name:'星云连发步枪',price:2150,color:'be98ff',reach:77,delay:.41,power:1,fx:'pulse',burst:3,info:'每次开火连续射击三次，换枪可中断。'},
+ {name:'赤潮轻机枪',price:2900,color:'ff678c',reach:69,delay:.132,power:2,fx:'rapid',info:'持续火力强，按住射击键可连续开火。'},
+ {name:'苍穹狙击枪',price:3950,color:'79ffe2',reach:134,delay:1.26,power:9,fx:'rail',info:'远距离高威力，射击后需要更长时间恢复。'}
+);
+const gunKeys=['1','2','3','4','5','6','7','8','9','0','-','=','[',']'];
+const gunKinds=['手枪','冲锋枪','霰弹枪','步枪','步枪','狙击枪','投掷','发射器','手枪','冲锋枪','霰弹枪','步枪','机枪','狙击枪'];
+const canDriveFire=i=>gunKinds[i]==='手枪'||gunKinds[i]==='冲锋枪';
 const vestItem={name:'防弹衣',color:'82bcff',price:450,vest:true,info:'穿上后护甲恢复到 100 点，优先抵挡约四分之三的步行伤害。'};
 save.vest=Number.isFinite(save.vest)?clamp(save.vest,0,100):0;
 save.rounds={6:clamp(floor(+save.rounds?.[6]||0),0,12),7:clamp(floor(+save.rounds?.[7]||0),0,9)};
-const drops={0:1,2:2,3:3,4:4,11:5,12:6,13:7,15:3,16:6,duo:7};
+const drops={0:1,2:2,3:3,4:4,11:5,12:6,13:7,15:3,16:6,duo:7,cargo:4,gem:5,bridge:6};
 save.claimed=Array.isArray(save.claimed)?save.claimed:[];
 function rewardHint(id){
  if(!drops[id]||save.claimed.includes(id))return '';
@@ -5756,8 +6618,8 @@ function armoryBuy(item,i){
 }
 function armoryStat(p,i){
  if(p.vest)return '护甲  '+save.vest+' / 100';
- const line=p.ammo?'弹药 '+save.rounds[i]+' / '+p.limit:'射程 '+p.reach+' m　·　'+(1/p.delay).toFixed(1)+' 发/秒';
- return line+'　·　键位 '+(i+1);
+ const line=p.ammo?'弹药 '+save.rounds[i]+' / '+p.limit:'射程 '+p.reach+' m　·　'+(p.burst?'三连发':(1/p.delay).toFixed(1)+' 发/秒');
+ return line+'　·　键位 '+gunKeys[i];
 }
 let ordnance=[];
 function launchRound(slot,w){
@@ -5766,20 +6628,25 @@ function launchRound(slot,w){
   fireCD=.65;return;
  }
  save.rounds[slot]--;persist();
- const a=player.a,grenade=slot===6;
- const ray=p=>abs(wrap(dir(player,p)-a))<.096;
+ const a=player.a,grenade=slot===6,src=gunSource();
+ const ray=p=>abs(wrap(dir(src,p)-a))<.096;
  const target=[...cars,...officers.filter(o=>o.onFoot&&!o.stunned),...walkers.filter(p=>!p.dead)]
-  .filter(p=>dist(player,p)<w.reach&&ray(p)&&cleanSight(player,p,null,p)).sort((a,b)=>dist(player,a)-dist(player,b))[0];
- const range=grenade?clamp(target?dist(player,target):w.reach,3,w.reach):w.reach;
- ordnance.push({x:player.x,z:player.z,a,startY:player.jump+1.52,y:1.52,age:0,d:0,grenade,range,burst:0,stopped:false});
+  .filter(p=>p!==player.car&&dist(src,p)<w.reach&&ray(p)&&cleanSight(src,p,player.car,p)).sort((a,b)=>dist(src,a)-dist(src,b))[0];
+ const range=grenade?clamp(target?dist(src,target):w.reach,3,w.reach):w.reach;
+ ordnance.push({x:src.x,z:src.z,source:player.car,a,startY:player.jump+1.52,y:1.52,age:0,d:0,grenade,range,burst:0,stopped:false});
+ if(duo.online)netSend({t:'round',x:src.x,z:src.z,a,grenade,range});
  sound(w.fx);
 }
 function burstRound(r){
  const rad=r.grenade?6.6:8.3,clear=p=>dist(r,p)<rad&&cleanSight(r,p,null,p);
- r.burst=.46;shake=.28;
+ r.burst=.46;
+ if(r.visual)return;
+ shake=.28;
  sparks(r.x,r.y,r.z,'ff8c43',32);sparks(r.x,r.y,r.z,'ffde76',20);
  sound('hit');sound('spread');
- // The sending player only affects their own simulation. No peer can submit damage or target IDs.
+ if(netGuest()){
+  netSend({t:'blast',x:r.x,z:r.z,grenade:!!r.grenade});
+ }else{
  let cops=false;
  for(const v of cars){
   if(!clear(v))continue;
@@ -5795,8 +6662,10 @@ function burstRound(r){
  }
  if(cops)policeCrime();
  for(const p of walkers)if(!p.dead&&clear(p))strikeCivilian(p,3);
+ }
+ if(r.shared)return;
  if(mission===3&&!freeExplore()&&!duo.run)for(const d of drones)if(d.hp&&clear(d)){d.hp=0;stage++}
- if(clear(focus())&&hitCD<=0)damage(Math.ceil((r.grenade?35:53)*(1-dist(r,focus())/rad)));
+ if(!passenger()&&clear(focus())&&hitCD<=0)damage(Math.ceil((r.grenade?35:53)*(1-dist(r,focus())/rad)));
 }
 function stepOrdnance(dt){
  for(const r of ordnance){
@@ -5811,7 +6680,7 @@ function stepOrdnance(dt){
    const p={x,z};
    const wall=solidsAt(x,z).some(b=>b.h>r.y&&insideSolid(b,x,z,.15))||water.some(b=>insideSolid(b,x,z,.1));
    if(!wall){r.x=x;r.z=z}
-   r.stopped=wall||r.d>=r.range||r.y<1.8&&cars.some(c=>carContact(c,p,.16))||
+   r.stopped=wall||r.d>=r.range||r.y<1.8&&cars.some(c=>c!==r.source&&carContact(c,p,.16))||
     !r.grenade&&(officers.some(o=>o.onFoot&&!o.stunned&&dist(o,p)<.64)||walkers.some(o=>!o.dead&&dist(o,p)<.6));
   }
   if(r.grenade){
@@ -6002,7 +6871,7 @@ document.addEventListener('mousemove',e=>{
 addEventListener('mouseup',e=>{if(e.button===0)mouseFire=false});
 function state(next){
  if(next==='guide')from=mode;
- mode=next;prev=performance.now();
+ mode=next;prev=performance.now();updateSquadKey();$('gunTray').hidden=true;volley=null;
  $('titleWide').hidden=!touch||mode!=='menu';
  $('network').hidden=mode!=='network';
  const title=mode==='menu'||mode==='network'&&!initialized||mode==='guide'&&from==='menu';
@@ -6018,8 +6887,8 @@ function state(next){
  $('explore').hidden=!!room||!!trial||!!duo.run;
  $('hideMission').textContent=mission===5?'选择委托':save.exploring?'恢复委托':'隐藏委托';
  $('netPause').hidden=!!trial;
- $('retry').hidden=!!duo.run||freeExplore()||!!room||!!trial;
- $('recover').hidden=!!room||!!trial;
+ $('retry').hidden=duo.online||!!duo.run||freeExplore()||!!room||!!trial;
+ $('recover').hidden=!!room||!!trial||passenger();
  $('openMap').hidden=!!trial;
  $('openMap').textContent=room?'室内导览':'城市地图';
  keys.clear();padPresses.clear();finger=null;mouseFire=lookHold=camBack=false;
@@ -6087,9 +6956,10 @@ function action(k){
  if(k==='Tab'||k==='KeyX')cycleGun();
  if(k==='KeyZ')cycleGun(-1);
  if(k==='KeyG'){if(lastGun!==save.gun)switchGun(lastGun);else cycleGun(-1)}
- if(/^(Digit|Numpad)[1-8]$/.test(k))switchGun(Number(k.slice(-1))-1);
+ const gunKey=/^(Digit|Numpad)[0-9]$/.test(k)?k.slice(-1):({Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']'})[k];
+ if(gunKey)switchGun(gunKeys.indexOf(gunKey));
  if(k==='KeyH'&&player.car)sound('horn');
- if(k==='KeyJ'&&!player.car)fire();
+ if(k==='KeyJ')fire();
  if(k==='KeyL')camBack=true;
 }
 addEventListener('keydown',e=>{
@@ -6142,11 +7012,12 @@ addEventListener('blur',()=>{if(mode==='play')state('pause')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')state('pause')});
 hud.addEventListener('pointerdown',e=>{
  if(mode!=='play')return;
+ if(!$('gunTray').hidden){$('gunTray').hidden=true;return}
  const pos=gamePoint(e);
  if(!room&&!trial&&healthTap&&abs(pos.x-healthTap.x)<80*sc&&abs(pos.y-healthTap.y)<17*sc&&e.pointerType!=='mouse'){useKit();return}
  if(e.pointerType==='mouse'){ 
   captureMouse();
-  if(e.button===0&&!room&&!player.car){mouseFire=true;fire()}
+  if(e.button===0&&!room&&!trial){mouseFire=true;fire()}
   return;
  }
  if(!room&&!trial&&mini&&hypot(pos.x-mini.x,pos.y-mini.y)<mini.r+10){state('map');return}
@@ -6180,16 +7051,45 @@ function padGroup(b){
  }else if(['KeyW','KeyA','KeyS','KeyD'].includes(key))return 'walk';
  return '';
 }
-function liftPad(id){
+function openGunTray(){
+ if(room||trial||mode!=='play')return;
+ const list=$('gunList');list.replaceChildren();
+ $('gunTrayLabel').textContent=driverOnly()?'驾驶位 · 手枪和冲锋枪':passenger()?'乘客 · 所有已拥有武器':'步行 · 所有已拥有武器';
+ for(const id of [...save.gear].sort((a,b)=>a-b)){
+  const w=weapons[id];if(!w||driverOnly()&&!canDriveFire(id))continue;
+  const btn=document.createElement('button'),sub=document.createElement('small');
+  btn.textContent=w.name;btn.dataset.gun=id;btn.style.setProperty('--tone','#'+w.color);
+  btn.setAttribute('aria-pressed',String(handGun()===id));
+  sub.textContent=w.ammo?'剩余 '+save.rounds[id]:gunKinds[id];
+  btn.append(sub);list.append(btn);
+  btn.onclick=()=>{$('gunTray').hidden=true;if(mode==='play'&&!room&&!trial)switchGun(id)};
+ }
+ $('gunTray').hidden=false;
+}
+$('closeTray').onclick=()=>$('gunTray').hidden=true;
+function liftPad(id,release=false){
  const press=padPresses.get(id);
  if(!press)return;
  padPresses.delete(id);
+ if(press.timer){
+  clearTimeout(press.timer);
+  if(release&&!press.opened&&mode==='play'&&!room&&!trial){$('gunTray').hidden=true;cycleGun()}
+ }
  if(![...padPresses.values()].some(p=>p.b===press.b))press.b.classList.remove('down');
  if(![...padPresses.values()].some(p=>p.key===press.key))keys.delete(press.key);
 }
 function pressPad(id,b){
- const key=b.dataset.key==='KeyJ'&&(player.car||room)?'KeyR':b.dataset.key;
- padPresses.set(id,{b,key});b.classList.add('down');
+ const key=b.id==='carFire'?'KeyJ':passenger()&&b.id==='brake'?'KeyM':passenger()&&b.id==='attack'?'KeyC':b.dataset.key==='KeyJ'&&(player.car||room)?'KeyR':b.dataset.key;
+ if(key==='KeyM'&&passenger()){state('map');return}
+ const press={b,key};padPresses.set(id,press);b.classList.add('down');
+ if(b.id==='switchGun'){
+  press.timer=setTimeout(()=>{
+   if(padPresses.get(id)!==press)return;
+   press.opened=true;openGunTray();
+  },370);
+  return;
+ }
+ $('gunTray').hidden=true;
  keys.add(key);action(key);
 }
 for(const b of document.querySelectorAll('#pad button')){
@@ -6197,15 +7097,19 @@ for(const b of document.querySelectorAll('#pad button')){
   if(mode!=='play')return;
   e.preventDefault();b.setPointerCapture(e.pointerId);
   pressPad(e.pointerId,b);
+  if(b.id==='carFire'&&padPresses.has(e.pointerId))padPresses.get(e.pointerId).aim=gamePoint(e);
  });
  b.addEventListener('pointermove',e=>{
-  const id=e.pointerId,group=padGroup(b);
+  const id=e.pointerId,group=padGroup(b),press=padPresses.get(id);
+  if(press?.aim&&mode==='play'){
+   const pos=gamePoint(e);turnLook((pos.x-press.aim.x)*2.1,pos.y-press.aim.y);press.aim=pos;return;
+  }
   if(!group||mode!=='play'||!padPresses.has(id))return;
   const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('#pad button');
   if(!target||target===padPresses.get(id).b||padGroup(target)!==group)return;
   liftPad(id);pressPad(id,target);
  });
- for(const type of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(type,e=>liftPad(e.pointerId));
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(type,e=>liftPad(e.pointerId,type==='pointerup'));
 }
 function frame(now){
  const dt=clamp((now-prev)/1000,0,.11);prev=now;
