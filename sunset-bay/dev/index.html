@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#18132f">
-<title>落日湾 · SUNSET BAY DEV 8.0 · 开发测试版</title>
+<title>落日湾 · SUNSET BAY DEV 8.1 · 开发测试版</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -478,6 +478,7 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
 #squadKey.notice{background:#ffde5d;color:#18152d}
 .mobile #pad.riding :is(#arrows button,#sprint){display:none}
 .mobile #pad.riding #actions{display:contents}
+.mobile #pad.riding #takeWheel{position:absolute;bottom:var(--edge);left:calc(var(--edge) + var(--s)*1.5 + 8px);width:calc(var(--s)*1.65);pointer-events:auto;color:#12243a;background:#8af9e9;box-shadow:inset 0 0 0 2px #d1fff7aa,inset 0 -4px #0f7d7759}
 .mobile #pad.riding #actions button{position:absolute;bottom:var(--edge);height:var(--s);width:calc(var(--s)*1.5);pointer-events:auto}
 .mobile #pad.riding #actions #interact{left:var(--edge);bottom:var(--edge);color:#ffdc6b}
 .mobile #pad.riding #actions #attack{left:auto;right:var(--edge);bottom:var(--edge)}
@@ -534,6 +535,17 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
 
 #pad #carFire{pointer-events:auto;position:absolute;bottom:calc(var(--edge) + var(--step));right:calc(var(--edge) + 2 * var(--step));width:var(--s);color:#ffc99a;background:#702b36da}
 #pad #carFire.down{color:#1f1520;background:#ffb669}
+.mobile #pad #reloadKey{position:absolute;pointer-events:auto;right:calc(var(--edge) + 2 * var(--step));bottom:calc(var(--edge) + var(--step));width:var(--s);color:#affff6;background:#174956e8}
+.mobile #pad #reloadKey.loading{color:#18132f;background:#ffdb56}
+.mobile #pad:not(.driving) #reloadKey:not([hidden])~#enterShop{right:calc(var(--edge) + 3 * var(--step))}
+@container (orientation:portrait){
+ .mobile #pad.driving #reloadKey{right:calc(var(--edge) + 3 * var(--step))}
+}
+@container (orientation:landscape){
+ .mobile #pad.driving #reloadKey{right:calc(var(--edge) + 4 * var(--s) + 21px);width:calc(1.16 * var(--s))}
+ .mobile #pad.riding #reloadKey{right:calc(var(--edge) + 3.06 * var(--s) + 14px)}
+ .mobile #pad.driving #reloadKey:not([hidden])~#enterShop{left:calc(var(--edge) + 2.84 * var(--s) + 14px);right:auto}
+}
 @container (orientation:landscape){
  .mobile #pad.driving :is(#switchGun,#carFire){right:calc(var(--edge) + 2.84 * var(--s) + 14px);width:calc(1.16 * var(--s))}
  .mobile #pad.driving #enterShop{right:calc(var(--edge) + 4 * var(--s) + 21px)}
@@ -762,7 +774,15 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
 #chairGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #chairGrid button{min-height:60px;white-space:pre-line;font-weight:800;color:#9cf4eb;border:1px solid #75dfdf80}
 #chairGrid button:disabled{color:#8e9bb4;border-color:#63768f;background:#1a2539}
-#chairGrid button.mine{background:#ffcf65;color:#241e37}
+#chairGrid button.filled{background:#3388ef;color:#fff;border-color:#94caff}
+#chairGrid button.mine{background:#ffda50;color:#241e37;border-color:#fff0a1}
+#seatMini{--box:clamp(17px,2.35cqmin,28px);position:absolute;z-index:3;right:var(--seat-right,155px);bottom:var(--seat-bottom,20px);display:grid;grid-template-columns:repeat(2,var(--box));gap:5px;filter:drop-shadow(0 2px 3px #0e112bb3)}
+.mobile #seatMini{--box:clamp(22px,6.5cqmin,30px)}
+#seatMini button{width:var(--box);height:var(--box);min-width:0;padding:0;touch-action:manipulation;opacity:1;border:2px solid #e6f0ffde;border-radius:4px;background:#121a3466;box-shadow:0 0 0 1px #10172de6}
+#seatMini button.mine{background:#ffda50;border-color:#ffe993}
+#seatMini button.filled{background:#3388ef;border-color:#83beff}
+#seatMini button:enabled:active{background:#8fffee}
+#seatMini[hidden]{display:none}
 #chairNote{font-size:13px;color:#c3d6e0;text-align:center;margin:10px 0 0}
 
 .mobile #viewKey{width:53px;min-width:0;padding:0 2px;font-size:12px}
@@ -786,7 +806,7 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
 <body>
 <div id="bounds"><div id="playfield">
 <section id="devPanel" hidden>
-<header><div><small>SUNSET BAY　/　DEV 8.0</small><h2>开发测试面板</h2></div><button id="devClose">返回游戏</button></header>
+<header><div><small>SUNSET BAY　/　DEV 8.1</small><h2>开发测试面板</h2></div><button id="devClose">返回游戏</button></header>
 <p id="devStats"></p><div id="devGrid"></div>
 <p>F2 打开或收起。手机可从暂停菜单进入。此版本独立保存，联机时仅显示运行状态。</p></section>
 <canvas id="screen" aria-label="落日湾三维游戏场景"></canvas>
@@ -803,7 +823,7 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
     <button class="btn" id="guide"><svg viewBox="0 0 20 16"><path fill-rule="evenodd" d="M3 2h14v2h2v4h1v6h-2v1h-3v-1h-2v-2H7v2H5v1H2v-1H0V8h1V4h2zm1 3v2H2v2h2v2h2V9h2V7H6V5zm8 2v2h2V7zm3-2v2h2V5z"/></svg>操作指南</button>
    </div>
   </div>
-  <div class="edition">DEV 8.0　/　独立测试存档</div>
+  <div class="edition">DEV 8.1　/　独立测试存档</div>
 </div>
 <button id="devStart">开发面板 · F2</button><button id="titleWide" hidden>横屏优先</button>
 <nav id="quick">
@@ -813,6 +833,7 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
 <button id="pause" aria-label="暂停" class="icon" hidden><svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button>
 <aside id="reconnectBar" hidden><span id="reconnectText" role="status"></span><button id="cancelReconnect">取消重连</button></aside>
 <button id="seatKey" hidden>换座</button>
+<div id="seatMini" hidden role="group" aria-label="车内座位，左上是驾驶位"><button></button><button></button><button></button><button></button></div>
 <section id="chairs" hidden aria-label="车内选座"><header>车内选座 <button id="chairClose" aria-label="关闭选座">×</button></header>
 <div id="chairGrid"><button></button><button></button><button></button><button></button></div><p id="chairNote"></p></section>
 <button id="viewKey" hidden aria-label="切换第一与第三人称">视角</button>
@@ -822,8 +843,10 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
  <div id="arrows">
  <button id="forward" data-key="KeyW">▲</button><button data-key="KeyA">◀</button><button id="backward" data-key="KeyS">▼</button><button data-key="KeyD">▶</button>
  </div>
+ <button data-key="KeyH" id="takeWheel" hidden aria-label="接手驾驶">接手</button>
  <button data-key="KeyJ" id="carFire" hidden aria-label="车内射击，按住滑动瞄准">射击</button>
  <button data-key="Tab" id="switchGun" aria-label="切换武器">换枪</button>
+ <button data-key="KeyR" id="reloadKey" hidden aria-label="换弹">换弹</button>
  <button data-key="KeyB" id="enterShop" hidden>进店</button>
  <div id="actions">
  <button data-key="KeyF" id="interact">上车</button><button data-key="Space" id="brake">跳跃</button><button data-key="ShiftLeft" id="sprint">冲刺</button><button data-key="KeyJ" id="attack" aria-label="射击，按住滑动瞄准">脉冲</button>
@@ -935,16 +958,16 @@ body.inspect #playfield > :is(#screen,#motorPage){--dash:clamp(346px,35cqw,550px
    <div><h3>步行</h3>
     <p><kbd>W A S D</kbd> 移动</p><p><kbd>Shift</kbd> 奔跑</p>
     <p><kbd>空格</kbd> 跳跃</p><p><kbd>F</kbd> 靠近车辆上车</p>
-    <p><kbd>J</kbd> 射击</p><p><kbd>数字键</kbd> 切换武器</p><p><kbd>Z / X</kbd> 上一把 / 下一把</p>
+    <p><kbd>J</kbd> 射击　<kbd>R</kbd> 换弹</p><p><kbd>数字键</kbd> 切换武器</p><p><kbd>Z / X</kbd> 上一把 / 下一把</p>
    </div>
    <div><h3>驾驶</h3>
     <p><kbd>W / S</kbd> 油门 / 刹车倒车</p><p><kbd>A / D</kbd> 左右转向</p>
     <p><kbd>空格</kbd> 手刹漂移</p><p><kbd>Shift</kbd> 无限氮气</p>
-    <p><kbd>F</kbd> 减速后下车</p><p><kbd>B</kbd> 进店或进厂</p><p><kbd>Y</kbd> 车内选座</p><p><kbd>J</kbd> 车内射击</p>
+    <p><kbd>F</kbd> 减速后下车</p><p><kbd>B</kbd> 进店或进厂</p><p><kbd>Y</kbd> 车内选座</p><p><kbd>H</kbd> 接手空驾驶位</p><p><kbd>J</kbd> 车内射击</p>
    </div>
   </div>
-  <p class="phoneGuide">手机横屏时，左手按住方向键左右滑动，右手可在油门、刹车和氮气键之间滑动。车内按住射击键滑动瞄准。点换枪切换，长按打开武器栏。点「换座」选择空位，点「视角」切换人称，点小地图选地点。点左上角暂停，可切换横屏模式或创建四人房间。</p>
-  <div class="common"><b>M</b> 地图与赚钱任务　<b>C</b> 第一 / 第三人称　<b>Q E</b> 转动镜头　<b>Esc</b> 暂停<br>移动鼠标转动视角，左键或 J 开火。驾驶位可用手枪和冲锋枪，其他座位可用全部已购武器。G 切回上把，Tab 和滚轮循环切换。<br>快捷键 1–9、0、-、=、[、] 对应枪械店图标。<br>走进店门或按 B 进店，靠近店员按 F 交谈，B 离店。4S 店和车库按 F 看车。<br>试驾时按 F 还车。买车、改装和车漆保存在当前浏览器。<br>支线「云端航线」可搭电梯上楼，按 F 登机。W S 前进后退，A D 转向，空格上升，Shift 下降。<br>多人联机选择「联机赛车」，全员确认后发车。<br>在室外按 N 切换时段，T 切换天气。暂停菜单可调整湿路倒影。<br><b>K</b> 隐藏或恢复委托，自由探索期间单人任务暂停。<br><b>O</b> 多人联机，队友停车后按 F 乘车，停车后再按 F 下车<br>　<b>U</b> 使用急救包　<b>F</b> 处理橙色随机事件<br>地图「双城」接新主线，「支线」接单，「住处」查看藏身点。<br>完成指定任务可获武器。枪械店提供 14 种武器和防弹衣，点「新到 6」查看新款。<br>击杀路人一星警告，连续击杀逐星上升。袭警至少二星。<br>二星开火，三星多车追捕，四星增派装甲车，五星空中拦截。<br>甩开直升机降至四星，甩开装甲车降至三星。三星及以下可直接脱逃。<br>路人有概率掉落绿色钞票，步行或开车靠近可拾取。</div>
+  <p class="phoneGuide">手机横屏时，左手按住方向键左右滑动，右手可在油门、刹车和氮气键之间滑动。车内按住射击键滑动瞄准。点「换弹」补满弹匣，点换枪切换武器，长按打开武器栏。右下角黄色是自己，蓝色是队友。点空框换座，司机下车后点「接手」直接驾驶。点「视角」切换人称，点小地图选地点。点左上角暂停，可切换横屏模式或创建四人房间。</p>
+  <div class="common"><b>M</b> 地图与赚钱任务　<b>C</b> 第一 / 第三人称　<b>Q E</b> 转动镜头　<b>Esc</b> 暂停<br>移动鼠标转动视角，左键或 J 开火，按 R 换弹，打空后自动换弹。驾驶位可用手枪和冲锋枪，其他座位可用全部已购武器。G 切回上把，Tab 和滚轮循环切换。<br>快捷键 1–9、0、-、=、[、] 对应枪械店图标。<br>走进店门或按 B 进店，靠近店员按 F 交谈，B 离店。4S 店和车库按 F 看车。<br>试驾时按 F 还车。买车、改装和车漆保存在当前浏览器。<br>支线「云端航线」可搭电梯上楼，按 F 登机。W S 前进后退，A D 转向，空格上升，Shift 下降。<br>多人联机选择「联机赛车」，全员确认后发车。<br>在室外按 N 切换时段，T 切换天气。暂停菜单可调整湿路倒影。<br><b>K</b> 隐藏或恢复委托，自由探索期间单人任务暂停。<br><b>O</b> 多人联机，队友停车后按 F 乘车，停车后再按 F 下车<br>　<b>U</b> 使用急救包　<b>F</b> 处理橙色随机事件<br>地图「双城」接新主线，「支线」接单，「住处」查看藏身点。<br>完成指定任务可获武器。枪械店提供 14 种武器和防弹衣，点「新到 6」查看新款。<br>击杀路人一星警告，连续击杀逐星上升。袭警至少二星。<br>二星开火，三星多车追捕，四星增派装甲车，五星空中拦截。<br>甩开直升机降至四星，甩开装甲车降至三星。三星及以下可直接脱逃。<br>路人有概率掉落绿色钞票，步行或开车靠近可拾取。</div>
   <button id="helpBack" class="btn primary">返 回</button>
  </section>
  <section id="paused" class="card" hidden>
@@ -2715,6 +2738,7 @@ function traffic(dt){
 }
 function simulate(dt){
  time+=dt;camFree-=dt;hitCD-=dt;crimeCD-=dt;fireCD-=dt;flash=max(0,flash-dt);shake=max(0,shake-dt);
+ tickReload(dt);
  const orbit=+has('KeyE')-has('KeyQ');
  if(orbit){camYaw+=orbit*dt*2.6;camFree=1.4}
  if(room){moveInside(dt);duoTick(dt);return}
@@ -2988,7 +3012,7 @@ function switchGun(id){
  if(driverOnly()&&!canDriveFire(id)){toast('驾驶位仅限手枪和冲锋枪','副驾驶和后排可用重武器');return}
  if(!weapons[id])return;
  if(!save.gear.includes(id)){toast('尚未解锁 · '+weapons[id].name,'在城市地图中选择枪械店导航');return}
- if(id!==save.gun)lastGun=save.gun;
+ if(id!==save.gun){lastGun=save.gun;reloadState=null}
  volley=null;save.gun=id;persist();sound('tap');
  toast(gunKeys[id]+'  /  '+weapons[id].name,driverOnly()?'驾驶位  ·  随车射击':weapons[id].ammo?'剩余弹药 '+save.rounds[id]:'射程 '+weapons[id].reach+' 米',1.3);
 }
@@ -3043,8 +3067,12 @@ function updateTrigger(){
  else if(has('KeyJ')||mouseFire)fire();
 }
 function fire(followUp=false){
- if(room||trial||skyTrip||fatal||racing()||fireCD>0)return;
+ if(room||trial||skyTrip||fatal||racing()||reloadState||fireCD>0)return;
  const slot=handGun(),src=gunSource(),w=weapons[slot],a=wrap(camYaw+(camBack?Math.PI:0)),spread=slot===2||!!w.spread;
+ if(magSize[slot]&&(slot!==7||save.rounds[7]>0)){
+  if(!loaded[slot]){reloadGun(false);return}
+  loaded[slot]--;
+ }
  if(player.car)camFree=max(camFree,1.3);
  if(w.burst){
   if(!followUp||!volley)volley={slot,seat:player.car,left:w.burst};
@@ -3200,6 +3228,9 @@ function fitHud(){
  hud.width=round(W*dpr);hud.height=round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
  sc=clamp(min(W/1240,H/740),.72,1.55);
  if(W<600)sc=.67;
+ const edge=(W/sc<780?14:25)*sc,controls=touch?max(105,min(W,H)*.312):0;
+ $('seatMini').style.setProperty('--seat-right',round(edge+(touch?0:175*sc))+'px');
+ $('seatMini').style.setProperty('--seat-bottom',round(touch?controls+3:edge+2*sc)+'px');
  for(const id of ['pause','squadKey','viewKey','seatKey'])$(id).style.setProperty('--hud-inset',round((W/sc<780?14:25)*sc)+'px');
 }
 function text2(g,str,x,y,size,col=white,align='left',bold=800,shadow=2,font='"Microsoft YaHei","PingFang SC",sans-serif'){
@@ -3342,6 +3373,15 @@ function marker(g,goal,colour,radar){
 }
 function drawHUD(){
  seatUI();
+ if(touch){
+  const button=$('reloadKey');
+  button.hidden=!!(room||trial||skyTrip||fatal||racing())||!magSize[handGun()];
+  if(!button.hidden){
+   const label=reloadState?'装填':'换弹';
+   if(button.textContent!==label)button.textContent=label;
+   button.classList.toggle('loading',!!reloadState);
+  }
+ }
  if(fatal)return;
  if(room){roomHUD();return}
  if(skyTrip){skyHUD();return}
@@ -3411,7 +3451,7 @@ function drawHUD(){
  let lineY=hiddenTask?(waypoint?54:15):timer||c&&bend(c,waypoint||f)?.d<65?133:95;
  if(duo.online&&!racing()){
   const row=seatOf(duo.slot);
-  const info=duo.pending?(touch?'队伍  ·  收到邀请':'O  ·  收到行动邀请'):row?(passenger()?seatNames[seatNo()]+'  ·  ':'驾驶  ·  ')+rowCount(row)+' / 4 人':duo.ids.length+' 人在线';
+  const info=duo.pending?(touch?'队伍  ·  收到邀请':'O  ·  收到行动邀请'):row?'同车 '+rowCount(row)+' / 4 人':duo.ids.length+' 人在线';
   text2(g,info,5,lineY,15,teamColor);
   let pos=14+info.length*13;
   for(const [id,other] of duo.peers){
@@ -3454,7 +3494,8 @@ function drawHUD(){
    text2(g,trial?'F  还车    Esc  暂停':hiddenTask?'M  地图    K  委托    O  联机    P  暂停':'M  地图    K  隐藏委托    O  联机    P  暂停',mx+r+16,h-margin+1,14,white,'left',800);
  }
  if(c){
-  g.save();g.translate(w-margin,h-margin-padH);
+  const seatsWidth=touch&&!trial&&!racing()?2*clamp(min(W,H)*.065,22,30)+14:0;
+  g.save();g.translate(w-margin-seatsWidth/sc,h-margin-padH);
   text2(g,(passenger()?'搭乘 · ':c.personal?'私家车 · ':c.type>=5&&!trial?'临时车 · ':'')+models[c.type],0,-88,17,gold,'right');
   text2(g,Math.abs(round(c.v*3.6))+'',-64,-50,54,white,'right','italic 1000',3.5,'Consolas,Arial,sans-serif');
   text2(g,'KM/H',0,-43,17,white,'right',900);
@@ -3465,17 +3506,14 @@ function drawHUD(){
    for(let j=0;j<20;j++)rect(g,-141+j*7,-110,5,5,j<rev*20?j<15?aqua:j<18?gold:red:'#211934ba');
   }
   pill(g,-141,-24,139,26,c.boosting?'#45efec':'#181731df');
-  text2(g,passenger()?'乘客 · 停车下车':c.boosting?'∞  氮气加速':'N₂O   ∞   无限',-72,-11,16,c.boosting?navy:aqua,'center',900,0);
+  text2(g,canTakeWheel()?(touch?'可接手驾驶':'H · 接手驾驶'):passenger()?'乘客 · 停车下车':c.boosting?'∞  氮气加速':'N₂O   ∞   无限',-72,-11,16,c.boosting?navy:aqua,'center',900,0);
   g.restore();
   if(!trial&&!racing()){
    const slot=handGun(),weapon=weapons[slot],col='#'+weapon.color;
-   const seat=seatOf(duo.slot),where=seatNames[seatNo()];
-   const label=where+(!touch?'  Y 换座':'')+' · '+weapon.name+(weapon.ammo?' ×'+save.rounds[slot]:'');
-   const slim=touch&&W>H,wy=slim?h-38:touch?h-padH-22:h-margin-46;
-   if(!touch||W>H||h>600){
-    const len=slim?190:286;
-    pill(g,w/2-len/2,wy-16,len,32,'#16142eee');
-    text2(g,label,w/2,wy,slim?15:16,col,'center',850,0);
+   if(player.aim||reloadState){
+    const y=h*.5+36;
+    text2(g,magLabel(slot),w/2,y,15,reloadState?gold:white,'center',850,2);
+    if(reloadState)rect(g,w/2-34,y+12,68*(1-reloadState.left/reloadTime[slot]),2,gold);
    }
    if(player.aim||firstPerson||camFree>.25&&time>1){
     const x=w*.5,y=h*.5;
@@ -3487,9 +3525,10 @@ function drawHUD(){
   g.save();g.translate(w-margin,h-margin-padH);
   const weapon=weapons[save.gun];
   if(!touch)text2(g,'磁带   '+save.items.length+' / '+loot.length,0,-74,16,gold,'right');
-  pill(g,-156,-59,156,32,'#16142ee8');drawIcon(g,'gun',-134,-42,1.75,'#'+weapon.color);
-  text2(g,gunKeys[save.gun]+'  '+weapon.name+(weapon.ammo?' ×'+save.rounds[save.gun]:''),-12,-42,15,'#'+weapon.color,'right',800,0);
-  text2(g,touch?'长按换枪 · 快速选择':'Z X / 滚轮换枪   ·   G 切回',0,-10,14,white,'right',800);
+  pill(g,-203,-59,203,32,'#16142ee8');drawIcon(g,'gun',-182,-42,1.75,'#'+weapon.color);
+  text2(g,gunKeys[save.gun]+'  '+weapon.name+'  '+magLabel(save.gun),-12,-42,15,reloadState?gold:'#'+weapon.color,'right',800,0);
+  if(reloadState)rect(g,-193,-32,183*(1-reloadState.left/reloadTime[save.gun]),2,gold);
+  text2(g,touch?'长按换枪 · 快速选择':'R 换弹  ·  滚轮换枪  ·  G 切回',0,-10,14,white,'right',800);
   if(player.aim||firstPerson){
    const cx=w*.5-(w-margin),cy=h*.5-(h-margin-padH),c='#'+weapon.color;
    for(const s of [-1,1]){rect(g,cx+s*10-3,cy-1,6,2,c);rect(g,cx-1,cy+s*10-3,2,6,c)}
@@ -3515,7 +3554,7 @@ function drawHUD(){
  }else if(!c&&near&&drivingFriend(near)){tip=drivingFriend(near)[1]==null?'F  坐上驾驶位':touch?'点乘车，搭乘队友座驾':'F   搭乘'+crewName(drivingFriend(near)[1])+'的车'}
  else if(!c&&near){tip=touch?'点击上车':'F   上车  ·  '+(near.personal?'私家车 ':'')+models[near.type]}
  else if(!duo.run&&mission===3&&f&&dist(f,p)<weapons[save.gun].reach)tip=c?'减速后下车':touch?'对准无人机，按射击':'面向无人机，按住 J 自动瞄准';
- else if(!hiddenTask&&time<22&&!touch&&!small)tip=c?'W 油门  ·  S 刹车  ·  A D 转向  ·  Shift 加速':'W A S D 移动  ·  Shift 奔跑  ·  F 上车';
+ else if(!c&&!hiddenTask&&time<22&&!touch&&!small)tip='W A S D 移动  ·  Shift 奔跑  ·  F 上车';
  if(arrest>.02){tip=c?'即将被截停，迅速驶离':'即将被截停，冲刺避开警员';extra=''}
  if(!racing()&&!hiddenTask&&!tip&&!touch&&!small&&!heat&&time<40)tip='按 M 查找店铺和委托';
  if(!racing()&&tip&&(!touch||!small||shop||actionName))message(g,w/2,h-(touch&&small?padH+103:touch?45:56),tip,extra);
@@ -5650,7 +5689,7 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 'use strict';
 // MQTT messages are non-retained. Each browser only subscribes to its random
 // inbox and, as owner, one particular room's discovery topic.
-const BAY_TOPIC='sunset-bay/80dev/',BAY_BROKER='wss://broker.emqx.io:8084/mqtt';
+const BAY_TOPIC='sunset-bay/81dev/',BAY_BROKER='wss://broker.emqx.io:8084/mqtt';
 const bayDelay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let relayBus=null,relayHint='';
 function relayAddress(raw){
@@ -5730,7 +5769,7 @@ class BayBroker{
      };
      ws.onerror=failed;ws.onclose=failed;
     }else{
-     const c=connection=this.mqtt=new Paho.Client(BAY_BROKER,'sb80'+this.id);
+     const c=connection=this.mqtt=new Paho.Client(BAY_BROKER,'sb81'+this.id);
      c.onConnectionLost=failed;
      c.onMessageArrived=m=>{
       if(!current()||m.retained||m.payloadBytes.length>180000)return;
@@ -5866,7 +5905,7 @@ function prepareLanKit(){
    const hash=await crypto.subtle.digest('SHA-256',page);
    if(bayBase64(new Uint8Array(hash))!==digest)throw Error();
    const url=URL.createObjectURL(new Blob([bayBytes(start),page,bayBytes(end)],{type:'application/zip'}));
-   const a=document.createElement('a');a.href=url;a.download='SunsetBay-8.0-LAN.zip';a.click();
+   const a=document.createElement('a');a.href=url;a.download='SunsetBay-8.1-LAN.zip';a.click();
    setTimeout(()=>URL.revokeObjectURL(url),20000);
    netNote('解压后运行 npm run relay，用同一 Wi-Fi 打开终端显示的地址。');
   }catch{netNote('下载未成功，请刷新页面后重试。')}
@@ -5905,11 +5944,27 @@ async function bayZip(data,undo){
  for(const chunk of pieces){out.set(chunk,n);n+=chunk.length}
  return out;
 }
+// Independent, absolute transforms, so a dropped update never blocks the next one.
+function motionRow(p,seq){
+ const flags=+p.aim|p.fall<<1|p.flying<<2|p.vest<<3|p.active<<4|p.boost<<5|p.brake<<6|p.loan<<7;
+ return [seq,p.slot,round(p.x*100),round(p.z*100),round(p.a*1000),round(p.v*100),round(p.walk*100),round(p.jump*100),flags,
+  p.gun,p.look,round(p.sky*100),p.type,p.paint,p.hp,p.heat,p.room,p.run,p.phase,p.cid,round(p.body*100),
+  p.special?.map((v,i)=>round(v*(i===2?1000:100)))||null,p.parked.map((v,i)=>i===2?round(v*1000):i<2||i===5?round(v*100):v)];
+}
+function parseMotion(r){
+ if(!Array.isArray(r)||r.length!==23||!r.slice(0,21).every(Number.isFinite)||!slotOK(r[1])||
+   !Array.isArray(r[22])||r[22].length!==6||!r[22].every(Number.isFinite)||
+   r[21]!==null&&(!Array.isArray(r[21])||r[21].length!==3||!r[21].every(Number.isFinite)))return;
+ const [motion,slot,x,z,a,v,walk,jump,f,gun,look,sky,type,paint,hp,heat,room,run,phase,cid,body,s,b]=r;
+ return {t:'move',motion,slot,x:x/100,z:z/100,a:a/1000,v:v/100,walk:walk/100,jump:jump/100,gun,look,sky:sky/100,type,paint,hp,heat,room,run,phase,cid,body:body/100,
+  aim:!!(f&1),fall:!!(f&2),flying:!!(f&4),vest:!!(f&8),active:!!(f&16),boost:!!(f&32),brake:!!(f&64),loan:!!(f&128),
+  special:s&&[s[0]/100,s[1]/100,s[2]/1000],parked:[b[0]/100,b[1]/100,b[2]/1000,b[3],b[4],b[5]/100]};
+}
 class BayLink{
  constructor(peer,remote,pub){
   this.peer=peer;this.remote=remote;this.readyState='connecting';
   this.owner=peer.claim;this.direct=false;this.seq=0;this.next=1;
-  this.motionSeq=0;this.receivedMotion=new Map();this.probed=0;this.revision=0;
+  this.latest=new Map();this.lastMotion=-Infinity;this.motionSeq=0;this.receivedMotion=new Map();this.probed=0;this.revision=0;
   this.upgradeFrames=[];this.frames=new Map();this.queue=[];this.pending=new Map();
   this.write=this.read=Promise.resolve();this.bus=peer.bus;this.candidates=[];
   this.session=peer.s;
@@ -5924,10 +5979,11 @@ class BayLink{
  async encode(data,hello){
   const key=await this.key;
   let bytes=bayEncoder.encode(JSON.stringify(data));
-  const compressed=this.zip&&this.canZip&&bytes.length>1000;
+  const compressed=data.k!=='motion'&&this.zip&&this.canZip&&bytes.length>1000;
   if(compressed)bytes=await bayZip(bytes,false);
   const out={t:'packet',code:this.peer.code,zip:!!compressed};
   if(hello)out.pub=this.peer.pub;
+  if(data.k==='motion')out.motion=true;
   if(key){
    const iv=crypto.getRandomValues(new Uint8Array(12));out.iv=bayBase64(iv);
    const extra=bayEncoder.encode(this.bus.id+this.remote+out.code);
@@ -5944,7 +6000,7 @@ class BayLink{
   this.write=this.write.then(()=>this.encode(data,hello)).catch(()=>{});
  }
  receive(msg){
-  this.read=this.read.then(async()=>{
+  const decode=async()=>{
    if(!this.current||typeof msg.body!=='string'||msg.body.length>170000)return;
    const key=await this.key;
    let bytes=bayBytes(msg.body);
@@ -5957,6 +6013,7 @@ class BayLink{
    if(msg.zip)bytes=await bayZip(bytes,true);
    const data=JSON.parse(bayDecoder.decode(bytes));
    if(!this.current||!data)return;
+   if(msg.motion){if(data.k==='motion')this.readMotion(data.rows);return}
    if(data.k==='join'&&this.owner&&this.readyState==='connecting'){
     const tag=await seatDigest(data.ticket);
     if(!this.current||!tag)return;
@@ -5967,35 +6024,77 @@ class BayLink{
    }else if(data.k==='close')this.close(false);
    else if(data.k==='data')this.accept(data);
    else if(data.k==='rtc')await this.signal(data);
-  }).catch(()=>{});
+  };
+  if(msg.motion){
+   if(msg.body?.length<=4800&&!msg.zip)decode().catch(()=>{});
+  }else this.read=this.read.then(decode).catch(()=>{});
  }
  attach(tag){
   clearTimeout(this.guard);this.readyState='open';
   if(!connectCrew(this,this,tag)){setTimeout(()=>this.close(),400);return false}
   $('roomInput').value='';updateRelay();return true;
  }
+ sendMotion(p){
+  if(this.readyState!=='open')return;
+  const row=motionRow(p,++this.motionSeq);
+  if(this.direct&&this.fast?.readyState==='open'){
+   if(this.fast.bufferedAmount>3600)return;
+   try{this.fast.send(JSON.stringify(row));return}catch{}
+  }
+  // Keep only the newest sample per player while the relay is busy.
+  this.latest.set(p.slot,row);
+  if(!this.motionTimer&&!this.writingMotion){
+   const gap=(this.bus.address?12:42)-(performance.now()-this.lastMotion);
+   this.motionTimer=setTimeout(()=>this.flushMotion(),max(this.bus.address?1:4,gap));
+  }
+ }
+ flushMotion(){
+  this.motionTimer=0;
+  if(!this.current||!this.latest.size)return;
+  const rows=[...this.latest.values()];this.latest.clear();
+  if(this.bufferedAmount>42000)return;
+  this.lastMotion=performance.now();
+  const data={k:'motion',rows};
+  if(this.direct&&this.data?.readyState==='open'){
+   try{this.data.send(JSON.stringify(data));return}catch{this.relayOnly()}
+  }
+  this.writingMotion=true;
+  this.encode(data,false).catch(()=>{}).finally(()=>{
+   this.writingMotion=false;
+   if(this.current&&this.latest.size&&!this.motionTimer){
+    this.motionTimer=setTimeout(()=>this.flushMotion(),max(1,(this.bus.address?12:42)-(performance.now()-this.lastMotion)));
+   }
+  });
+ }
+ readMotion(rows){
+  if(!this.current||!Array.isArray(rows)||rows.length>(this.owner?1:4))return;
+  for(const row of rows){
+   const p=parseMotion(row);
+   if(p)receiveDuo(this,p);
+  }
+ }
  send(text){
   if(this.readyState!=='open')return;
   const item=JSON.parse(text);
-  // Ephemeral transforms have their own unordered, non-retransmitted channel.
-  // Never send seats, mission state or awards over it.
-  if(this.direct&&this.fast?.readyState==='open'&&item.t==='move'&&!item.reliable){
-   if(this.fast.bufferedAmount>6000)return;
-   try{this.fast.send(JSON.stringify([++this.motionSeq,text]));return}catch{}
+  if(item.t==='move'){
+   if(!item.reliable){this.sendMotion(item);return}
+   // Reliable pre-door poses keep their order in the control stream.
+   this.latest.delete(item.slot);
+   item.motion=++this.motionSeq;text=JSON.stringify(item);
   }
   if(this.direct&&this.data?.readyState==='open'){
    this.flush();
    try{this.data.send(JSON.stringify({seq:++this.seq,list:[text]}));return}
    catch{this.seq--;this.relayOnly()}
   }
-  // Coalesce superseded poses while the game is on the broker.
-  if(['move','world','ped','progress'].includes(item.t)){
+  // City snapshots can be superseded, door events and rewards cannot.
+  if(['world','ped','progress'].includes(item.t)){
    const key=item.t+(item.slot??'');
    const i=this.pending.get(key);
    if(i!==undefined)this.queue[i]=null;
    this.pending.set(key,this.queue.length);
    this.queue.push(text);
-   if(!this.batch)this.batch=setTimeout(()=>this.flush(),this.bus.address?8:28);
+   if(!this.batch)this.batch=setTimeout(()=>this.flush(),this.bus.address?5:15);
   }else{
    this.queue.push(text);
    if(['bye','handoff','moved','deny','welcome','prize','start','stop','seats','finish','invite','accept','ready','raceGate','chair','door','harm','cue'].includes(item.t))this.flush();
@@ -6044,7 +6143,7 @@ class BayLink{
  async negotiate(){
   try{
    const pc=this.createRTC();if(!pc)return;
-   this.useRTC(pc.createDataChannel('sunset80',{ordered:true}));
+   this.useRTC(pc.createDataChannel('sunset81',{ordered:true}));
    this.useMotion(pc.createDataChannel('position',{ordered:false,maxRetransmits:0}));
    await pc.setLocalDescription(await pc.createOffer());
    if(this.current)this.wire({k:'rtc',desc:pc.localDescription.toJSON()});
@@ -6071,10 +6170,7 @@ class BayLink{
   channel.onmessage=e=>{
    if(!this.current||!this.direct||typeof e.data!=='string'||e.data.length>1900)return;
    try{
-    const [seq,text]=JSON.parse(e.data),m=JSON.parse(text);
-    if(m.t!=='move'||!slotOK(m.slot)||!Number.isSafeInteger(seq)||seq<=(this.receivedMotion.get(m.slot)||0))return;
-    this.receivedMotion.set(m.slot,seq);
-    receiveDuo(this,text);
+    this.readMotion([JSON.parse(e.data)]);
    }catch{}
   };
  }
@@ -6096,7 +6192,7 @@ class BayLink{
   };
   dc.onmessage=e=>{
    if(typeof e.data!=='string'||e.data.length>95000)return;
-   try{this.accept(JSON.parse(e.data))}catch{}
+   try{const data=JSON.parse(e.data);if(data.k==='motion')this.readMotion(data.rows);else this.accept(data)}catch{}
   };
   dc.onerror=dc.onclose=()=>this.relayOnly();
  }
@@ -6106,6 +6202,7 @@ class BayLink{
   const active=this.current;
   this.flush();
   if(notify)this.wire({k:'close'});
+  clearTimeout(this.motionTimer);this.latest.clear();
   this.readyState='closed';clearTimeout(this.gap);clearTimeout(this.guard);
   this.direct=false;this.rtc?.close();this.peer.links.delete(this.remote);
   if(active)lostLink(this);
@@ -6118,7 +6215,7 @@ class BayLink{
 'use strict';
 // Four-digit room discovery uses the selected relay. Manual pairing remains independent.
 const lobbyAlphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-const lobbyURL='https://cygzhhs-beep.github.io/H5/sunset-bay/dev/?v=8.0#room=';
+const lobbyURL='https://cygzhhs-beep.github.io/H5/sunset-bay/dev/?v=8.1#room=';
 let lobby=null,manualMode=false;
 function makeCode(n=6){
  const bytes=crypto.getRandomValues(new Uint8Array(n));
@@ -6519,7 +6616,10 @@ function crewSend(link,m){
  const c=link?.ch;
  if(c?.readyState!=='open')return;
  if(['move','world','ped','progress','shot'].includes(m.t)&&c.bufferedAmount>78000)return;
- try{c.send(JSON.stringify(m))}catch{lostLink(c)}
+ try{
+  if(m.t==='move'&&!m.reliable&&c.sendMotion)c.sendMotion(m);
+  else c.send(JSON.stringify(m));
+ }catch{lostLink(c)}
 }
 function netSend(m,skip=-1){
  for(const [id,l] of duo.links)if(id!==skip)crewSend(l,m);
@@ -6539,17 +6639,25 @@ function refreshPeers(ids){
  teamUI();
 }
 function startPulse(){
- clearInterval(duo.pulse);duo.lastTick=performance.now();let intermediate=false;
- duo.pulse=setInterval(()=>{
-  intermediate=!intermediate;
-  if(intermediate&&mode==='play'&&duo.online&&!duo.recovering){
-   // A good direct link or LAN can take an extra transform between city ticks.
-   const peers=[...duo.links.values()].filter(l=>l.ch.direct||l.ch.bus?.address);
-   if(peers.length&&(player.walk>.01||player.aim||player.car&&abs(player.car.v)>.2||flying())){
-    const m=localPose();for(const link of peers)crewSend(link,m);
-   }
-  }else if(!intermediate)crewPulse();
- },40);
+ clearInterval(duo.pulse);duo.lastTick=performance.now();
+ duo.pulse=setInterval(crewPulse,80);
+}
+// Sample after simulation rather than waiting for the next city tick. The
+// periodic pulse still publishes state on slow frames and while standing still.
+function pumpMotion(){
+ if(!initialized||!duo.online||duo.recovering||mode!=='play')return;
+ const now=performance.now(),p=focus(),c=player.car;
+ let pose;
+ for(const link of duo.links.values()){
+  const last=link.sample,age=now-(last?.at??-Infinity);
+  const local=link.ch.direct||!link.ch.bus||link.ch.bus.address;
+  const moving=abs(c?.v||0)>.08||player.walk>.01||player.aim||player.jump>0||flying();
+  const changed=!last||last.x!==p.x||last.z!==p.z||last.a!==p.a||last.c!==c||last.moving!==moving;
+  if(age<(changed||moving?(local?25:54):260))continue;
+  pose??=localPose();
+  crewSend(link,pose);
+  link.sample={at:now,x:p.x,z:p.z,a:p.a,c,moving};
+ }
 }
 function crewStart(){
  clearTimeout(duo.timeout);duo.online=true;
@@ -6673,10 +6781,11 @@ function applyRoster(ch,l,m){
  refreshPeers(m.ids);rememberTeam();sendPose();
 }
 function receiveDuo(ch,data){
- if(typeof data!=='string'||data.length>(duo.host?1500:48000))return;
+ const decoded=typeof data!=='string';
+ if(decoded?data?.t!=='move':data.length>(duo.host?1500:48000))return;
  const pair=[...duo.links].find(([id,l])=>l.ch===ch);
  if(!pair)return;
- let m;try{m=JSON.parse(data)}catch{return}
+ let m;try{m=decoded?data:JSON.parse(data)}catch{return}
  if(!m||typeof m!=='object'||typeof m.t!=='string')return;
  const [from,l]=pair;l.seen=performance.now();
  if(m.t==='ping8'&&Number.isSafeInteger(m.id)){crewSend(l,{t:'pong8',id:m.id});return}
@@ -6694,7 +6803,9 @@ function receiveDuo(ch,data){
  if(m.t==='move'){
   const id=duo.host?from:m.slot;
   if(id===duo.slot||!duo.ids.includes(id))return;
+  if(ch.receivedMotion&&(!Number.isSafeInteger(m.motion)||m.motion<=(ch.receivedMotion.get(id)||0)))return;
   const p=readPose(m,id);if(!p)return;
+  ch.receivedMotion?.set(id,m.motion);
   if(!duo.host)applyMovingSeat(p,id);
   if(duo.host){syncRemoteCar(id,p);netSend(p.packet,id)}
   return;
@@ -6712,7 +6823,7 @@ function crewPulse(){
  if(lobby&&duo.tick%55===0)rememberTeam();
  // Don't flood a mobile relay with a parked world while everyone is in the lobby.
  const awake=mode==='play'||[...duo.peers.values()].some(p=>p.active);
- if(mode==='play'||duo.tick%5===0)sendPose();
+ if(mode==='play')pumpMotion();else if(duo.tick%5===0)sendPose();
  if(duo.pending&&duo.tick%20===0){
   if(duo.host){
    netSend({t:'invite',id:duo.pending,choice:duo.chosen});
@@ -6804,7 +6915,7 @@ function drawPartner(b,t){
 <script>
 'use strict';
 // Discover the current owner before taking over a room after a disconnect.
-const SLOT_GRACE=90000,RECENT_KEY='sunsetBay.recent80dev';
+const SLOT_GRACE=90000,RECENT_KEY='sunsetBay.recent81dev';
 Object.assign(duo,{leader:0,members:new Map(),recovering:false});
 const activeIds=()=>[duo.slot,...[...duo.links.keys()].sort()];
 const waitingMembers=()=>[...duo.members.values()].filter(m=>m.until>0);
@@ -7048,6 +7159,9 @@ function leaveSharedCity(){
  lawSlot=actingSlot=0;$('pad').classList.remove('riding');
 }
 function removeCrewCar(id){
+ // A departed owner may have lent a car to a different driver.
+ const kept=duo.seats.filter(row=>findCityCar(row[0])?.owner!==id);
+ if(kept.length!==duo.seats.length)relaySeats(kept);
  cars=cars.filter(c=>!c.netPrivate||c.owner!==id);
  if(lawSlot===id)lawSlot=duo.slot;
 }
@@ -7066,11 +7180,20 @@ function unseatLocal(){
 }
 function parkCityCar(cid){
  const c=findCityCar(cid);
- if(c)Object.assign(c,{soloSeat:0,v:0,side:0,steer:0,boosting:false,braking:false,sliding:false,rearTrail:null,auto:false});
+ if(c)Object.assign(c,{soloSeat:0,v:0,side:0,steer:0,boosting:false,braking:false,sliding:false,rearTrail:null,auto:false,driveTick:0,sync:null});
 }
-function applySeats(rows){
+function applySeats(rows,stop=null){
+ // Final transform accompanies the door event, even if a motion packet was dropped.
+ if(Array.isArray(stop)&&stop.length===5&&stop.every(Number.isFinite)&&validXZ(stop[1],stop[2])){
+  const [cid,x,z,a,hp]=stop,c=findCityCar(cid);
+  if(c){parkCityCar(cid);Object.assign(c,{x,z,a:wrap(a),hp:clamp(hp,0,100)})}
+ }
  const old=seatOf(duo.slot),now=rows.find(s=>s.slice(1).includes(duo.slot));
  if(old?.[0]!==now?.[0])$('gunTray').hidden=true;
+ if(old&&now&&old[0]===now[0]&&slotOK(old[1])&&now[1]==null){
+  parkCityCar(now[0]);
+  if(old[1]!==duo.slot)toast('驾驶位已空出',touch?'点左下角「接手」即可驾驶':'按 H 接手驾驶');
+ }
  if(old&&old[0]!==now?.[0]&&player.car&&cityId(player.car)===old[0]){
   unseatLocal();sound('door');
  }
@@ -7083,23 +7206,33 @@ function applySeats(rows){
   if(c){
    player.car=c;player.aim=false;player.jump=0;camYaw=c.a;camDist=camFree=0;camPitch=viewNeutral();keys.clear();
    c.auto=false;sound('door');
-   if(now[1]!==duo.slot)toast('已搭乘'+crewName(now[1])+'的车',touch?'停车后点击下车':'停车后按 F 下车');
+   if(slotOK(now[1])&&now[1]!==duo.slot)toast('已搭乘'+crewName(now[1])+'的车',touch?'停车后点击下车':'停车后按 F 下车');
   }
  }
  if(mode==='network')drawMembers();
 }
-function relaySeats(rows){
- applySeats(rows);netSend({t:'seats',rows});
+function relaySeats(rows,stop=null){
+ applySeats(rows,stop);netSend({t:'seats',rows,stop});
 }
-function releaseRider(id){
+function releaseRider(id,door=false){
  const row=seatOf(id);if(!row)return;
- const rows=duo.seats.filter(s=>s!==row);
- if(row[1]===id)parkCityCar(row[0]);else{
-  const next=row.map((v,i)=>i&&v===id?null:v);
+ const rows=duo.seats.filter(s=>s!==row),driver=row[1]===id;
+ let stop=null;
+ if(driver){
+  const c=findCityCar(row[0]);
+  parkCityCar(row[0]);
+  if(door&&c){
+   stop=[row[0],c.x,c.z,c.a,c.hp];
+   if(c.netPrivate&&id!==c.owner)c.parkedUntil=performance.now()+1500;
+  }
+ }
+ // Only a forced removal (destruction, arrest, disconnect) clears the car.
+ if(!driver||door){
+  const next=row.slice();next[next.indexOf(id,1)]=null;
   while(next.length>1&&next.at(-1)==null)next.pop();
   if(rowCount(next))rows.push(next);
  }
- relaySeats(rows);
+ relaySeats(rows,stop);
 }
 function seatRequest(id,cid){
  if(racing())return;
@@ -7113,7 +7246,7 @@ function seatRequest(id,cid){
  if(current){
   if(current[0]!==cid)return deny('请先下车');
   if(abs(c.v)>9)return deny('先减速再下车');
-  releaseRider(id);return;
+  releaseRider(id,true);return;
  }
  if(dist(p,c)>5.4)return deny('请靠近车门');
  if(row&&abs(c.v)>3||abs(c.v)>15)return deny('请等车辆停稳');
@@ -7140,11 +7273,13 @@ function syncRemoteCar(id,p){
  if(!carObj){
   carObj=car(x,z,a,type,paint);Object.assign(carObj,{netId:key,owner:id,netPrivate:true});
  }
- if(!seatCar(carObj)||seatCar(carObj)[1]===id)Object.assign(carObj,{x,z,a,type,paint,hp});
+ const ownRow=seatCar(carObj);
+ if(ownRow?ownRow[1]===id:!(performance.now()<carObj.parkedUntil))Object.assign(carObj,{x,z,a,type,paint,hp});
  if(p.special){
   const [xx,zz,aa]=p.special,cid=-11-id;
   let v=findCityCar(cid)||car(xx,zz,aa,4,1);
-  Object.assign(v,{netId:cid,netPrivate:true,owner:id,x:xx,z:zz,a:aa});
+  Object.assign(v,{netId:cid,netPrivate:true,owner:id});
+  if(!seatCar(v)&&!(performance.now()<v.parkedUntil))Object.assign(v,{x:xx,z:zz,a:aa});
  }else cars=cars.filter(c=>c.netId!==-11-id);
  const loanId=-21-id;
  if(p.loan&&p.cid===loanId&&p.type>=0){
@@ -7174,13 +7309,25 @@ function applyMovingSeat(p,id){
 function wirePose(c){return [cityId(c),round(c.x*100),round(c.z*100),round(c.a*1000)]}
 function sendCity(full=false){
  if(!duo.online||!duo.host||!initialized)return;
+ const refresh=full||duo.tick%12===0;
+ const targets=[...duo.links].filter(([,l])=>refresh||l.ch.direct||l.ch.bus?.address||duo.tick%4===0);
+ if(!targets.length)return;
  const v=cars.map(c=>[...wirePose(c),c.type,c.paint,round(c.v*10),round(c.hp),+!!c.auto+2*!!c.cop+4*!!c.station+8*!!c.armored+16*!!c.braking+32*!!c.boosting+64*!!c.disabled,c.intent||0,c.next||0,round((c.wait||0)*10)]);
  const guards=officers.map(o=>[...wirePose(o),cityId(o.car),+!!o.onFoot,+!!o.aim,round(o.stunned*10),o.hp,round(o.walk*10),o.skin,round(o.home.x*100),round(o.home.z*100),round(o.delay*100)]);
  const h=airUnit;
  const air=h?[...wirePose(h),round(h.y*100),+h.tracking,h.mark?[h.mark.x,h.mark.z,h.mark.left]:null]:null;
  const snapshot={t:'world',v,guards,air,law:[heat,evade,arrest,lawSlot],seats:duo.seats,clock:climate.elapsed,threat};
- for(const link of duo.links.values()){
-  if(full||link.ch.direct||link.ch.bus?.address||duo.tick%4===0)crewSend(link,snapshot);
+ const occupied=new Set(duo.seats.map(s=>s[0]));
+ for(const [id,link] of targets){
+  const spot=duo.peers.get(id);
+  if(refresh||!spot){crewSend(link,snapshot);continue}
+  // Preserve the complete vehicle roster. Distant traffic and parked cars
+  // only need IDs between full snapshots. Always include occupied and police cars.
+  const nearby=v.map((row,i)=>{
+   const c=cars[i],cid=row[0];
+   return cid<0||c.cop||occupied.has(cid)||dist(c,spot)<(c.auto?112:38)?row:cid;
+  });
+  crewSend(link,{...snapshot,v:nearby});
  }
  // Send appearance only on join and occasional refresh. Every motion packet is a complete roster.
  const clothes=full||duo.tick%60===0;
@@ -7191,10 +7338,10 @@ function sendCity(full=false){
  });
  // Only nearby walkers need full-rate updates. Frequent complete frames heal
  // missed deltas and provide a ready simulation if authority changes hands.
- for(const [id,l] of duo.links){
+ for(const [id,l] of targets){
   const spot=duo.peers.get(id);
-  if(clothes||duo.tick%12===0||!spot)crewSend(l,{t:'ped',people});
-  else if(spot.room<0&&(l.ch.direct||l.ch.bus?.address||duo.tick%4===0))crewSend(l,{t:'ped',partial:true,people:people.filter((a,j)=>walkers[j].down||dist(walkers[j],spot)<64)});
+  if(refresh||!spot)crewSend(l,{t:'ped',people});
+  else if(spot.room<0)crewSend(l,{t:'ped',partial:true,people:people.filter((a,j)=>walkers[j].down||dist(walkers[j],spot)<64)});
  }
  if(clothes)sendPaths();
 }
@@ -7233,9 +7380,17 @@ function readCity(m){
  if(trial)next.push(trial.c);
  if(redCar){redCar.netId=-11-duo.slot;next.push(redCar)}
  for(const a of m.v){
+  if(Number.isSafeInteger(a)&&a>0){const c=old.get(a);if(c)next.push(c);continue}
   if(!atPose(a)||a.length!==12||!a.every(Number.isFinite))continue;
   const [id,,,,type,paint,v,hp,flags,intent]=a;
-  if(id===-duo.slot-1||id===-duo.slot-11||id===-duo.slot-21||crewIndex(type,models.length)<0||crewIndex(paint,paints.length)<0)continue;
+  if(id===-duo.slot-1||id===-duo.slot-11){
+   const own=id===-duo.slot-1?starter:redCar;
+   if(own&&m.seats.some(s=>s[0]===id&&s[1]!==duo.slot)&&!(performance.now()-own.driveTick<200)){
+    aimReplica(own,a,!!room);own.v=v/10;own.hp=hp;
+   }
+   continue;
+  }
+  if(id===-duo.slot-21||crewIndex(type,models.length)<0||crewIndex(paint,paints.length)<0)continue;
   const c=old.get(id)||{netId:id,side:0,steer:0};
   next.push(c);
   if(c===player.car&&!passenger())continue;
@@ -7395,7 +7550,7 @@ function handleCityPacket(m,from){
    case 'world':readCity(m);return true;
    case 'paths':readPaths(m.paths);return true;
    case 'ped':readPeople(m);return true;
-   case 'seats':if(validSeats(m.rows))applySeats(m.rows);return true;
+   case 'seats':if(validSeats(m.rows))applySeats(m.rows,m.stop);return true;
    case 'doorFail':duo.rideWait=0;if(typeof m.note==='string')toast(m.note.slice(0,24));return true;
    case 'harm':if(!room&&hitCD<=0&&Number.isFinite(m.n))damage(clamp(m.n,0,15),['遭警员射击','装甲警车撞击','遭空中拦截'].includes(m.cause)?m.cause:'遭警员射击');return true;
    case 'caught':busted('被警员截停');return true;
@@ -7789,6 +7944,41 @@ const canDriveFire=i=>gunKinds[i]==='手枪'||gunKinds[i]==='冲锋枪';
 const vestItem={name:'防弹衣',color:'82bcff',price:450,vest:true,info:'穿上后护甲恢复到 100 点，优先抵挡约四分之三的步行伤害。'};
 save.vest=Number.isFinite(save.vest)?clamp(save.vest,0,100):0;
 save.rounds={6:clamp(floor(+save.rounds?.[6]||0),0,12),7:clamp(floor(+save.rounds?.[7]||0),0,9)};
+// Standard weapons keep unlimited reserves. Explosives still use the saved stock.
+const magSize=[12,30,6,10,30,5,0,1,8,36,8,30,60,4];
+const reloadTime=[1.05,1.35,1.75,1.45,1.38,1.9,0,1.65,1.18,1.4,1.7,1.52,2.4,2.05];
+const loaded=magSize.slice();
+let reloadState=null;
+function magLabel(slot){
+ if(reloadState?.slot===slot)return '换弹 '+reloadState.left.toFixed(1)+'s';
+ if(slot===6)return '×'+save.rounds[6];
+ if(slot===7)return min(loaded[7],save.rounds[7])+'+'+max(0,save.rounds[7]-loaded[7]);
+ return loaded[slot]+'/'+magSize[slot];
+}
+function reloadGun(manual=true){
+ if(mode!=='play'||room||trial||skyTrip||fatal||racing()||reloadState)return;
+ const slot=handGun(),cap=magSize[slot];
+ const note=t=>{if(manual)toast(t,'',.9)};
+ if(!cap)return note('手雷无需换弹');
+ if(slot===7&&!save.rounds[7])return note('火箭弹已用完，请到枪械店补给');
+ if(loaded[slot]>=cap)return note('弹匣已满');
+ volley=null;
+ reloadState={slot,car:player.car,left:reloadTime[slot]};
+ sound('magOut');
+}
+function tickReload(dt){
+ const r=reloadState;
+ if(r){
+  if(r.car!==player.car||r.slot!==handGun()||room||skyTrip||trial||fatal||racing()){reloadState=null;return}
+  r.left-=dt;
+  if(r.left<=0){
+   loaded[r.slot]=magSize[r.slot];reloadState=null;sound('magIn');
+  }
+ }else{
+  const slot=handGun();
+  if(magSize[slot]&&!loaded[slot]&&(slot!==7||save.rounds[7]>0))reloadGun(false);
+ }
+}
 const drops={0:1,2:2,3:3,4:4,11:5,12:6,13:7,15:3,16:6,duo:7,cargo:4,gem:5,bridge:6,show:10,gallery:11,diamond:13};
 save.claimed=Array.isArray(save.claimed)?save.claimed:[];
 function rewardHint(id){
@@ -8071,6 +8261,11 @@ function bindTeamTouch(){
 const seatNames=['驾驶位','副驾驶','左后排','右后排'];
 const rowCount=row=>row?row.slice(1).filter(slotOK).length:0;
 const seatNo=()=>duo.online?max(0,(seatOf(duo.slot)?.indexOf(duo.slot,1)??1)-1):player.car?.soloSeat||0;
+function canTakeWheel(){
+ if(!duo.online||!player.car||racing()||trial||fatal||room||mode!=='play')return false;
+ const row=seatOf(duo.slot);
+ return row&&row[0]===cityId(player.car)&&row[1]==null&&abs(player.car.v)<=1.1;
+}
 function fillChair(row,id,chair=-1){
  const copy=row.slice();
  for(let i=1;i<copy.length;i++)if(copy[i]===id)copy[i]=null;
@@ -8123,6 +8318,7 @@ function pickChair(n){
   const m={t:'chair',cid,n,slot:duo.slot,base,serial:++chairSerial};
   if(netGuest())localMove={...m,at:performance.now()};
   netSend(m);
+  if(n===0||base[1]===duo.slot)sendPose(true);
  }else{
   if((!seatNo()||!n)&&abs(v.v)>1.1){toast('请先停车');return}
   v.v=v.side=0;v.soloSeat=n;keys.clear();sound('door');
@@ -8140,13 +8336,22 @@ function showChairs(){
  if(document.pointerLockElement===hud){locked=false;document.exitPointerLock()}
  $('chairs').hidden=false;drawChairs();
 }
+const seatDots=Array.from($('seatMini').children);
+for(const [i,dot] of seatDots.entries())dot.onclick=()=>pickChair(i);
+let seatLayout='';
 function drawChairs(){
  const row=seatOf(duo.slot);
- $('chairNote').textContent=rowCount(row)===4?'座位已满':abs(player.car.v)>1.1?'停稳后可交接驾驶位':'选择空位即可换座';
+ const key=(row?.join()||'solo')+'|'+seatNo()+'|'+(abs(player.car.v)>1.1)+'|'+!!canTakeWheel();
+ if(key===seatLayout)return;
+ seatLayout=key;
+ $('chairNote').textContent=rowCount(row)===4?'座位已满':abs(player.car.v)>1.1?'停稳后可交接驾驶位':canTakeWheel()?'驾驶位空闲，选择即可接手':'选择空位即可换座';
  for(const [i,b] of [...$('chairGrid').children].entries()){
   const id=row?.[i+1],mine=i===seatNo();
   b.disabled=mine||slotOK(id)||abs(player.car.v)>1.1&&(!seatNo()||!i);
-  b.classList.toggle('mine',mine);
+  const dot=seatDots[i];
+  dot.disabled=b.disabled;
+  dot.className=b.className=mine?'mine':slotOK(id)?'filled':'';
+  dot.setAttribute('aria-label',seatNames[i]+'，'+(mine?'我':slotOK(id)?(id+1)+' 号队友':b.disabled?'停车后可选':'空位'));
   const title=(i+1)+'　'+seatNames[i]+'\n'+(mine?'我':slotOK(id)?(id+1)+' 号':'空位');
   if(b.textContent!==title)b.textContent=title;
  }
@@ -8154,8 +8359,10 @@ function drawChairs(){
 function seatUI(){
  const active=mode==='play'&&player.car&&!racing()&&!trial&&!fatal&&!room;
  $('seatKey').hidden=!active||!touch;
+ $('takeWheel').hidden=!touch||!active||!canTakeWheel();
+ $('seatMini').hidden=!active||!$('chairs').hidden;
  if(!active)$('chairs').hidden=true;
- if(!$('chairs').hidden)drawChairs();
+ else drawChairs();
 }
 $('seatKey').onclick=showChairs;$('chairClose').onclick=hideChairs;
 for(const [i,b] of [...$('chairGrid').children].entries())b.onclick=()=>pickChair(i);
@@ -8389,7 +8596,7 @@ function startFatal(reason){
  player.hp=0;player.down=2.65;player.aim=firstPerson=mouseFire=lookHold=false;
  volley=null;keys.clear();padPresses.clear();finger=null;
  if(duo.run)endDuoTask('行动中断');
- for(const id of ['chairs','seatKey','pad','squadKey','viewKey','pause','gunTray'])$(id).hidden=true;
+ for(const id of ['chairs','seatKey','seatMini','pad','squadKey','viewKey','pause','gunTray'])$(id).hidden=true;
  $('screen').classList.add('fallen');$('fallWhy').textContent=reason;
  $('fallCard').hidden=false;ctx.clearRect(0,0,W,H);sound('hit');sendPose(true);
 }
@@ -8745,7 +8952,7 @@ function sound(id){
  if(save.muted)return;
  if(ac?.state!=='running')wakeSound();
  if(!ac||ac.state==='closed')return;
- const fx={gate:[880,1400,.13,'sine'],win:[469,1330,.38,'triangle'],hit:[120,26,.23,'sawtooth'],alert:[550,1190,.36,'square'],pistol:[320,31,.15,'sawtooth'],pulse:[945,221,.12,'square'],rapid:[688,168,.064,'square'],spread:[178,29,.223,'sawtooth'],rail:[1460,125,.27,'triangle'],door:[129,34,.16,'triangle'],tap:[480,730,.06,'triangle'],horn:[259,242,.33,'square']}[id];
+ const fx={magOut:[318,89,.075,'triangle'],magIn:[480,1060,.085,'triangle'],gate:[880,1400,.13,'sine'],win:[469,1330,.38,'triangle'],hit:[120,26,.23,'sawtooth'],alert:[550,1190,.36,'square'],pistol:[320,31,.15,'sawtooth'],pulse:[945,221,.12,'square'],rapid:[688,168,.064,'square'],spread:[178,29,.223,'sawtooth'],rail:[1460,125,.27,'triangle'],door:[129,34,.16,'triangle'],tap:[480,730,.06,'triangle'],horn:[259,242,.33,'square']}[id];
  if(!fx)return;
  const [f,end,d,type]=fx,o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;
  o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(end,t+d);
@@ -8870,6 +9077,7 @@ function action(k){
  if(k==='KeyC'){switchView();return}
  if(skyTrip){if(k==='KeyF')skyInteract();return}
  if(racing()&&['KeyB','KeyK','KeyJ','KeyF'].includes(k))return;
+ if(k==='KeyR'){reloadGun();return}
  if(k==='KeyU'){useKit();return}
  if(k==='KeyK'){exploreCity(!freeExplore());return}
  if(trial&&['KeyF','KeyB'].includes(k)){endTrial('试驾结束');return}
@@ -8889,7 +9097,7 @@ function action(k){
  if(k==='KeyG'){if(lastGun!==save.gun)switchGun(lastGun);else cycleGun(-1)}
  const gunKey=/^(Digit|Numpad)[0-9]$/.test(k)?k.slice(-1):({Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']'})[k];
  if(gunKey)switchGun(gunKeys.indexOf(gunKey));
- if(k==='KeyH'&&player.car)sound('horn');
+ if(k==='KeyH'&&player.car){if(canTakeWheel())pickChair(0);else if(!passenger())sound('horn')}
  if(k==='KeyJ')fire();
  if(k==='KeyL')camBack=true;
 }
@@ -8998,7 +9206,7 @@ function openGunTray(){
   const btn=document.createElement('button'),sub=document.createElement('small');
   btn.textContent=w.name;btn.dataset.gun=id;btn.style.setProperty('--tone','#'+w.color);
   btn.setAttribute('aria-pressed',String(handGun()===id));
-  sub.textContent=w.ammo?'剩余 '+save.rounds[id]:gunKinds[id];
+  sub.textContent=w.ammo?'剩余 '+save.rounds[id]:gunKinds[id]+' '+magLabel(id);
   btn.append(sub);list.append(btn);
   btn.onclick=()=>{$('gunTray').hidden=true;if(mode==='play'&&!room&&!trial)switchGun(id)};
  }
@@ -9055,7 +9263,7 @@ function frame(now){
  if(mode==='play'&&!duo.recovering){
    let remain=dt;
    while(mode==='play'&&!fatal&&remain>.00001){const tick=min(remain,1/72);simulate(tick);remain-=tick}
-   if(mode==='play'&&!fatal){render(time);drawHUD();soundUpdate()}
+   if(mode==='play'&&!fatal){pumpMotion();render(time);drawHUD();soundUpdate()}
  }
  if(mode==='motor'){if(motor.spin)motor.angle+=dt*.36;render(time)}
  requestAnimationFrame(frame);
